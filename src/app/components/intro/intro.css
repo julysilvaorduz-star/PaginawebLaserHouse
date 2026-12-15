@@ -1,0 +1,199 @@
+/*
+ * Línea de tiempo (3.3 s en total):
+ *   0.15s – 0.75s  la estrella del logo aparece en el centro girando
+ *   0.85s – 1.15s  la estrella se recoge…
+ *   0.9s  – 1.7s   …y se abre en la línea hacia ambos lados, con un punto de luz en cada extremo
+ *   1.5s  – 2.2s   aparece "Láser House" sobre la línea
+ *   2.5s  – 3.3s   el telón sube; "Láser House" y su línea se deslizan a su lugar en la portada
+ *
+ * Sin JavaScript (o si llega tarde), el logo sube junto con el telón.
+ */
+
+/* Visitas repetidas o "reducir movimiento": no se muestra (clase puesta en index.html) */
+:host-context(.intro-skip) {
+  display: none;
+}
+
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+}
+
+/* Al terminar el traspaso, la entrada desaparece y queda el logo de la portada */
+:host-context(.intro-done) .intro {
+  display: none;
+}
+
+.curtain {
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  animation: lift 0.8s cubic-bezier(0.76, 0, 0.24, 1) 2.5s forwards;
+}
+
+/* Logo y línea en columna, como en la portada */
+.content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  /* Mismo ancho que el contenido de la portada, para que la línea mida igual */
+  max-width: var(--wrap);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  animation: lift 0.8s cubic-bezier(0.76, 0, 0.24, 1) 2.5s forwards;
+}
+
+/* Traspaso: el logo no sube con el telón; se desliza hasta su lugar en la portada */
+:host-context(.intro-handoff) .content {
+  animation: none;
+  transition: transform 0.8s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.wordmark {
+  margin: 0 0 var(--beam-gap);
+  font-family: var(--font-display);
+  font-size: var(--wordmark-size);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: 0.01em;
+  text-align: center;
+  /* En mayúsculas, como el logo (igual que en la portada) */
+  text-transform: uppercase;
+  color: var(--skin);
+  opacity: 0;
+  animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) 1.5s forwards;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+.line {
+  position: relative;
+  width: var(--beam-width);
+  height: 2px;
+}
+
+/* La línea crece desde el centro hacia los dos lados */
+.fill {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--sand), var(--beam) 50%, var(--sand));
+  box-shadow: 0 0 14px 1px rgb(235 215 190 / 0.6);
+  transform: scaleX(0);
+  transform-origin: center;
+  animation: open 0.8s cubic-bezier(0.65, 0, 0.35, 1) 0.9s forwards;
+}
+
+.dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--skin);
+  box-shadow: 0 0 0 3px var(--beam), 0 0 18px 5px rgb(235 215 190 / 0.6);
+  transform: translate(-50%, -50%);
+  opacity: 0;
+}
+
+.dot-left {
+  animation: to-left 0.8s cubic-bezier(0.65, 0, 0.35, 1) 0.9s forwards;
+}
+
+.dot-right {
+  animation: to-right 0.8s cubic-bezier(0.65, 0, 0.35, 1) 0.9s forwards;
+}
+
+.star {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin: -1.125rem 0 0 -1.125rem;
+  fill: var(--skin);
+  opacity: 0;
+  animation:
+    sparkle 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s forwards,
+    gather 0.3s ease-in 0.85s forwards;
+}
+
+@keyframes sparkle {
+  from {
+    opacity: 0;
+    transform: scale(0) rotate(-90deg);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.2) rotate(10deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
+}
+
+/* La estrella se recoge en un punto justo cuando nace la línea */
+@keyframes gather {
+  from {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.1) rotate(45deg);
+  }
+}
+
+@keyframes open {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes to-left {
+  from {
+    left: 50%;
+    opacity: 1;
+  }
+  to {
+    left: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes to-right {
+  from {
+    left: 50%;
+    opacity: 1;
+  }
+  to {
+    left: 100%;
+    opacity: 1;
+  }
+}
+
+/* El telón sube y queda oculto e inactivo */
+@keyframes lift {
+  to {
+    transform: translateY(-100%);
+    visibility: hidden;
+    pointer-events: none;
+  }
+}

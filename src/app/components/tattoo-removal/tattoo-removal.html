@@ -1,0 +1,43 @@
+<section id="tatuajes" class="section tattoo" #section>
+  <!-- Partículas de tinta en la parte izquierda (decorativas) -->
+  <canvas class="ink" #ink aria-hidden="true"></canvas>
+
+  <div class="wrap layout">
+    <div class="text">
+      <span class="tag">{{ content.tag }}</span>
+      <h2>{{ content.title }}</h2>
+      <p class="section-intro">{{ content.description }}</p>
+
+      <a class="btn btn-primary" [href]="whatsapp" target="_blank" rel="noopener">{{ content.cta }}</a>
+    </div>
+
+    <div class="media">
+      <div class="stage">
+        <video
+          #clip
+          class="clip"
+          muted
+          [muted]="true"
+          loop
+          playsinline
+          preload="none"
+          poster="media/tatuajes-poster.jpg"
+          aria-label="Video de una sesión de eliminación de tatuajes con láser"
+        >
+          <source src="media/tatuajes.webm" type="video/webm" />
+          <source src="media/tatuajes.mp4" type="video/mp4" />
+        </video>
+
+        <!-- Los puntos flotan sobre el video como tarjetas -->
+        <ul class="chips">
+          @for (point of content.points; track point.title; let i = $index) {
+            <li class="chip" [style.--i]="i">
+              <h3>{{ point.title }}</h3>
+              <p>{{ point.description }}</p>
+            </li>
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

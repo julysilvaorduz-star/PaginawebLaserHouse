@@ -1,0 +1,213 @@
+/* La portada queda fija mientras la sección siguiente sube por encima */
+:host {
+  display: block;
+  position: relative;
+  z-index: 0;
+}
+
+@media (min-height: 600px) {
+  :host {
+    position: sticky;
+    top: 0;
+  }
+}
+
+.hero {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: min(100svh, 860px);
+  min-height: 560px;
+  padding: calc(var(--header-h) + 3rem) 0 4rem;
+  overflow: hidden;
+  text-align: center;
+  color: var(--skin);
+  background: var(--ink) url('/media/hero-poster.jpg') center / cover no-repeat;
+}
+
+/* Video de fondo con un tono cálido para que combine con la paleta */
+.bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 55%;
+  filter: sepia(0.3) saturate(0.85);
+}
+
+
+/* Capa espresso para que el texto se lea sobre cualquier parte del video */
+.shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgb(74 58 52 / 0.6) 0%,
+    rgb(74 58 52 / 0.48) 45%,
+    rgb(74 58 52 / 0.75) 100%
+  );
+}
+
+.content {
+  position: relative;
+}
+
+h1 {
+  margin: 0;
+}
+
+.wordmark {
+  display: block;
+  font-size: var(--wordmark-size);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: 0.01em;
+  /* En mayúsculas, como el logo */
+  text-transform: uppercase;
+}
+
+/*
+ * El haz láser: idéntico a la línea de la animación de entrada (degradado
+ * simétrico y un punto de luz en cada extremo), para que el traspaso no se note.
+ * Cuando no hay entrada, se abre desde el centro hacia los dos lados.
+ */
+.beam {
+  position: relative;
+  width: var(--beam-width);
+  height: 2px;
+  margin: var(--beam-gap) auto;
+}
+
+.beam-light {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--sand), var(--beam) 50%, var(--sand));
+  box-shadow: 0 0 14px 1px rgb(235 215 190 / 0.6);
+  transform-origin: center;
+  animation: beam-open 0.8s cubic-bezier(0.65, 0, 0.35, 1) 0.3s both;
+}
+
+.beam-dot {
+  position: absolute;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--skin);
+  box-shadow: 0 0 0 3px var(--beam), 0 0 18px 5px rgb(235 215 190 / 0.6);
+  transform: translate(-50%, -50%);
+}
+
+.beam-dot-left {
+  left: 0;
+  animation: beam-dot-left 0.8s cubic-bezier(0.65, 0, 0.35, 1) 0.3s both;
+}
+
+.beam-dot-right {
+  left: 100%;
+  animation: beam-dot-right 0.8s cubic-bezier(0.65, 0, 0.35, 1) 0.3s both;
+}
+
+@keyframes beam-open {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes beam-dot-left {
+  from {
+    left: 50%;
+  }
+  to {
+    left: 0;
+  }
+}
+
+@keyframes beam-dot-right {
+  from {
+    left: 50%;
+  }
+  to {
+    left: 100%;
+  }
+}
+
+.tagline {
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.subtitle {
+  max-width: 32rem;
+  margin: 0.75rem auto 0;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color: var(--sand);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+/* Botones sobre la portada (el relleno de izquierda a derecha está en styles.css) */
+.btn-cream {
+  --btn-bg: var(--skin);
+  --btn-fg: var(--ink);
+  --btn-fill: var(--nude);
+  --btn-fill-fg: var(--ink);
+}
+
+.btn-outline-cream {
+  --btn-border: var(--skin);
+  --btn-fg: var(--skin);
+  --btn-fill: var(--skin);
+  --btn-fill-fg: var(--ink);
+}
+
+.hero :focus-visible {
+  outline-color: var(--skin);
+}
+
+/* Sedes como texto (no parecen botones), separadas por la estrella del logo */
+.cities {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.25rem 0.9rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--step--1);
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: rgb(249 242 228 / 0.85);
+}
+
+.cities li {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.cities li + li::before {
+  content: '✦';
+  font-size: 0.6rem;
+  color: var(--nude);
+}
+
+@media (max-width: 860px) {
+  .actions .btn {
+    flex: 1 1 100%;
+  }
+}

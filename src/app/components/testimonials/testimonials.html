@@ -1,0 +1,15 @@
+@if (testimonials.length) {
+  <section id="testimonios" class="section testimonials">
+    <div class="wrap">
+      <h2>Lo que dicen nuestros clientes</h2>
+      <ul class="list">
+        @for (item of testimonials; track item.name) {
+          <li>
+            <blockquote>{{ item.quote }}</blockquote>
+            <p class="who">{{ item.name }}, {{ item.location }}</p>
+          </li>
+        }
+      </ul>
+    </div>
+  </section>
+}

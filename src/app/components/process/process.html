@@ -1,0 +1,19 @@
+<section id="tratamiento" class="section process">
+  <div class="wrap">
+    <h2>Cómo funciona el tratamiento</h2>
+    <p class="section-intro">
+      La mayoría de tratamientos se hacen por sesiones. Así es el camino desde la primera visita.
+    </p>
+
+    <!-- El haz del láser se llena al bajar y enciende cada paso al llegar a él -->
+    <ol class="steps" #list>
+      @for (step of steps; track step.title; let i = $index) {
+        <li [class.on]="i < lit()">
+          <span class="num" aria-hidden="true">{{ i + 1 }}</span>
+          <h3>{{ step.title }}</h3>
+          <p>{{ step.description }}</p>
+        </li>
+      }
+    </ol>
+  </div>
+</section>

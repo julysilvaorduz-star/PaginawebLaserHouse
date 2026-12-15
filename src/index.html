@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Láser House | Depilación láser y tratamientos estéticos en Bogotá, Cajicá, Pereira y Tunja</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#4A3A34">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <!--
+    Animación de entrada: se decide antes de pintar la página.
+    - "intro-play": primera vez en la visita, se muestra.
+    - "intro-skip": ya se vio en esta visita o el dispositivo pide reducir movimiento.
+  -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduce || sessionStorage.getItem('lh-intro')) {
+          root.classList.add('intro-skip');
+        } else {
+          root.classList.add('intro-play');
+          sessionStorage.setItem('lh-intro', '1');
+        }
+      } catch (e) {
+        root.classList.add('intro-skip');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <app-root></app-root>
+</body>
+</html>

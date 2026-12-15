@@ -1,0 +1,14 @@
+<section id="preguntas" class="section faq">
+  <div class="wrap layout">
+    <h2>Preguntas frecuentes</h2>
+
+    <div class="items">
+      @for (item of faqs; track item.question) {
+        <details>
+          <summary>{{ item.question }}</summary>
+          <p>{{ item.answer }}</p>
+        </details>
+      }
+    </div>
+  </div>
+</section>

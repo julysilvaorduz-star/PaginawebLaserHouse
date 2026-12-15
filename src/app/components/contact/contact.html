@@ -1,0 +1,110 @@
+<!-- Cierre de la página: el celular muestra el mensaje armándose; a la derecha, el formulario -->
+<section id="contacto" class="contact">
+  <div class="wrap layout">
+    <!-- Celular con la vista previa del mensaje de WhatsApp (decorativo) -->
+    <div class="phone" aria-hidden="true">
+      <div class="screen">
+        <div class="chat-head">
+          <span class="avatar">✦</span>
+          <span>
+            <strong>Láser House</strong>
+            <small>en línea</small>
+          </span>
+        </div>
+        <div class="chat">
+          <p class="bubble incoming">¡Hola! Cuéntanos qué te interesa y te ayudamos a agendar tu valoración.</p>
+          <p class="bubble">{{ message() }}<span class="meta">ahora ✓✓</span></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="side">
+      <h2>Agenda tu valoración</h2>
+
+      <div class="beam" aria-hidden="true">
+        <span class="beam-line"></span>
+        <span class="beam-dot beam-dot-left"></span>
+        <span class="beam-dot beam-dot-right"></span>
+      </div>
+
+      <p class="lead">Elige, revisa tu mensaje y envíalo. Te respondemos por WhatsApp para confirmar día y hora.</p>
+
+      <form class="form" (submit)="send($event)">
+        <div class="row">
+          <label class="field">
+            <span>Tu nombre</span>
+            <input name="nombre" type="text" autocomplete="name" required (input)="name.set(value($event))" />
+          </label>
+
+          <label class="field">
+            <span>Servicio</span>
+            <select name="servicio" required (change)="service.set(value($event))">
+              <option value="" disabled selected>Elige un servicio</option>
+              @for (group of groups; track group.title) {
+                <optgroup [label]="group.title">
+                  @for (item of group.services; track item.name) {
+                    <option [value]="item.name">{{ item.name }}</option>
+                  }
+                </optgroup>
+              }
+              <option value="Aún no sé, quiero asesoría">Aún no sé, quiero asesoría</option>
+            </select>
+          </label>
+        </div>
+
+        <fieldset class="field">
+          <legend>Sede</legend>
+          <div class="chips">
+            @for (city of cities; track city; let first = $first) {
+              <label class="chip">
+                <input
+                  type="radio"
+                  name="sede"
+                  [value]="city"
+                  [checked]="booking.sede() === city"
+                  [required]="first"
+                  (change)="booking.sede.set(city)"
+                />
+                <span>{{ city }}</span>
+              </label>
+            }
+          </div>
+        </fieldset>
+
+        <div class="row">
+          <label class="field">
+            <span>Día preferido <small>(opcional)</small></span>
+            <input name="dia" type="date" [min]="today()" (change)="day.set(value($event))" />
+          </label>
+          <fieldset class="field">
+            <legend>Franja <small>(opcional)</small></legend>
+            <div class="chips">
+              @for (option of times; track option) {
+                <label class="chip">
+                  <input type="radio" name="franja" [value]="option" (change)="time.set(option)" />
+                  <span>{{ option }}</span>
+                </label>
+              }
+            </div>
+          </fieldset>
+        </div>
+
+        <!-- En celular no cabe el teléfono dibujado: la vista previa va aquí como burbuja -->
+        <p class="bubble bubble-inline" aria-hidden="true">{{ message() }}</p>
+
+        <div class="actions">
+          <button class="btn btn-primary" type="submit">Enviar por WhatsApp</button>
+          <a class="direct" [href]="whatsapp" target="_blank" rel="noopener">o escribir directo</a>
+        </div>
+
+        <p class="note" aria-live="polite">
+          @if (sent()) {
+            Abrimos WhatsApp con tu solicitud: solo falta que envíes el mensaje.
+          } @else {
+            Usamos tus datos solo para contactarte sobre tu cita.
+          }
+        </p>
+      </form>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,74 @@
+<section id="sedes" class="section" [class.scroll-mode]="scrollMode()" #section>
+  <!-- En modo scroll, el tramo es alto y el contenido se queda fijo mientras cambian las sedes -->
+  <div class="track" #track>
+    <div class="sticky" #sticky>
+      <div class="wrap">
+        <h2>Sedes</h2>
+        <p class="section-intro">
+          Agenda en la sede que te quede más cerca. Puedes cambiar de sede entre sesiones.
+        </p>
+
+        <div class="layout" [style.--p]="progress()">
+          <!-- Lista de sedes: cambia sola al bajar, o al tocarla -->
+          <ul class="list">
+            @for (place of locations; track place.city; let i = $index) {
+              <li class="place" [class.on]="i === selected()">
+                <button
+                  type="button"
+                  class="pick"
+                  [attr.aria-pressed]="i === selected()"
+                  aria-controls="mapa-sedes"
+                  (click)="select(i)"
+                >
+                  <span class="city">{{ place.city }}</span>
+                  <span class="address">{{ place.address }}</span>
+                </button>
+
+                @if (i === selected()) {
+                  <div class="details details-inline">
+                    <div class="links">
+                      <button type="button" class="btn btn-cream" (click)="booking.open(place.city)">
+                        Agendar en {{ place.city }}
+                      </button>
+                      <a class="route" [href]="place.directions" target="_blank" rel="noopener">Cómo llegar</a>
+                      <a class="route" [href]="place.waze" target="_blank" rel="noopener">Waze</a>
+                    </div>
+                  </div>
+                }
+              </li>
+            }
+          </ul>
+
+          <div class="map" id="mapa-sedes" [class.ready]="mapState() === 'ready'">
+            <!-- Mapa propio: calles reales con los colores de la marca -->
+            <div class="canvas" #canvas role="img" [attr.aria-label]="'Mapa de la sede Láser House ' + current().city + ', ' + current().address"></div>
+
+            <!-- Mientras carga (o si no hay mapa) se ve la estrella con la ciudad -->
+            <div class="placeholder" aria-hidden="true">
+              <span class="star">✦</span>
+              <span class="placeholder-city">{{ current().city }}</span>
+            </div>
+
+            <span class="tag">Láser House {{ current().city }}</span>
+
+            @if (scrollMode()) {
+              <span class="count" aria-hidden="true">{{ selected() + 1 }} / {{ locations.length }}</span>
+            }
+          </div>
+
+          <!-- En celular, los datos de la sede van debajo del mapa -->
+          <div class="details details-below">
+            <p class="below-place">{{ current().address }}</p>
+            <div class="links">
+              <button type="button" class="btn btn-primary" (click)="booking.open(current().city)">
+                Agendar en {{ current().city }}
+              </button>
+              <a class="route" [href]="current().directions" target="_blank" rel="noopener">Cómo llegar</a>
+              <a class="route" [href]="current().waze" target="_blank" rel="noopener">Waze</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

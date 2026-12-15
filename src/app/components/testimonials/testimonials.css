@@ -1,0 +1,27 @@
+.testimonials {
+  background: var(--skin);
+}
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 2rem;
+  margin: clamp(2.5rem, 5vw, 3.5rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+blockquote {
+  margin: 0;
+  padding-left: 1.25rem;
+  border-left: 3px solid var(--beam);
+  font-size: var(--step-1);
+  line-height: 1.5;
+}
+
+.who {
+  margin-top: 1rem;
+  padding-left: 1.25rem;
+  color: var(--ink);
+  font-weight: 500;
+}

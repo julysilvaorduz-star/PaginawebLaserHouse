@@ -1,0 +1,45 @@
+<section id="inicio" class="hero">
+  <video
+    #bg
+    class="bg"
+    muted
+    [muted]="true"
+    loop
+    playsinline
+    preload="none"
+    poster="media/hero-poster.jpg"
+    aria-hidden="true"
+    tabindex="-1"
+  >
+    <source src="media/hero.webm" type="video/webm" />
+    <source src="media/hero.mp4" type="video/mp4" />
+  </video>
+  <div class="shade" aria-hidden="true"></div>
+
+  <div class="wrap content">
+    <h1>
+      <span class="wordmark">{{ brand }}</span>
+      <span class="visually-hidden">: {{ hero.title }}</span>
+    </h1>
+
+    <div class="beam" aria-hidden="true">
+      <span class="beam-light"></span>
+      <span class="beam-dot beam-dot-left"></span>
+      <span class="beam-dot beam-dot-right"></span>
+    </div>
+
+    <p class="tagline" aria-hidden="true">{{ hero.title }}</p>
+    <p class="subtitle">{{ hero.subtitle }}</p>
+
+    <div class="actions">
+      <a class="btn btn-cream" href="#contacto">{{ hero.primaryCta }}</a>
+      <a class="btn btn-outline-cream" href="#servicios">{{ hero.secondaryCta }}</a>
+    </div>
+
+    <ul class="cities" aria-label="Sedes en">
+      @for (city of cities; track city) {
+        <li>{{ city }}</li>
+      }
+    </ul>
+  </div>
+</section>

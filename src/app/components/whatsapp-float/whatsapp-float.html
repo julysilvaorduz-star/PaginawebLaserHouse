@@ -1,0 +1,18 @@
+<a
+  class="float"
+  [href]="link"
+  target="_blank"
+  rel="noopener"
+  aria-label="Escribir a Láser House por WhatsApp"
+>
+  <span class="label" aria-hidden="true">Escríbenos</span>
+
+  <!-- El planeta: anillo, estrella en órbita y el botón -->
+  <span class="planet" aria-hidden="true">
+    <span class="ring"></span>
+    <span class="button">
+      <svg viewBox="0 0 24 24"><path [attr.d]="iconPath" /></svg>
+    </span>
+    <svg class="orbit-star" [attr.viewBox]="starViewBox"><path [attr.d]="starPath" /></svg>
+  </span>
+</a>

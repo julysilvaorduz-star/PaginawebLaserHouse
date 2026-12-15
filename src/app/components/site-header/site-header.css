@@ -1,0 +1,335 @@
+/*
+ * Transparente sobre la portada (texto crema, solo la estrella del logo).
+ * Al bajar: sobre secciones claras, fondo chocolate con texto crema (.choco);
+ * sobre secciones oscuras, fondo crema con texto chocolate (.on-light.solid).
+ */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  color: var(--skin);
+  border-bottom: 1px solid transparent;
+  transition: color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.header.on-light {
+  color: var(--ink);
+}
+
+.header.solid {
+  background: var(--skin);
+  border-bottom-color: var(--line);
+}
+
+.header.choco {
+  background: var(--ink);
+  color: var(--skin);
+  border-bottom-color: rgb(249 242 228 / 0.12);
+}
+
+/* Ancho completo: marca a la izquierda, menú a la derecha */
+.bar {
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-inline: var(--gutter);
+}
+
+/* Marca: la estrella y el logo ocupan el mismo lugar y se cruzan con un fundido */
+.brand {
+  position: relative;
+  flex: none;
+  width: 13.25rem;
+  height: 2rem;
+  border-radius: 4px;
+}
+
+.brand svg {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  fill: currentColor;
+  opacity: 0;
+  transform: translateY(-50%) scale(0.92);
+  transform-origin: left center;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+  pointer-events: none;
+}
+
+.brand svg.show {
+  opacity: 1;
+  transform: translateY(-50%);
+}
+
+.brand-star {
+  width: 1.6rem;
+  height: 1.6rem;
+  color: var(--skin);
+}
+
+/* Gira y crece desde su centro, sin desplazarse (más específico que ".brand svg") */
+.brand .brand-star {
+  transform-origin: center;
+}
+
+/*
+ * La estrella aparece con un destello al cargar y después, cada 3.5 s,
+ * vuelve a destellar: crece, brilla y gira un cuarto de vuelta. Como la
+ * estrella tiene 4 puntas, al terminar el giro queda igual y el ciclo no salta.
+ */
+.brand-star.show {
+  animation:
+    twinkle 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 0.6s both,
+    sparkle-loop 3.5s cubic-bezier(0.45, 0, 0.25, 1) 1.5s infinite;
+}
+
+@keyframes sparkle-loop {
+  0%,
+  62% {
+    transform: translateY(-50%) scale(1) rotate(0);
+    filter: drop-shadow(0 0 0 rgb(249 242 228 / 0));
+  }
+  80% {
+    transform: translateY(-50%) scale(1.35) rotate(45deg);
+    filter: drop-shadow(0 0 7px rgb(249 242 228 / 0.9));
+  }
+  100% {
+    transform: translateY(-50%) scale(1) rotate(90deg);
+    filter: drop-shadow(0 0 0 rgb(249 242 228 / 0));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-star.show {
+    animation: none;
+  }
+}
+
+@keyframes twinkle {
+  from {
+    opacity: 0;
+    transform: translateY(-50%) scale(0.4) rotate(-45deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(-50%) scale(1) rotate(0);
+  }
+}
+
+/*
+ * La estrella del logo completo también destella cada 3.5 s, igual que la
+ * estrella sola, girando sobre su propio centro.
+ */
+.brand-logo.show .logo-star {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: logo-sparkle 3.5s cubic-bezier(0.45, 0, 0.25, 1) 0.8s infinite;
+}
+
+@keyframes logo-sparkle {
+  0%,
+  62% {
+    transform: scale(1) rotate(0);
+  }
+  80% {
+    transform: scale(1.45) rotate(45deg);
+  }
+  100% {
+    transform: scale(1) rotate(90deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-logo.show .logo-star {
+    animation: none;
+  }
+}
+
+/* Logo horizontal: alto 1.35rem, ancho según su proporción (1196 x 122).
+   Toma el mismo color que el texto del encabezado (espresso sobre fondo crema). */
+.brand-logo {
+  width: 13.25rem;
+  height: 1.35rem;
+  color: inherit;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.nav ul {
+  display: flex;
+  gap: 1.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav ul a {
+  font-weight: 500;
+  text-decoration: none;
+  color: inherit;
+  opacity: 0.85;
+  transition: opacity 0.2s ease;
+}
+
+.nav ul a:hover {
+  opacity: 1;
+}
+
+/* Botón solo con borde redondeado, sin relleno */
+/* Botón del menú: se rellena de izquierda a derecha, como los demás botones */
+.nav-cta {
+  --fill: var(--skin);
+  --fill-fg: var(--ink);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0.45rem 1.15rem;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  color: inherit;
+  transition: color 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.header.on-light .nav-cta {
+  --fill: var(--ink);
+  --fill-fg: var(--skin);
+}
+
+.nav-cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--fill);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.nav-cta:hover,
+.nav-cta:focus-visible {
+  color: var(--fill-fg);
+}
+
+.nav-cta:hover::before,
+.nav-cta:focus-visible::before {
+  transform: scaleX(1);
+}
+
+.header :focus-visible {
+  outline-color: currentColor;
+}
+
+.menu-toggle {
+  display: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.menu-icon,
+.menu-icon::before,
+.menu-icon::after {
+  display: block;
+  width: 1.4rem;
+  height: 2px;
+  margin-inline: auto;
+  background: currentColor;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.menu-icon {
+  position: relative;
+}
+
+.menu-icon::before,
+.menu-icon::after {
+  content: '';
+  position: absolute;
+  left: 0;
+}
+
+.menu-icon::before {
+  top: -7px;
+}
+
+.menu-icon::after {
+  top: 7px;
+}
+
+.menu-icon.open {
+  background: transparent;
+}
+
+.menu-icon.open::before {
+  background: currentColor;
+  transform: translateY(7px) rotate(45deg);
+}
+
+.menu-icon.open::after {
+  background: currentColor;
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* En celular el menú se abre como un panel debajo del botón */
+@media (max-width: 860px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav {
+    position: absolute;
+    top: var(--header-h);
+    left: 0;
+    right: 0;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.25rem;
+    padding: 1rem var(--gutter) 1.75rem;
+    background: var(--skin);
+    color: var(--ink);
+    border-radius: 0 0 var(--radius) var(--radius);
+  }
+
+  .nav.open {
+    display: flex;
+  }
+
+  .nav ul {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .nav ul a {
+    display: block;
+    padding: 0.75rem 0;
+    font-size: var(--step-1);
+    opacity: 1;
+  }
+
+  .nav-cta {
+    justify-content: center;
+  }
+
+  /* Con el menú abierto, el botón de cerrar queda sobre fondo crema */
+  .header.menu-open .bar {
+    background: var(--skin);
+  }
+}

@@ -1,0 +1,137 @@
+.process {
+  background: var(--ink);
+  color: var(--skin);
+}
+
+.process .section-intro {
+  color: var(--sand);
+}
+
+.steps {
+  --progress: 0;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem;
+  margin: clamp(2.5rem, 5vw, 4rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Riel de la línea (apagado) y el haz que lo recorre (encendido) */
+.steps::before,
+.steps::after {
+  content: '';
+  position: absolute;
+  top: 1.25rem;
+  left: 0;
+  right: 0;
+  height: 2px;
+  border-radius: 2px;
+}
+
+.steps::before {
+  background: color-mix(in srgb, var(--beam) 25%, transparent);
+}
+
+.steps::after {
+  background: linear-gradient(90deg, var(--beam), var(--skin));
+  box-shadow: 0 0 10px 1px rgb(249 242 228 / 0.55);
+  transform: scaleX(var(--progress));
+  transform-origin: left center;
+}
+
+.steps li {
+  position: relative;
+  z-index: 1;
+}
+
+.num {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-bottom: 1.25rem;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 2px solid color-mix(in srgb, var(--beam) 45%, transparent);
+  color: color-mix(in srgb, var(--skin) 55%, var(--ink));
+  font-weight: 700;
+  position: relative;
+  transition:
+    background-color 0.4s ease,
+    border-color 0.4s ease,
+    color 0.4s ease,
+    box-shadow 0.4s ease,
+    transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.steps h3,
+.steps p {
+  transition: opacity 0.4s ease;
+}
+
+.steps li:not(.on) h3,
+.steps li:not(.on) p {
+  opacity: 0.4;
+}
+
+/* Paso encendido: el número se ilumina como la punta del láser */
+.steps li.on .num {
+  background: var(--skin);
+  border-color: var(--skin);
+  color: var(--ink);
+  box-shadow: 0 0 16px 4px rgb(249 242 228 / 0.4);
+  transform: scale(1.08);
+}
+
+.steps h3 {
+  font-size: var(--step-1);
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.steps p {
+  color: color-mix(in srgb, var(--skin) 82%, var(--ink));
+}
+
+@media (max-width: 860px) {
+  .steps {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .steps::before,
+  .steps::after {
+    top: 0;
+    bottom: 0;
+    left: calc(1.25rem - 1px);
+    right: auto;
+    width: 2px;
+    height: auto;
+  }
+
+  .steps::after {
+    background: linear-gradient(180deg, var(--beam), var(--skin));
+    transform: scaleY(var(--progress));
+    transform-origin: center top;
+  }
+
+  .steps li {
+    padding-left: 3.75rem;
+  }
+
+  .num {
+    position: absolute;
+    left: 0;
+    top: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .num,
+  .steps h3,
+  .steps p {
+    transition: none;
+  }
+}

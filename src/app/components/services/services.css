@@ -1,0 +1,257 @@
+.services {
+  background: var(--skin);
+}
+
+.head {
+  max-width: 40rem;
+  margin: 0 auto clamp(2rem, 4vw, 3rem);
+  text-align: center;
+}
+
+.head .section-intro {
+  margin-inline: auto;
+}
+
+/*
+ * Tarjetas apiladas: cada tarjeta queda fija (sticky) un poco más abajo que la
+ * anterior, así al bajar la siguiente sube encima y se ve el borde de las de atrás.
+ */
+.stack {
+  display: grid;
+  /* Todas las tarjetas miden lo mismo que la más alta: así una tarjeta de atrás
+     nunca se asoma por debajo de la que sube encima */
+  grid-auto-rows: 1fr;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  padding-bottom: 2rem;
+}
+
+/* Título arriba y tratamientos abajo; las tarjetas más cortas llevan el espacio extra en el medio */
+.card {
+  position: sticky;
+  top: calc(var(--header-h) + 1rem + var(--i) * 1.25rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(2rem, 5vw, 3.5rem);
+  padding: clamp(1.75rem, 4vw, 3rem);
+  border-radius: var(--hero-radius);
+  box-shadow: 0 -10px 30px -18px rgb(74 58 52 / 0.5);
+}
+
+/* Colores por categoría */
+.theme-espresso {
+  background: var(--ink);
+  color: var(--skin);
+  --muted: var(--sand);
+  --rule: rgb(249 242 228 / 0.22);
+  --tag-bg: rgb(249 242 228 / 0.14);
+}
+
+.theme-cacao {
+  background: var(--accent);
+  color: var(--skin);
+  --muted: var(--sand);
+  --rule: rgb(249 242 228 / 0.26);
+  --tag-bg: rgb(249 242 228 / 0.16);
+}
+
+.theme-nude {
+  background: var(--nude);
+  color: var(--ink);
+  --muted: var(--ink);
+  --rule: rgb(74 58 52 / 0.25);
+  --tag-bg: rgb(74 58 52 / 0.1);
+}
+
+.theme-arena {
+  background: var(--sand);
+  color: var(--ink);
+  --muted: var(--ink);
+  --rule: rgb(74 58 52 / 0.2);
+  --tag-bg: rgb(74 58 52 / 0.08);
+}
+
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+}
+
+.card-head h3 {
+  font-size: clamp(2rem, 4.5vw, 3.75rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+}
+
+.count {
+  font-size: var(--step-0);
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.25rem clamp(1rem, 2vw, 1.75rem);
+  border-left: 1px solid var(--rule);
+}
+
+.list li:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+h4 {
+  font-size: var(--step-2);
+  line-height: 1.15;
+}
+
+.tech {
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: var(--tag-bg);
+  font-size: var(--step--1);
+  font-weight: 500;
+}
+
+.list p {
+  font-size: var(--step-0);
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+/* Con 4 tratamientos y poco ancho, pasan a 2 columnas */
+@media (max-width: 1100px) {
+  .list.many {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 1.5rem;
+  }
+
+  .list.many li:nth-child(odd) {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+.dots {
+  display: none;
+}
+
+/*
+ * Celular: las categorías se deslizan hacia la derecha (carrusel) en lugar de
+ * apilarse. Se asoma un pedazo de la siguiente tarjeta para invitar a deslizar.
+ */
+@media (max-width: 860px) {
+  .stack {
+    display: flex;
+    gap: 0.75rem;
+    margin-inline: calc(-1 * var(--gutter));
+    padding: 0 var(--gutter) 0.5rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+
+  .stack::-webkit-scrollbar {
+    display: none;
+  }
+
+  .card {
+    position: static;
+    flex: 0 0 86%;
+    /* Todas miden lo mismo; la lista va justo debajo del título */
+    justify-content: flex-start;
+    gap: 1.25rem;
+    min-height: auto;
+    padding: 1.5rem 1.35rem;
+    scroll-snap-align: start;
+    box-shadow: none;
+  }
+
+  .card-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
+
+  .card-head h3 {
+    font-size: 1.75rem;
+  }
+
+  .list,
+  .list.many {
+    grid-template-columns: 1fr;
+    row-gap: 0;
+  }
+
+  .list li,
+  .list.many li:nth-child(odd) {
+    gap: 0.4rem;
+    padding: 0.8rem 0;
+    border-left: 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  h4 {
+    font-size: var(--step-1);
+  }
+
+  .list p {
+    font-size: var(--step--1);
+  }
+
+  .dots {
+    display: flex;
+    justify-content: center;
+    gap: 0.1rem;
+    margin-top: 0.75rem;
+  }
+
+  /* El botón es más grande que el punto, para que sea fácil de tocar */
+  .dot {
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  .dot::before {
+    content: '';
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 999px;
+    background: var(--line);
+    transition: width 0.3s ease, background-color 0.3s ease;
+  }
+
+  .dot.on::before {
+    width: 1.5rem;
+    background: var(--ink);
+  }
+}
+
+/* Pantallas bajas (computador): sin apilado, para que el contenido de la tarjeta no quede cortado */
+@media (max-height: 600px) {
+  .card {
+    position: static;
+  }
+}

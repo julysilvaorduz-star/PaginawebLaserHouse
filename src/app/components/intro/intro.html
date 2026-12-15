@@ -1,0 +1,18 @@
+<div class="intro" aria-hidden="true">
+  <!-- El telón: solo el fondo sube -->
+  <div class="curtain"></div>
+
+  <!-- El logo y la línea: al subir el telón se deslizan hasta su lugar en la portada -->
+  <div class="content" #content>
+    <p class="wordmark">Láser House</p>
+
+    <div class="line">
+      <span class="fill"></span>
+      <span class="dot dot-left"></span>
+      <span class="dot dot-right"></span>
+      <svg class="star" [attr.viewBox]="starViewBox" focusable="false">
+        <path [attr.d]="starPath" />
+      </svg>
+    </div>
+  </div>
+</div>

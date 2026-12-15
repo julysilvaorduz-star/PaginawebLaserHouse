@@ -1,0 +1,286 @@
+.contact {
+  background: var(--sand-light);
+  color: var(--ink);
+  padding-block: clamp(3.5rem, 8vw, 6rem);
+  /* Que el encabezado fijo no tape el título al bajar desde un botón "Agendar" */
+  scroll-margin-top: var(--header-h);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(2.5rem, 6vw, 5.5rem);
+  align-items: center;
+}
+
+/* ---------- Celular con la vista previa ---------- */
+.phone {
+  width: 18.5rem;
+  aspect-ratio: 9 / 18.5;
+  padding: 0.65rem;
+  border-radius: 2.75rem;
+  background: #2a221f;
+  box-shadow:
+    0 40px 70px -35px rgb(74 58 52 / 0.7),
+    inset 0 0 0 2px rgb(255 255 255 / 0.06);
+  transform: rotate(-4deg);
+}
+
+.screen {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 2.2rem;
+  /* Fondo del chat con puntitos, como un papel tapiz suave */
+  background:
+    radial-gradient(rgb(168 131 108 / 0.18) 1px, transparent 1.5px) 0 0 / 14px 14px,
+    #efe3d2;
+}
+
+.chat-head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1.6rem 1rem 0.75rem;
+  background: var(--ink);
+  color: var(--skin);
+  font-size: var(--step--1);
+  line-height: 1.2;
+}
+
+.chat-head small {
+  display: block;
+  color: var(--sand);
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--skin);
+  color: var(--ink);
+}
+
+.chat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1rem 0.8rem;
+}
+
+.bubble {
+  white-space: pre-line;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.chat .bubble {
+  align-self: flex-end;
+  max-width: 92%;
+  padding: 0.6rem 0.75rem 0.4rem;
+  border-radius: 14px 14px 3px 14px;
+  background: var(--surface);
+  box-shadow: 0 2px 4px rgb(74 58 52 / 0.12);
+}
+
+/* Mensaje de bienvenida de Láser House (a la izquierda, como mensaje recibido) */
+.chat .incoming {
+  align-self: flex-start;
+  margin-bottom: auto;
+  border-radius: 14px 14px 14px 3px;
+  background: var(--ink);
+  color: var(--skin);
+  padding-bottom: 0.6rem;
+}
+
+.meta {
+  display: block;
+  margin-top: 0.15rem;
+  text-align: right;
+  font-size: 0.6875rem;
+  color: var(--beam);
+}
+
+.bubble-inline {
+  display: none;
+}
+
+/* ---------- Título y formulario ---------- */
+.contact h2 {
+  font-size: var(--step-4);
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+.beam {
+  position: relative;
+  width: min(14rem, 60%);
+  height: 2px;
+  margin: 1.4rem 0;
+}
+
+.beam-line {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--ink-soft), var(--nude));
+}
+
+.beam-dot {
+  position: absolute;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--skin);
+  box-shadow: 0 0 0 2px var(--ink-soft);
+  transform: translate(-50%, -50%);
+}
+
+.beam-dot-left {
+  left: 0;
+}
+
+.beam-dot-right {
+  left: 100%;
+}
+
+.lead {
+  max-width: 32rem;
+  margin-bottom: 1.75rem;
+  font-size: var(--step-1);
+  color: var(--ink);
+}
+
+.form {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.1rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.4rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.field > span,
+.field legend {
+  padding: 0;
+  font-size: var(--step--1);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+small {
+  font-weight: 400;
+}
+
+input:not([type='radio']),
+select {
+  width: 100%;
+  min-height: 2.9rem;
+  padding: 0.6rem 0.9rem;
+  border: 1.5px solid transparent;
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+
+input:not([type='radio']):focus,
+select:focus {
+  outline: none;
+  border-color: var(--ink-soft);
+  box-shadow: 0 0 0 3px rgb(168 131 108 / 0.25);
+}
+
+/* Opciones como pastillas (sede y franja) */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  position: relative;
+  cursor: pointer;
+}
+
+.chip input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.chip span {
+  display: inline-block;
+  padding: 0.5rem 1.05rem;
+  border-radius: 999px;
+  background: var(--surface);
+  font-weight: 500;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.chip input:checked + span {
+  background: var(--ink);
+  color: var(--skin);
+}
+
+.chip input:focus-visible + span {
+  outline: 2px solid var(--ink-soft);
+  outline-offset: 2px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin-top: 0.4rem;
+}
+
+.direct {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.note {
+  font-size: var(--step--1);
+  color: var(--ink-soft);
+}
+
+@media (max-width: 960px) {
+  .layout,
+  .row {
+    grid-template-columns: 1fr;
+  }
+
+  .phone {
+    display: none;
+  }
+
+  .bubble-inline {
+    display: block;
+    padding: 0.75rem 0.9rem;
+    border-radius: 14px 14px 3px 14px;
+    background: var(--surface);
+  }
+
+  .actions .btn {
+    flex: 1 1 100%;
+  }
+}

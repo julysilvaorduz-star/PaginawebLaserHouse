@@ -1,0 +1,196 @@
+/*
+ * La sección sube por encima de la portada fija como una tarjeta:
+ * esquinas de arriba redondeadas y sombra suave hacia arriba.
+ */
+:host {
+  margin-top: calc(-1 * var(--hero-radius));
+  border-radius: var(--hero-radius) var(--hero-radius) 0 0;
+  box-shadow: 0 -18px 40px -20px rgb(74 58 52 / 0.45);
+}
+
+.tattoo {
+  position: relative;
+  overflow: hidden;
+  border-radius: inherit;
+  background: var(--paper);
+  padding-block: clamp(2.5rem, 4.5vw, 3.5rem);
+}
+
+/* Partículas: mitad izquierda, desvaneciéndose hacia el centro */
+.ink {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 55%;
+  height: 100%;
+  pointer-events: none;
+  mask-image: linear-gradient(90deg, #000 0%, #000 45%, transparent 100%);
+}
+
+.layout {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 3rem clamp(2rem, 6vw, 5rem);
+  align-items: center;
+}
+
+.text .btn {
+  margin-top: 2rem;
+}
+
+.tag {
+  display: inline-block;
+  margin-bottom: 1rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: var(--sand-light);
+  font-size: var(--step--1);
+  font-weight: 500;
+}
+
+/* El video va pegado al borde derecho del contenido */
+.media {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.stage {
+  position: relative;
+  width: 100%;
+  max-width: 380px;
+}
+
+/* Halo cálido detrás del video */
+.stage::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 150%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(208 174 146 / 0.55) 0%, rgb(208 174 146 / 0) 65%);
+  pointer-events: none;
+}
+
+.clip {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  border-radius: var(--radius);
+  background: var(--ink);
+  box-shadow: 0 30px 50px -30px rgb(74 58 52 / 0.55);
+}
+
+/* Tarjetas flotantes sobre el video */
+.chips {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  position: absolute;
+  z-index: 1;
+  width: max-content;
+  max-width: 15.5rem;
+  padding: 0.8rem 1rem;
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 16px 34px -16px rgb(74 58 52 / 0.5);
+  animation: float 5s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -1.7s);
+}
+
+/* Se alternan: arriba a la izquierda, al medio a la derecha, abajo a la izquierda */
+.chip:nth-child(1) {
+  top: 7%;
+  right: calc(100% - 3.5rem);
+}
+
+.chip:nth-child(2) {
+  top: 30%;
+  right: -1rem;
+}
+
+.chip:nth-child(3) {
+  bottom: 7%;
+  right: calc(100% - 2.5rem);
+}
+
+.chip h3 {
+  font-family: var(--font);
+  font-size: var(--step-0);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.chip p {
+  margin-top: 0.15rem;
+  font-size: var(--step--1);
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@media (max-width: 1100px) {
+  .chip {
+    max-width: 13rem;
+  }
+}
+
+@media (max-width: 860px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .ink {
+    width: 100%;
+    mask-image: linear-gradient(180deg, #000 0%, #000 30%, transparent 60%);
+  }
+
+  .media {
+    justify-content: center;
+  }
+
+  .stage {
+    max-width: 300px;
+  }
+
+  .clip {
+    max-height: 70svh;
+  }
+
+  /* En celular las tarjetas se apilan debajo del video */
+  .chips {
+    display: grid;
+    gap: 0.6rem;
+    margin-top: 1.25rem;
+  }
+
+  .chip,
+  .chip:nth-child(n) {
+    position: static;
+    width: auto;
+    max-width: none;
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chip {
+    animation: none;
+  }
+
+  .ink {
+    display: none;
+  }
+}
