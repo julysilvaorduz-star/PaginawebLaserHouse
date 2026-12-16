@@ -64,6 +64,7 @@ export const SITE = {
     'Depilación láser, eliminación de tatuajes y cicatrices, tratamientos faciales, manchas y rejuvenecimiento con HIFU, Morpheus8 y más. Sedes en Bogotá, Cajicá, Pereira y Tunja.',
   tagline: 'Depilación láser y tratamientos estéticos',
   instagram: 'https://www.instagram.com/laser_house.co/',
+  facebook: 'https://www.facebook.com/profile.php?id=61586608382801',
 };
 
 export const HERO = {
