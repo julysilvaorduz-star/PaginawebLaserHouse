@@ -80,10 +80,8 @@
 }
 
 .card-head h3 {
-  font-size: clamp(2rem, 4.5vw, 3.75rem);
-  font-weight: 700;
-  line-height: 1.02;
-  letter-spacing: -0.015em;
+  font-size: var(--step-3);
+  line-height: 1.05;
 }
 
 .count {
@@ -115,7 +113,7 @@
 }
 
 h4 {
-  font-size: var(--step-2);
+  font-size: var(--step-1);
   line-height: 1.15;
 }
 
@@ -190,7 +188,7 @@ h4 {
   }
 
   .card-head h3 {
-    font-size: 1.75rem;
+    font-size: var(--step-3);
   }
 
   .list,
@@ -212,7 +210,7 @@ h4 {
   }
 
   .list p {
-    font-size: var(--step--1);
+    font-size: var(--step-0);
   }
 
   .dots {

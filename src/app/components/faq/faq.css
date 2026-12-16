@@ -23,7 +23,9 @@ summary {
   align-items: center;
   gap: 1rem;
   padding: 1.1rem 0;
-  font-size: 1.0625rem;
+  /* Igual que los demás subtítulos de la página (Bodoni, 18px) */
+  font-family: var(--font-display);
+  font-size: var(--step-1);
   font-weight: 600;
   cursor: pointer;
   list-style: none;
@@ -42,6 +44,7 @@ summary::after {
   height: 2rem;
   border-radius: 50%;
   border: 1.5px solid var(--line);
+  font-family: var(--font);
   font-weight: 400;
   transition: transform 0.2s ease, background-color 0.2s ease;
 }

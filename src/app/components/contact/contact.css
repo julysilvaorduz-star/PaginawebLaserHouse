@@ -112,8 +112,6 @@
 
 /* ---------- Título y formulario ---------- */
 .contact h2 {
-  font-size: var(--step-4);
-  font-weight: 700;
   line-height: 1.05;
 }
 
@@ -152,7 +150,7 @@
 .lead {
   max-width: 32rem;
   margin-bottom: 1.75rem;
-  font-size: var(--step-1);
+  font-size: 1.0625rem; /* igual que la introducción de las demás secciones */
   color: var(--ink);
 }
 
