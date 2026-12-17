@@ -20,7 +20,7 @@ describe('App', () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('#menu-principal')?.textContent).toContain('Tatuajes');
+    expect(compiled.querySelector('#menu-principal')?.textContent).toContain('Servicios');
     const brand = compiled.querySelector('.header .brand');
     expect(brand?.getAttribute('aria-label')).toContain('Láser House');
     expect(brand?.querySelector('.monogram')?.textContent).toContain('L');

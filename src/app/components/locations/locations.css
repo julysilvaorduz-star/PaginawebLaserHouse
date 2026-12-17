@@ -57,7 +57,7 @@
 }
 
 .scroll-mode .list::after {
-  background: linear-gradient(180deg, var(--beam), var(--ink));
+  background: linear-gradient(180deg, var(--beam), var(--night));
   transform: scaleY(var(--p, 0));
   transform-origin: center top;
 }
@@ -68,7 +68,7 @@
 }
 
 .place.on {
-  background: var(--ink);
+  background: var(--night);
   color: var(--skin);
 }
 
@@ -211,7 +211,7 @@
   z-index: 1;
   padding: 0.45rem 0.9rem;
   border-radius: 999px;
-  background: var(--ink);
+  background: var(--night);
   color: var(--skin);
   font-size: var(--step--1);
   font-weight: 600;
@@ -261,7 +261,7 @@
   }
 
   .scroll-mode .list::after {
-    background: linear-gradient(90deg, var(--beam), var(--ink));
+    background: linear-gradient(90deg, var(--beam), var(--night));
     transform: scaleX(var(--p, 0));
     transform-origin: left center;
   }

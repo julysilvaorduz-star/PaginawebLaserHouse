@@ -40,7 +40,7 @@
 
 /* Colores por categoría */
 .theme-espresso {
-  background: var(--ink);
+  background: var(--night);
   color: var(--skin);
   --muted: var(--sand);
   --rule: rgb(247 243 236 / 0.22);
@@ -48,7 +48,7 @@
 }
 
 .theme-cacao {
-  background: var(--accent);
+  background: var(--ink-soft);
   color: var(--skin);
   --muted: var(--sand);
   --rule: rgb(247 243 236 / 0.26);

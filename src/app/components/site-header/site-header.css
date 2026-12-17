@@ -1,32 +1,19 @@
-/*
- * Transparente sobre la portada con texto crema.
- * Al bajar: sobre secciones claras, fondo chocolate con texto crema (.choco);
- * sobre secciones oscuras, fondo crema con texto chocolate (.on-light.solid).
- */
+/* Café muy oscuro, el mismo tono de la pared del fondo de la portada;
+   fijo arriba y por encima de ella */
 .header {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   z-index: 10;
+  background: var(--night);
   color: var(--skin);
-  border-bottom: 1px solid transparent;
+  border-bottom: 1px solid rgb(247 243 236 / 0.12);
   transition: color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
 }
 
 .header.on-light {
   color: var(--ink);
-}
-
-.header.solid {
-  background: var(--skin);
-  border-bottom-color: var(--line);
-}
-
-.header.choco {
-  background: var(--ink);
-  color: var(--skin);
-  border-bottom-color: rgb(247 243 236 / 0.12);
 }
 
 /* Ancho completo: marca a la izquierda, menú a la derecha */
@@ -202,7 +189,7 @@
 }
 
 /* En celular el menú se abre como un panel debajo del botón */
-@media (max-width: 1000px) {
+@media (max-width: 760px) {
   .menu-toggle {
     display: block;
   }

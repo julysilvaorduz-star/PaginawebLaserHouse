@@ -29,7 +29,7 @@
 .curtain {
   position: absolute;
   inset: 0;
-  background: var(--ink);
+  background: var(--night);
   animation: lift 0.8s cubic-bezier(0.76, 0, 0.24, 1) 2.5s forwards;
 }
 

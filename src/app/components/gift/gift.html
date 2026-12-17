@@ -1,9 +1,27 @@
 <section id="bonos" class="section gift">
-  <div class="wrap box">
-    <div>
+  <div class="wrap layout">
+    <div class="copy">
       <h2>{{ gift.title }}</h2>
-      <p class="section-intro">{{ gift.text }}</p>
+      <p class="text">{{ gift.text }}</p>
+      <a class="btn btn-cream" [href]="link" target="_blank" rel="noopener">{{ gift.cta }}</a>
     </div>
-    <a class="btn btn-primary" [href]="link" target="_blank" rel="noopener">{{ gift.cta }}</a>
+
+    <!-- Tarjeta de bono dibujada (decorativa) -->
+    <div class="card-stage" aria-hidden="true">
+      <div class="voucher back"></div>
+      <div class="voucher">
+        <div class="voucher-top">
+          <span class="monogram">L<span class="dot"></span>H</span>
+          <span class="label">Bono de regalo</span>
+        </div>
+        <div class="voucher-rule"></div>
+        <div class="voucher-lines">
+          <div class="field"><span>Para</span><i></i></div>
+          <div class="field"><span>De</span><i></i></div>
+          <div class="field"><span>Tratamiento</span><i></i></div>
+        </div>
+        <div class="voucher-foot">Láser House · Bogotá · Cajicá · Pereira · Tunja</div>
+      </div>
+    </div>
   </div>
 </section>

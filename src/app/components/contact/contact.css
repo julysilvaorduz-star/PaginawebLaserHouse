@@ -19,7 +19,7 @@
   aspect-ratio: 9 / 18.5;
   padding: 0.65rem;
   border-radius: 2.75rem;
-  background: var(--ink);
+  background: var(--night);
   box-shadow:
     0 40px 70px -35px rgb(73 55 43 / 0.7),
     inset 0 0 0 2px rgb(255 255 255 / 0.06);
@@ -43,7 +43,7 @@
   align-items: center;
   gap: 0.6rem;
   padding: 1.6rem 1rem 0.75rem;
-  background: var(--ink);
+  background: var(--night);
   color: var(--skin);
   font-size: var(--step--1);
   line-height: 1.2;
@@ -93,7 +93,7 @@
   align-self: flex-start;
   margin-bottom: auto;
   border-radius: 14px 14px 14px 3px;
-  background: var(--ink);
+  background: var(--night);
   color: var(--skin);
   padding-bottom: 0.6rem;
 }
@@ -236,7 +236,7 @@ select:focus {
 }
 
 .chip input:checked + span {
-  background: var(--ink);
+  background: var(--night);
   color: var(--skin);
 }
 
@@ -286,4 +286,10 @@ select:focus {
   .actions .btn {
     flex: 1 1 100%;
   }
+}
+
+/* Botón de envío en el café muy oscuro de la sección */
+.contact .btn-primary {
+  --btn-bg: var(--night);
+  --btn-border: var(--night);
 }

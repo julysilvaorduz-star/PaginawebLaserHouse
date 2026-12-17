@@ -23,7 +23,7 @@
   overflow: hidden;
   text-align: left;
   color: #fff;
-  background: var(--ink);
+  background: var(--night);
 }
 
 /* Imagen de fondo tal cual, sin filtros ni capas encima */
@@ -37,20 +37,25 @@
 
 .bg img {
   object-fit: cover;
-  /* La persona está a la derecha: en pantallas angostas se enfoca su rostro */
-  object-position: 78% 30%;
+  /* La persona está en el centro: en pantallas angostas se enfoca su rostro */
+  object-position: 55% 35%;
 }
 
 /* Pantallas más anchas que la foto: se muestra completa (sin acercarla),
    pegada a la derecha; a la izquierda sigue el mismo café del borde de la foto */
 @media (min-aspect-ratio: 16/9) {
   .bg {
-    background: #20170e;
+    background: #1d150f;
   }
 
+  /* La foto ocupa todo el alto, pegada a la derecha; solo su borde izquierdo
+     se funde con el fondo para que no se note el corte */
   .bg img {
-    object-fit: contain;
-    object-position: right center;
+    left: auto;
+    right: 0;
+    width: auto;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 10%);
+    mask-image: linear-gradient(to right, transparent, #000 10%);
   }
 }
 
@@ -123,9 +128,10 @@ h1 {
   outline-color: #fff;
 }
 
+/* Celular: el rostro queda a la derecha y el texto sobre la pared oscura */
 @media (max-width: 700px) {
   .bg img {
-    object-position: 50% 30%;
+    object-position: 100% 30%;
   }
 }
 

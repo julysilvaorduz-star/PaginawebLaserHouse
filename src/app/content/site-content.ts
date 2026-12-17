@@ -91,20 +91,37 @@ export const PROMO = {
 };
 
 /**
- * Depilación láser: zonas que la persona puede marcar para pedir su cotización.
- * ⚠ Aún sin precios: la calculadora con precios, paquetes y ahorro (Etapa 3)
- * se publica cuando Láser House confirme la lista de precios por sede.
+ * Calculadora de depilación láser: precio por sesión de cada zona (COP),
+ * igual en todas las sedes. "Full Body" incluye todas las zonas.
  */
-export const DEPILATION_ZONES = [
-  'Axilas',
-  'Rostro',
-  'Brazos',
-  'Bikini',
-  'Glúteos',
-  'Media pierna',
-  'Pierna completa',
-  'Full Body',
+export interface DepilationZone {
+  name: string;
+  price: number;
+}
+
+export const DEPILATION_ZONES: DepilationZone[] = [
+  { name: 'Axilas', price: 45_000 },
+  { name: 'Rostro', price: 45_000 },
+  { name: 'Brazos', price: 45_000 },
+  { name: 'Bikini', price: 60_000 },
+  { name: 'Glúteos', price: 45_000 },
+  { name: 'Media pierna', price: 60_000 },
+  { name: 'Pierna completa', price: 80_000 },
+  { name: 'Full Body', price: 220_000 },
 ];
+
+/**
+ * Paquetes: 25 % de descuento sobre (precio por sesión × sesiones), redondeado
+ * hacia abajo a la decena de mil (ej. $472.500 → $470.000).
+ * El paquete se paga completo el día de la primera sesión.
+ */
+export const DEPILATION_PACKAGES = {
+  sessions: [6, 8, 10, 12, 14],
+  discount: 0.25,
+  roundDownTo: 10_000,
+  payment: 'Efectivo, tarjeta débito o crédito.',
+  conditions: 'El paquete se paga completo el día de la primera sesión para conservar el precio promocional.',
+};
 
 /**
  * Franjas destacadas debajo de la portada (tatuajes y depilación).
@@ -146,8 +163,8 @@ export const HIGHLIGHTS: Highlight[] = [
 
 /** Bonos de regalo. ⚠ Montos, vigencia y condiciones los define Láser House (Etapa 3). */
 export const GIFT = {
-  title: 'Bonos de regalo',
-  text: 'Regala un tratamiento de Láser House. Escríbenos por WhatsApp y te contamos los montos y condiciones disponibles.',
+  title: 'Regala piel suave',
+  text: 'Bonos de regalo para depilación láser o cualquier tratamiento de Láser House. Escríbenos y te contamos los montos y condiciones.',
   cta: 'Pedir un bono por WhatsApp',
   whatsappMessage: 'Hola, Láser House. Quiero información sobre los bonos de regalo. Escribo desde la web (bonos).',
 };

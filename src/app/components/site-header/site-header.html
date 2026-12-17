@@ -1,10 +1,4 @@
-<header
-  class="header"
-  [class.on-light]="(scrolled() && overDark()) || menuOpen()"
-  [class.solid]="scrolled() && overDark()"
-  [class.choco]="scrolled() && !overDark() && !menuOpen()"
-  [class.menu-open]="menuOpen()"
->
+<header class="header" [class.on-light]="menuOpen()" [class.menu-open]="menuOpen()">
   <!-- Barra de promoción: se edita en site-content.ts (PROMO); vacía = oculta -->
   @if (promo.text) {
     <p class="promo">

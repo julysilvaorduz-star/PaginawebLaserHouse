@@ -7,6 +7,7 @@
  * café sobre beige 4.6:1. La arena es solo decorativa (no para texto sobre claro).
  */
 :root {
+  --night: #1d150f;        /* Café muy oscuro (pared del hero): encabezado y secciones oscuras */
   --ink: #49372b;          /* Café oscuro: texto principal, botón principal y fondos oscuros */
   --ink-soft: #795c46;     /* Café: texto secundario y acentos */
   --skin: #f7f3ec;         /* Crema: fondo general */
@@ -272,7 +273,7 @@ html.intro-handoff:not(.intro-done) .hero .beam {
   place-items: center;
   width: 2.25rem;
   height: 2.25rem;
-  color: var(--ink);
+  color: var(--night);
 }
 
 .lh-pin svg {
@@ -298,7 +299,7 @@ html.intro-handoff:not(.intro-done) .hero .beam {
   left: 50%;
   padding: 0.35rem 0.75rem;
   border-radius: 999px;
-  background: var(--ink);
+  background: var(--night);
   color: var(--skin);
   font: 600 0.8125rem/1.2 var(--font);
   white-space: nowrap;
@@ -352,7 +353,8 @@ html.intro-handoff:not(.intro-done) .hero .beam {
 app-hero + * {
   position: relative;
   margin-top: calc(-1 * var(--hero-radius));
-  overflow: hidden;
+  /* clip (no hidden) para no romper las tarjetas fijas (sticky) de adentro */
+  overflow: clip;
   border-radius: var(--hero-radius) var(--hero-radius) 0 0;
   box-shadow: 0 -18px 40px -20px rgb(73 55 43 / 0.45);
 }

@@ -1,11 +1,31 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, afterNextRender, computed, inject, signal } from '@angular/core';
 import { Booking } from '../../services/booking';
-import { DEPILATION_ZONES, LOCATIONS, MAIN_WHATSAPP, whatsappLink } from '../../content/site-content';
+import {
+  DEPILATION_PACKAGES,
+  DEPILATION_ZONES,
+  LOCATIONS,
+  MAIN_WHATSAPP,
+  whatsappLink,
+} from '../../content/site-content';
+
+const FULL_BODY = 'Full Body';
+
+/** Línea del recibo. `key` cambia cuando cambia el valor, así la línea se "reimprime". */
+interface ReceiptLine {
+  key: string;
+  label: string;
+  value: string;
+  kind?: 'muted' | 'strike' | 'discount' | 'total';
+}
+
+/** $1.050.000 (pesos colombianos, sin decimales). */
+function cop(value: number): string {
+  return '$' + Math.round(value).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+}
 
 /**
- * "Calcula tu paquete" (depilación láser). Por ahora la persona marca zonas y
- * sede y envía la cotización por WhatsApp. ⚠ Los precios, paquetes y el ahorro
- * se agregan en la Etapa 3, cuando Láser House confirme la lista de precios.
+ * Calculadora de depilación láser con forma de recibo: a medida que la persona
+ * elige zonas, sesiones y sede, las líneas se van "imprimiendo" en el recibo.
  */
 @Component({
   selector: 'app-quote',
@@ -15,28 +35,122 @@ import { DEPILATION_ZONES, LOCATIONS, MAIN_WHATSAPP, whatsappLink } from '../../
 export class Quote {
   protected readonly booking = inject(Booking);
   protected readonly zones = DEPILATION_ZONES;
+  protected readonly packages = DEPILATION_PACKAGES;
   protected readonly cities = LOCATIONS.map((l) => l.city);
+  protected readonly cop = cop;
 
   protected readonly selected = signal<string[]>([]);
+  /** 1 = sesión individual; 6, 8, 10… = paquete. */
+  protected readonly sessions = signal(1);
+  protected readonly error = signal('');
+  /** Fecha del recibo (se pone en el navegador, no al compilar). */
+  protected readonly date = signal('');
 
-  protected readonly ready = computed(() => this.selected().length > 0 && !!this.booking.sede());
+  protected readonly chosenZones = computed(() => this.zones.filter((z) => this.selected().includes(z.name)));
+  protected readonly perSession = computed(() => this.chosenZones().reduce((sum, z) => sum + z.price, 0));
+  protected readonly before = computed(() => this.perSession() * this.sessions());
+  protected readonly total = computed(() => this.priceFor(this.sessions()));
+  protected readonly savings = computed(() => this.before() - this.total());
+  protected readonly isPackage = computed(() => this.sessions() > 1);
 
-  protected readonly message = computed(() => {
-    const zones = this.selected().join(', ').toLowerCase();
-    return (
-      `Hola, Láser House. Quiero cotizar depilación láser en la sede ${this.booking.sede()}. ` +
-      `Zonas: ${zones}. Escribo desde la web (calculadora).`
-    );
+  /** Opciones del paso 2: sesión individual y paquetes, con su precio y ahorro. */
+  protected readonly plans = computed(() =>
+    [1, ...this.packages.sessions].map((n) => {
+      const before = this.perSession() * n;
+      const total = this.priceFor(n);
+      return { sessions: n, total, savings: before - total };
+    }),
+  );
+
+  /** Precio de n sesiones: con paquete, 25 % menos redondeado hacia abajo a la decena de mil. */
+  private priceFor(n: number): number {
+    const before = this.perSession() * n;
+    if (n === 1) {
+      return before;
+    }
+    const step = this.packages.roundDownTo;
+    return Math.floor((before * (1 - this.packages.discount)) / step) * step;
+  }
+
+  /** Líneas de precio del recibo, en el orden en que se imprimen. */
+  protected readonly priceLines = computed<ReceiptLine[]>(() => {
+    if (!this.chosenZones().length) {
+      return [];
+    }
+    const lines: ReceiptLine[] = [
+      { key: 'ps-' + this.perSession(), label: 'Precio por sesión', value: cop(this.perSession()) },
+    ];
+    if (this.isPackage()) {
+      const n = this.sessions();
+      lines.push(
+        { key: 'pk-' + n, label: `Paquete ${n} sesiones`, value: '', kind: 'muted' },
+        { key: 'an-' + this.before(), label: 'Antes', value: cop(this.before()), kind: 'strike' },
+        {
+          key: 'de-' + this.savings(),
+          label: `Descuento ${this.packages.discount * 100}%`,
+          value: '−' + cop(this.savings()),
+          kind: 'discount',
+        },
+      );
+    } else {
+      lines.push({ key: 'se-1', label: 'Sesión individual', value: '× 1', kind: 'muted' });
+    }
+    lines.push({ key: 'to-' + this.total(), label: 'Total', value: cop(this.total()), kind: 'total' });
+    return lines;
   });
 
+  protected readonly message = computed(() => {
+    const zones = this.chosenZones()
+      .map((z) => z.name.toLowerCase())
+      .join(', ');
+    const plan = this.isPackage()
+      ? `Plan: paquete de ${this.sessions()} sesiones por ${cop(this.total())} (antes ${cop(this.before())}).`
+      : `Plan: sesión individual por ${cop(this.total())}.`;
+    return [
+      `Hola, Láser House. Quiero cotizar depilación láser en la sede ${this.booking.sede()}.`,
+      `Zonas: ${zones}.`,
+      `Precio por sesión: ${cop(this.perSession())}.`,
+      plan,
+      'Escribo desde la web (calculadora).',
+    ].join('\n');
+  });
+
+  constructor() {
+    afterNextRender(() => {
+      this.date.set(new Date().toLocaleDateString('es-CO', { day: '2-digit', month: '2-digit', year: 'numeric' }));
+    });
+  }
+
   protected toggle(zone: string): void {
-    this.selected.update((list) =>
-      list.includes(zone) ? list.filter((z) => z !== zone) : this.zones.filter((z) => z === zone || list.includes(z)),
-    );
+    this.error.set('');
+    this.selected.update((list) => {
+      if (list.includes(zone)) {
+        return list.filter((z) => z !== zone);
+      }
+      // Full Body ya incluye todas las zonas: no se combina con las demás.
+      if (zone === FULL_BODY) {
+        return [FULL_BODY];
+      }
+      return [...list.filter((z) => z !== FULL_BODY), zone];
+    });
+  }
+
+  protected chooseSessions(n: number): void {
+    this.sessions.set(n);
+  }
+
+  protected chooseSede(city: string): void {
+    this.error.set('');
+    this.booking.sede.set(city);
   }
 
   protected send(): void {
-    if (!this.ready()) {
+    if (!this.chosenZones().length) {
+      this.error.set('Elige al menos una zona.');
+      return;
+    }
+    if (!this.booking.sede()) {
+      this.error.set('Elige tu sede para enviar la cotización.');
       return;
     }
     window.open(whatsappLink(MAIN_WHATSAPP, this.message()), '_blank', 'noopener');

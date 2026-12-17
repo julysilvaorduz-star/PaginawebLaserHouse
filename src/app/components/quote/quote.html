@@ -1,51 +1,136 @@
 <section id="calculadora" class="section quote">
   <div class="wrap layout">
-    <div class="head">
+    <!-- Opciones en tres pasos: zonas, plan y sede -->
+    <div class="options">
       <h2>Calcula tu paquete de depilación</h2>
       <p class="section-intro">
-        Marca las zonas que te interesan y tu sede. Te respondemos por WhatsApp con el precio por sesión y los
-        paquetes disponibles.
+        Arma tu cotización en tres pasos. En paquete tienes {{ packages.discount * 100 }}% de descuento.
       </p>
-    </div>
 
-    <div class="panel">
-      <fieldset class="field">
-        <legend>Zonas</legend>
+      <fieldset class="step">
+        <legend><span class="num" aria-hidden="true">1</span> Tus zonas</legend>
         <div class="chips">
-          @for (zone of zones; track zone) {
+          @for (zone of zones; track zone.name) {
             <label class="chip">
-              <input type="checkbox" [checked]="selected().includes(zone)" (change)="toggle(zone)" />
-              <span>{{ zone }}</span>
+              <input type="checkbox" [checked]="selected().includes(zone.name)" (change)="toggle(zone.name)" />
+              <span>{{ zone.name }} <small>{{ cop(zone.price) }}</small></span>
             </label>
           }
         </div>
       </fieldset>
 
-      <fieldset class="field">
-        <legend>Sede</legend>
+      <fieldset class="step">
+        <legend><span class="num" aria-hidden="true">2</span> Tu plan</legend>
+        <div class="plans">
+          @for (plan of plans(); track plan.sessions) {
+            <label class="plan">
+              <input
+                type="radio"
+                name="sesiones"
+                [checked]="sessions() === plan.sessions"
+                (change)="chooseSessions(plan.sessions)"
+              />
+              <span class="plan-box">
+                <span class="plan-name">
+                  {{ plan.sessions === 1 ? '1 sesión' : plan.sessions + ' sesiones' }}
+                </span>
+                @if (chosenZones().length) {
+                  <span class="plan-price">{{ cop(plan.total) }}</span>
+                  <span class="plan-save">
+                    {{ plan.savings ? 'Ahorras ' + cop(plan.savings) : 'Pago por sesión' }}
+                  </span>
+                } @else {
+                  <span class="plan-save">{{ plan.sessions === 1 ? 'Pago por sesión' : 'Paquete −25%' }}</span>
+                }
+              </span>
+            </label>
+          }
+        </div>
+      </fieldset>
+
+      <fieldset class="step">
+        <legend><span class="num" aria-hidden="true">3</span> Tu sede</legend>
         <div class="chips">
           @for (city of cities; track city) {
             <label class="chip">
               <input
                 type="radio"
                 name="sede-calculadora"
-                [value]="city"
                 [checked]="booking.sede() === city"
-                (change)="booking.sede.set(city)"
+                (change)="chooseSede(city)"
               />
               <span>{{ city }}</span>
             </label>
           }
         </div>
       </fieldset>
+    </div>
 
-      <button class="btn btn-primary" type="button" [disabled]="!ready()" (click)="send()">
-        Enviar mi cotización por WhatsApp
-      </button>
-      @if (!ready()) {
-        <p class="hint">Elige al menos una zona y tu sede.</p>
+    <!-- Recibo: sale de la "impresora" y crece con cada elección -->
+    <div class="printer">
+      <div class="slot" aria-hidden="true"></div>
+
+      <div class="paper-shadow">
+        <div class="paper" aria-live="polite">
+          <header class="receipt-head">
+            <span class="monogram" aria-hidden="true">L<span class="dot"></span>H</span>
+            <p class="brand">LÁSER HOUSE</p>
+            <p class="kind">Cotización · Depilación láser</p>
+          </header>
+
+          <div class="meta">
+            <div class="row"><span>Fecha</span><span>{{ date() }}</span></div>
+            @if (booking.sede(); as sede) {
+              @for (s of [sede]; track s) {
+                <div class="row line"><span>Sede</span><span>{{ s }}</span></div>
+              }
+            }
+          </div>
+
+          <div class="rule"></div>
+
+          @if (chosenZones().length) {
+            @for (zone of chosenZones(); track zone.name) {
+              <div class="row line">
+                <span>{{ zone.name }}</span><i class="dots"></i><span>{{ cop(zone.price) }}</span>
+              </div>
+            }
+
+            <div class="rule"></div>
+
+            @for (line of priceLines(); track line.key) {
+              <div class="row line" [class]="'row line ' + (line.kind ?? '')">
+                <span>{{ line.label }}</span>
+                @if (line.value) {
+                  <i class="dots"></i><span>{{ line.value }}</span>
+                }
+              </div>
+            }
+
+            @if (isPackage()) {
+              @for (s of [savings()]; track s) {
+                <p class="savings line">Ahorras {{ cop(s) }}</p>
+              }
+            }
+
+            <div class="rule"></div>
+
+            <p class="fine line">{{ packages.payment }}</p>
+            @if (isPackage()) {
+              <p class="fine line">{{ packages.conditions }}</p>
+            }
+            <p class="fine line">Precios de referencia. El valor final se confirma en la valoración.</p>
+            <p class="thanks line">¡Gracias por elegirnos!</p>
+          } @else {
+            <p class="empty">Elige tus zonas y aquí se imprime tu cotización.</p>
+          }
+        </div>
+      </div>
+
+      <button class="btn btn-primary send" type="button" (click)="send()">Enviar mi cotización por WhatsApp</button>
+      @if (error()) {
+        <p class="error" role="alert">{{ error() }}</p>
       }
-      <p class="note">Precios de referencia. El valor final se confirma en la valoración.</p>
     </div>
   </div>
 </section>
