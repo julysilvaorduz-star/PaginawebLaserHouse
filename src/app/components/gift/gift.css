@@ -48,6 +48,72 @@ h2 {
   outline-color: var(--skin);
 }
 
+/* Montos del bono */
+.amounts {
+  margin: 0.25rem 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.amounts legend {
+  margin-bottom: 0.6rem;
+  font-size: var(--step--1);
+  font-weight: 600;
+  color: var(--sand);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  position: relative;
+  cursor: pointer;
+}
+
+.chip input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.chip span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  border: 1px solid rgb(247 243 236 / 0.35);
+  border-radius: 999px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.chip input:checked + span {
+  border-color: var(--skin);
+  background: var(--skin);
+  color: var(--ink);
+}
+
+.chip input:focus-visible + span {
+  outline: 2px solid var(--skin);
+  outline-offset: 2px;
+}
+
+.result {
+  margin: 0;
+  color: var(--sand);
+  font-variant-numeric: tabular-nums;
+}
+
+.result strong {
+  color: var(--skin);
+  font-weight: 600;
+}
+
 /* ---------- Tarjeta de bono (a la izquierda en pantallas anchas) ---------- */
 .card-stage {
   order: -1;
@@ -60,7 +126,7 @@ h2 {
 .voucher {
   position: relative;
   width: min(100%, 26rem);
-  aspect-ratio: 1.6;
+  aspect-ratio: 1.4;
   display: flex;
   flex-direction: column;
   padding: clamp(1.25rem, 3vw, 1.75rem);
@@ -115,8 +181,35 @@ h2 {
 }
 
 .voucher-rule {
-  margin: 0.9rem 0 1rem;
+  margin: 0.8rem 0 0.9rem;
   border-top: 1.5px dashed var(--ink-soft);
+}
+
+.voucher-value {
+  display: grid;
+  gap: 0.1rem;
+  margin-bottom: 0.9rem;
+}
+
+.amount {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  animation: stamp 0.45s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+.bonus {
+  font-size: var(--step--1);
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
+@keyframes stamp {
+  from {
+    opacity: 0;
+    transform: translateY(-0.4rem);
+  }
 }
 
 .voucher-lines {
@@ -146,6 +239,10 @@ h2 {
   .voucher {
     transition: none;
   }
+
+  .amount {
+    animation: none;
+  }
 }
 
 @media (max-width: 860px) {
@@ -168,7 +265,7 @@ h2 {
 @media (max-width: 480px) {
   .voucher {
     aspect-ratio: auto;
-    min-height: 13.5rem;
+    min-height: 15rem;
   }
 
   .voucher-foot {

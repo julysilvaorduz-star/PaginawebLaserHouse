@@ -2,11 +2,30 @@
   <div class="wrap layout">
     <div class="copy">
       <h2>{{ gift.title }}</h2>
-      <p class="text">{{ gift.text }}</p>
-      <a class="btn btn-cream" [href]="link" target="_blank" rel="noopener">{{ gift.cta }}</a>
+      <p class="text">
+        {{ gift.text }} Por cada {{ cop(gift.bonusPer) }} que compras, te regalamos {{ cop(gift.bonus) }} más.
+      </p>
+
+      <fieldset class="amounts">
+        <legend>Valor del bono</legend>
+        <div class="chips">
+          @for (a of gift.amounts; track a) {
+            <label class="chip">
+              <input type="radio" name="bono" [checked]="amount() === a" (change)="amount.set(a)" />
+              <span>{{ cop(a) }}</span>
+            </label>
+          }
+        </div>
+      </fieldset>
+
+      <p class="result" aria-live="polite">
+        Pagas <strong>{{ cop(amount()) }}</strong> y regalas <strong>{{ cop(value()) }}</strong>
+      </p>
+
+      <a class="btn btn-cream" [href]="link()" target="_blank" rel="noopener">{{ gift.cta }}</a>
     </div>
 
-    <!-- Tarjeta de bono dibujada (decorativa) -->
+    <!-- Tarjeta de bono dibujada: muestra el valor que recibe quien lo regala -->
     <div class="card-stage" aria-hidden="true">
       <div class="voucher back"></div>
       <div class="voucher">
@@ -15,10 +34,15 @@
           <span class="label">Bono de regalo</span>
         </div>
         <div class="voucher-rule"></div>
+        <div class="voucher-value">
+          @for (v of [value()]; track v) {
+            <span class="amount">{{ cop(v) }}</span>
+          }
+          <span class="bonus">Incluye {{ cop(extra()) }} de regalo</span>
+        </div>
         <div class="voucher-lines">
           <div class="field"><span>Para</span><i></i></div>
           <div class="field"><span>De</span><i></i></div>
-          <div class="field"><span>Tratamiento</span><i></i></div>
         </div>
         <div class="voucher-foot">Láser House · Bogotá · Cajicá · Pereira · Tunja</div>
       </div>

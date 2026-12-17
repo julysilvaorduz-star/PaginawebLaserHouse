@@ -53,14 +53,28 @@ export class Quote {
   protected readonly savings = computed(() => this.before() - this.total());
   protected readonly isPackage = computed(() => this.sessions() > 1);
 
+  /** Regalo que corresponde al total elegido (o null). */
+  protected readonly gift = computed(() => this.giftFor(this.total()));
+
+  /** Siguiente regalo y cuánto falta para alcanzarlo. */
+  protected readonly nextGift = computed(() => {
+    const total = this.total();
+    const next = [...this.packages.gifts].reverse().find((g) => g.from > total);
+    return next && this.chosenZones().length ? { gift: next.gift, missing: next.from - total } : null;
+  });
+
   /** Opciones del paso 2: sesión individual y paquetes, con su precio y ahorro. */
   protected readonly plans = computed(() =>
     [1, ...this.packages.sessions].map((n) => {
       const before = this.perSession() * n;
       const total = this.priceFor(n);
-      return { sessions: n, total, savings: before - total };
+      return { sessions: n, total, savings: before - total, gift: this.giftFor(total) };
     }),
   );
+
+  private giftFor(total: number): string | null {
+    return this.packages.gifts.find((g) => total >= g.from)?.gift ?? null;
+  }
 
   /** Precio de n sesiones: con paquete, 25 % menos redondeado hacia abajo a la decena de mil. */
   private priceFor(n: number): number {
@@ -111,6 +125,7 @@ export class Quote {
       `Zonas: ${zones}.`,
       `Precio por sesión: ${cop(this.perSession())}.`,
       plan,
+      ...(this.gift() ? [`Regalo: ${this.gift()}.`] : []),
       'Escribo desde la web (calculadora).',
     ].join('\n');
   });

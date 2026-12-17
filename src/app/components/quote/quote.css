@@ -64,6 +64,7 @@ legend {
 
 .plan-box {
   display: grid;
+  align-content: start;
   gap: 0.15rem;
   height: 100%;
   min-height: 2.75rem;
@@ -92,6 +93,17 @@ legend {
   border-color: var(--ink);
   background: var(--ink);
   color: #fff;
+}
+
+.plan-gift {
+  justify-self: start;
+  margin-top: 0.3rem;
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  background: var(--sand);
+  color: var(--ink);
+  font-size: 0.75rem;
+  font-weight: 600;
 }
 
 .plan input:checked + .plan-box .plan-save {
@@ -299,6 +311,34 @@ legend {
   font-weight: 600;
   text-align: center;
   letter-spacing: 0.04em;
+}
+
+.gift {
+  display: grid;
+  gap: 0.15rem;
+  margin: 0.6rem 0 0;
+  padding: 0.65rem 0.75rem;
+  border-radius: 6px;
+  background: var(--night);
+  color: #fff;
+  text-align: center;
+  font-weight: 500;
+}
+
+.gift-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--nude);
+}
+
+.next {
+  margin: 0.6rem 0 0;
+  font-size: var(--step--1);
+  line-height: 1.45;
+  color: var(--ink-soft);
+  text-align: center;
 }
 
 .fine {

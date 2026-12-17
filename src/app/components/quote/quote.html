@@ -39,6 +39,9 @@
                   <span class="plan-save">
                     {{ plan.savings ? 'Ahorras ' + cop(plan.savings) : 'Pago por sesión' }}
                   </span>
+                  @if (plan.gift) {
+                    <span class="plan-gift">+ Regalo</span>
+                  }
                 } @else {
                   <span class="plan-save">{{ plan.sessions === 1 ? 'Pago por sesión' : 'Paquete −25%' }}</span>
                 }
@@ -110,6 +113,20 @@
             @if (isPackage()) {
               @for (s of [savings()]; track s) {
                 <p class="savings line">Ahorras {{ cop(s) }}</p>
+              }
+            }
+
+            @if (gift(); as g) {
+              @for (x of [g]; track x) {
+                <div class="gift line">
+                  <span class="gift-label">Regalo</span>
+                  <span>{{ x }}</span>
+                </div>
+              }
+            }
+            @if (nextGift(); as n) {
+              @for (x of [n.missing]; track x) {
+                <p class="next line">Te faltan {{ cop(x) }} para recibir de regalo: {{ n.gift }}.</p>
               }
             }
 

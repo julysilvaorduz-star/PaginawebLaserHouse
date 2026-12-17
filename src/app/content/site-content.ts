@@ -120,6 +120,15 @@ export const DEPILATION_PACKAGES = {
   discount: 0.25,
   roundDownTo: 10_000,
   payment: 'Efectivo, tarjeta débito o crédito.',
+  /**
+   * Regalos según el total que se paga (ya con descuento), de mayor a menor.
+   * Se entrega el del nivel más alto alcanzado (desde el monto indicado, inclusive).
+   */
+  gifts: [
+    { from: 1_500_000, gift: 'Hollywood Peel + 2 zonas de despigmentación' },
+    { from: 1_000_000, gift: '1 sesión de despigmentación en 2 zonas' },
+    { from: 600_000, gift: '1 sesión de despigmentación en 1 zona' },
+  ],
   conditions: 'El paquete se paga completo el día de la primera sesión para conservar el precio promocional.',
 };
 
@@ -164,9 +173,12 @@ export const HIGHLIGHTS: Highlight[] = [
 /** Bonos de regalo. ⚠ Montos, vigencia y condiciones los define Láser House (Etapa 3). */
 export const GIFT = {
   title: 'Regala piel suave',
-  text: 'Bonos de regalo para depilación láser o cualquier tratamiento de Láser House. Escríbenos y te contamos los montos y condiciones.',
-  cta: 'Pedir un bono por WhatsApp',
-  whatsappMessage: 'Hola, Láser House. Quiero información sobre los bonos de regalo. Escribo desde la web (bonos).',
+  text: 'Bonos de regalo para depilación láser o cualquier tratamiento de Láser House.',
+  /** Por cada $100.000 del bono, Láser House regala $30.000 más. */
+  bonusPer: 100_000,
+  bonus: 30_000,
+  amounts: [100_000, 200_000, 300_000, 500_000],
+  cta: 'Pedir este bono por WhatsApp',
 };
 
 /** Sección destacada de eliminación de tatuajes (va justo después de la portada). */
