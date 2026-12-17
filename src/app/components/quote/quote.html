@@ -1,0 +1,51 @@
+<section id="calculadora" class="section quote">
+  <div class="wrap layout">
+    <div class="head">
+      <h2>Calcula tu paquete de depilación</h2>
+      <p class="section-intro">
+        Marca las zonas que te interesan y tu sede. Te respondemos por WhatsApp con el precio por sesión y los
+        paquetes disponibles.
+      </p>
+    </div>
+
+    <div class="panel">
+      <fieldset class="field">
+        <legend>Zonas</legend>
+        <div class="chips">
+          @for (zone of zones; track zone) {
+            <label class="chip">
+              <input type="checkbox" [checked]="selected().includes(zone)" (change)="toggle(zone)" />
+              <span>{{ zone }}</span>
+            </label>
+          }
+        </div>
+      </fieldset>
+
+      <fieldset class="field">
+        <legend>Sede</legend>
+        <div class="chips">
+          @for (city of cities; track city) {
+            <label class="chip">
+              <input
+                type="radio"
+                name="sede-calculadora"
+                [value]="city"
+                [checked]="booking.sede() === city"
+                (change)="booking.sede.set(city)"
+              />
+              <span>{{ city }}</span>
+            </label>
+          }
+        </div>
+      </fieldset>
+
+      <button class="btn btn-primary" type="button" [disabled]="!ready()" (click)="send()">
+        Enviar mi cotización por WhatsApp
+      </button>
+      @if (!ready()) {
+        <p class="hint">Elige al menos una zona y tu sede.</p>
+      }
+      <p class="note">Precios de referencia. El valor final se confirma en la valoración.</p>
+    </div>
+  </div>
+</section>

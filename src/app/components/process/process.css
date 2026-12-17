@@ -36,7 +36,7 @@
 
 .steps::after {
   background: linear-gradient(90deg, var(--beam), var(--skin));
-  box-shadow: 0 0 10px 1px rgb(249 242 228 / 0.55);
+  box-shadow: 0 0 10px 1px rgb(247 243 236 / 0.55);
   transform: scaleX(var(--progress));
   transform-origin: left center;
 }
@@ -81,13 +81,13 @@
   background: var(--skin);
   border-color: var(--skin);
   color: var(--ink);
-  box-shadow: 0 0 16px 4px rgb(249 242 228 / 0.4);
+  box-shadow: 0 0 16px 4px rgb(247 243 236 / 0.4);
   transform: scale(1.08);
 }
 
 .steps h3 {
   font-size: var(--step-1);
-  font-weight: 600;
+  font-weight: 500;
   margin-bottom: 0.5rem;
 }
 

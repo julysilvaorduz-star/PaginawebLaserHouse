@@ -58,9 +58,9 @@
   margin: 0 0 var(--beam-gap);
   font-family: var(--font-display);
   font-size: var(--wordmark-size);
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.02;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.06em;
   text-align: center;
   /* En mayúsculas, como el logo (igual que en la portada) */
   text-transform: uppercase;
@@ -93,7 +93,7 @@
   position: absolute;
   inset: 0;
   background: linear-gradient(90deg, var(--sand), var(--beam) 50%, var(--sand));
-  box-shadow: 0 0 14px 1px rgb(235 215 190 / 0.6);
+  box-shadow: 0 0 14px 1px rgb(232 221 204 / 0.6);
   transform: scaleX(0);
   transform-origin: center;
   animation: open 0.8s cubic-bezier(0.65, 0, 0.35, 1) 0.9s forwards;
@@ -107,7 +107,7 @@
   height: 8px;
   border-radius: 50%;
   background: var(--skin);
-  box-shadow: 0 0 0 3px var(--beam), 0 0 18px 5px rgb(235 215 190 / 0.6);
+  box-shadow: 0 0 0 3px var(--beam), 0 0 18px 5px rgb(232 221 204 / 0.6);
   transform: translate(-50%, -50%);
   opacity: 0;
 }

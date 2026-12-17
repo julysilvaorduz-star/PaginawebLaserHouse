@@ -13,6 +13,8 @@
       Computador: tarjetas que se apilan (cada una queda fija arriba y la siguiente sube encima).
       Celular: carrusel que se desliza hacia la derecha.
     -->
+    <!-- Ancla del menú "Depilación láser": la primera tarjeta es la de tecnología láser -->
+    <span id="depilacion" class="anchor" aria-hidden="true"></span>
     <div class="stack" #stack (scroll)="onScroll()">
       @for (group of groups; track group.title; let i = $index) {
         <article class="card" [class]="'card theme-' + group.theme" [style.--i]="i">

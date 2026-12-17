@@ -43,6 +43,12 @@ export class Intro {
         return;
       }
 
+      // Solo hay traspaso si la portada tiene el logo grande donde aterrizar;
+      // si no, el logo de la entrada sube junto con el telón.
+      if (!document.querySelector('.hero .wordmark')) {
+        return;
+      }
+
       root.classList.add('intro-handoff');
 
       window.setTimeout(() => {

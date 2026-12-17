@@ -16,14 +16,14 @@ describe('App', () => {
     expect(fixture.componentInstance).toBeTruthy();
   });
 
-  it('should render the navigation and the brand (star + logo) in the header', async () => {
+  it('should render the navigation and the L·H monogram in the header', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelector('#menu-principal')?.textContent).toContain('Tatuajes');
     const brand = compiled.querySelector('.header .brand');
     expect(brand?.getAttribute('aria-label')).toContain('Láser House');
-    expect(brand?.querySelector('.brand-star')).toBeTruthy();
-    expect(brand?.querySelector('.brand-logo')).toBeTruthy();
+    expect(brand?.querySelector('.monogram')?.textContent).toContain('L');
+    expect(brand?.querySelector('.monogram')?.textContent).toContain('H');
   });
 });

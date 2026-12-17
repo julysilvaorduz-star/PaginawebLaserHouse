@@ -35,7 +35,7 @@
   gap: clamp(2rem, 5vw, 3.5rem);
   padding: clamp(1.75rem, 4vw, 3rem);
   border-radius: var(--hero-radius);
-  box-shadow: 0 -10px 30px -18px rgb(74 58 52 / 0.5);
+  box-shadow: 0 -10px 30px -18px rgb(73 55 43 / 0.5);
 }
 
 /* Colores por categoría */
@@ -43,32 +43,32 @@
   background: var(--ink);
   color: var(--skin);
   --muted: var(--sand);
-  --rule: rgb(249 242 228 / 0.22);
-  --tag-bg: rgb(249 242 228 / 0.14);
+  --rule: rgb(247 243 236 / 0.22);
+  --tag-bg: rgb(247 243 236 / 0.14);
 }
 
 .theme-cacao {
   background: var(--accent);
   color: var(--skin);
   --muted: var(--sand);
-  --rule: rgb(249 242 228 / 0.26);
-  --tag-bg: rgb(249 242 228 / 0.16);
+  --rule: rgb(247 243 236 / 0.26);
+  --tag-bg: rgb(247 243 236 / 0.16);
 }
 
 .theme-nude {
   background: var(--nude);
   color: var(--ink);
   --muted: var(--ink);
-  --rule: rgb(74 58 52 / 0.25);
-  --tag-bg: rgb(74 58 52 / 0.1);
+  --rule: rgb(73 55 43 / 0.25);
+  --tag-bg: rgb(73 55 43 / 0.1);
 }
 
 .theme-arena {
   background: var(--sand);
   color: var(--ink);
   --muted: var(--ink);
-  --rule: rgb(74 58 52 / 0.2);
-  --tag-bg: rgb(74 58 52 / 0.08);
+  --rule: rgb(73 55 43 / 0.2);
+  --tag-bg: rgb(73 55 43 / 0.08);
 }
 
 .card-head {
@@ -224,8 +224,8 @@ h4 {
   .dot {
     display: grid;
     place-items: center;
-    width: 1.75rem;
-    height: 1.75rem;
+    width: 2.75rem;
+    height: 2.75rem;
     padding: 0;
     border: 0;
     background: none;
@@ -252,4 +252,11 @@ h4 {
   .card {
     position: static;
   }
+}
+
+/* Desde el menú ("Depilación láser") el encabezado fijo no tapa la tarjeta */
+.anchor {
+  display: block;
+  height: 0;
+  scroll-margin-top: calc(var(--header-h) + 1.5rem);
 }

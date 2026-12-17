@@ -67,12 +67,89 @@ export const SITE = {
   facebook: 'https://www.facebook.com/profile.php?id=61586608382801',
 };
 
+/**
+ * Portada. ⚠ Título y subtítulo pendientes de aprobación por escrito de Laura
+ * (tarea 1.3 del plan de mejoramiento).
+ */
 export const HERO = {
-  title: 'Depilación láser y tratamientos estéticos en Bogotá, Cajicá, Pereira y Tunja',
-  subtitle:
-    'Empieza con una valoración: revisamos tu piel y tus objetivos, y te recomendamos el tratamiento y el plan de sesiones.',
-  primaryCta: 'Agendar valoración',
-  secondaryCta: 'Ver servicios',
+  title: 'Tu piel, sin vello, manchas ni tatuajes',
+  subtitle: 'Láser de diodo, picosegundos y CO2 en Bogotá, Cajicá, Pereira y Tunja.',
+  primaryCta: 'Cotizar por WhatsApp',
+  whatsappMessage: 'Hola, Láser House. Quiero cotizar un tratamiento. Escribo desde la web (portada).',
+  secondaryCta: 'Calcular mi paquete',
+};
+
+/**
+ * Barra de promoción arriba del encabezado. Para mostrarla, escribe el texto de
+ * la promoción vigente; para ocultarla, déjalo vacío (''). El enlace es opcional.
+ * No publicar promociones que Láser House no haya confirmado.
+ */
+export const PROMO = {
+  text: '',
+  linkLabel: '',
+  linkHref: '',
+};
+
+/**
+ * Depilación láser: zonas que la persona puede marcar para pedir su cotización.
+ * ⚠ Aún sin precios: la calculadora con precios, paquetes y ahorro (Etapa 3)
+ * se publica cuando Láser House confirme la lista de precios por sede.
+ */
+export const DEPILATION_ZONES = [
+  'Axilas',
+  'Rostro',
+  'Brazos',
+  'Bikini',
+  'Glúteos',
+  'Media pierna',
+  'Pierna completa',
+  'Full Body',
+];
+
+/**
+ * Franjas destacadas debajo de la portada (tatuajes y depilación).
+ * ⚠ Textos pendientes de aprobación de Laura.
+ */
+export interface Highlight {
+  title: string;
+  text: string;
+  points: string[];
+  cta: string;
+  /** Enlace interno (#calculadora) o mensaje de WhatsApp. */
+  href?: string;
+  whatsappMessage?: string;
+  image: string;
+  imageAlt: string;
+}
+
+export const HIGHLIGHTS: Highlight[] = [
+  {
+    title: 'Eliminación de tatuajes',
+    text: 'Láser de picosegundos que fragmenta la tinta para aclarar o borrar tu tatuaje, sesión a sesión.',
+    points: ['Borrado total o parcial', 'Plan según tu tatuaje', 'Prevaloración por WhatsApp'],
+    cta: 'Enviar foto por WhatsApp',
+    whatsappMessage:
+      'Hola, Láser House. Quiero cotizar eliminación de tatuajes. Les envío una foto de mi tatuaje. Escribo desde la web (portada).',
+    image: 'media/tatuajes-foto',
+    imageAlt: 'Sesión de eliminación de tatuaje con láser en el antebrazo',
+  },
+  {
+    title: 'Depilación láser',
+    text: 'Láser Diodo Trionda para reducir el vello de forma duradera en rostro y cuerpo.',
+    points: ['Rostro y cuerpo', 'Paquetes por zonas', 'Valoración antes de empezar'],
+    cta: 'Calcular mi paquete',
+    href: '#calculadora',
+    image: 'media/depilacion',
+    imageAlt: 'Piernas de una paciente en la camilla de Láser House',
+  },
+];
+
+/** Bonos de regalo. ⚠ Montos, vigencia y condiciones los define Láser House (Etapa 3). */
+export const GIFT = {
+  title: 'Bonos de regalo',
+  text: 'Regala un tratamiento de Láser House. Escríbenos por WhatsApp y te contamos los montos y condiciones disponibles.',
+  cta: 'Pedir un bono por WhatsApp',
+  whatsappMessage: 'Hola, Láser House. Quiero información sobre los bonos de regalo. Escribo desde la web (bonos).',
 };
 
 /** Sección destacada de eliminación de tatuajes (va justo después de la portada). */

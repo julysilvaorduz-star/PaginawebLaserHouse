@@ -23,10 +23,10 @@ summary {
   align-items: center;
   gap: 1rem;
   padding: 1.1rem 0;
-  /* Igual que los demás subtítulos de la página (Bodoni, 18px) */
+  /* Igual que los demás subtítulos de la página (Newsreader, 18px) */
   font-family: var(--font-display);
   font-size: var(--step-1);
-  font-weight: 600;
+  font-weight: 500;
   cursor: pointer;
   list-style: none;
 }

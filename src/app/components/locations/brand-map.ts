@@ -12,21 +12,21 @@ export const MAP_STYLE_URL = 'https://tiles.openfreemap.org/styles/positron';
  * que el mapa no se vea pálido.
  */
 const C = {
-  land: '#ead8c0',
-  residential: '#e3cdb2',
-  park: '#d6c6a0',
-  water: '#b39b84',
-  building: '#d2b598',
-  roadMinor: '#fffaf2',
-  roadMajor: '#fffaf2',
-  roadCasing: '#c4a487',
-  motorway: '#d0ae92',
-  motorwayCasing: '#a8836c',
-  rail: '#a8836c',
-  boundary: '#77574a',
-  text: '#4a3a34',
-  textStrong: '#4a3a34',
-  halo: '#f9f2e4',
+  land: '#e8ddcc',
+  residential: '#e8ddcc',
+  park: '#c9b69e',
+  water: '#c9b69e',
+  building: '#c9b69e',
+  roadMinor: '#f7f3ec',
+  roadMajor: '#f7f3ec',
+  roadCasing: '#c9b69e',
+  motorway: '#c9b69e',
+  motorwayCasing: '#795c46',
+  rail: '#795c46',
+  boundary: '#795c46',
+  text: '#49372b',
+  textStrong: '#49372b',
+  halo: '#f7f3ec',
 };
 
 type Layer = {
@@ -66,12 +66,9 @@ export function brandStyle(base: Style): Style {
       else if (/major|primary|secondary|tertiary/.test(id)) paint['line-color'] = C.roadMajor;
       else paint['line-color'] = C.roadMinor;
     } else if (layer.type === 'symbol') {
-      // Sin íconos de lugares: el mapa queda limpio y solo resaltan las sedes
-      if (/poi|aeroway|airport/.test(id)) continue;
-      delete layout['icon-image'];
-      paint['text-color'] = /city|capital|town/.test(id) ? C.textStrong : C.text;
-      paint['text-halo-color'] = C.halo;
-      paint['text-halo-width'] = 1.8;
+      // Sin nombres de calles ni íconos: usan otra tipografía (Noto Sans) y la
+      // página solo maneja dos. Las sedes se identifican con su pin y su etiqueta.
+      continue;
     } else if (layer.type === 'fill-extrusion') {
       continue;
     }

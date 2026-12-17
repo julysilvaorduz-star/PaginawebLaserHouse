@@ -1,0 +1,21 @@
+.gift {
+  background: var(--paper);
+  color: var(--ink);
+  scroll-margin-top: var(--header-h);
+}
+
+.box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem 3rem;
+  padding-block: clamp(2rem, 4vw, 3rem);
+  border-block: 1px solid var(--nude);
+}
+
+@media (max-width: 600px) {
+  .box .btn {
+    width: 100%;
+  }
+}

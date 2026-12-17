@@ -5,29 +5,20 @@
   [class.choco]="scrolled() && !overDark() && !menuOpen()"
   [class.menu-open]="menuOpen()"
 >
+  <!-- Barra de promoción: se edita en site-content.ts (PROMO); vacía = oculta -->
+  @if (promo.text) {
+    <p class="promo">
+      {{ promo.text }}
+      @if (promo.linkHref && promo.linkLabel) {
+        <a [href]="promo.linkHref">{{ promo.linkLabel }}</a>
+      }
+    </p>
+  }
+
   <div class="bar">
-    <!-- Marca: solo la estrella sobre la portada; el logo completo al bajar -->
+    <!-- Marca: el monograma L·H del logo de Láser House -->
     <a class="brand" href="#inicio" aria-label="Láser House, ir al inicio" (click)="closeMenu()">
-      <svg
-        class="brand-star"
-        [class.show]="!(scrolled() || menuOpen())"
-        [attr.viewBox]="starViewBox"
-        aria-hidden="true"
-        focusable="false"
-      >
-        <path [attr.d]="paths.star" />
-      </svg>
-      <svg
-        class="brand-logo"
-        [class.show]="scrolled() || menuOpen()"
-        [attr.viewBox]="horizontal.viewBox"
-        aria-hidden="true"
-        focusable="false"
-      >
-        <g [attr.transform]="horizontal.star"><path class="logo-star" [attr.d]="paths.star" /></g>
-        <path [attr.transform]="horizontal.laser" [attr.d]="paths.laser" />
-        <path [attr.transform]="horizontal.house" [attr.d]="paths.house" />
-      </svg>
+      <span class="monogram" aria-hidden="true">L<span class="monogram-dot"></span>H</span>
     </a>
 
     <button

@@ -19,9 +19,9 @@
   aspect-ratio: 9 / 18.5;
   padding: 0.65rem;
   border-radius: 2.75rem;
-  background: #2a221f;
+  background: var(--ink);
   box-shadow:
-    0 40px 70px -35px rgb(74 58 52 / 0.7),
+    0 40px 70px -35px rgb(73 55 43 / 0.7),
     inset 0 0 0 2px rgb(255 255 255 / 0.06);
   transform: rotate(-4deg);
 }
@@ -34,8 +34,8 @@
   border-radius: 2.2rem;
   /* Fondo del chat con puntitos, como un papel tapiz suave */
   background:
-    radial-gradient(rgb(168 131 108 / 0.18) 1px, transparent 1.5px) 0 0 / 14px 14px,
-    #efe3d2;
+    radial-gradient(rgb(201 182 158 / 0.18) 1px, transparent 1.5px) 0 0 / 14px 14px,
+    var(--sand);
 }
 
 .chat-head {
@@ -85,7 +85,7 @@
   padding: 0.6rem 0.75rem 0.4rem;
   border-radius: 14px 14px 3px 14px;
   background: var(--surface);
-  box-shadow: 0 2px 4px rgb(74 58 52 / 0.12);
+  box-shadow: 0 2px 4px rgb(73 55 43 / 0.12);
 }
 
 /* Mensaje de bienvenida de Láser House (a la izquierda, como mensaje recibido) */
@@ -202,7 +202,7 @@ input:not([type='radio']):focus,
 select:focus {
   outline: none;
   border-color: var(--ink-soft);
-  box-shadow: 0 0 0 3px rgb(168 131 108 / 0.25);
+  box-shadow: 0 0 0 3px rgb(201 182 158 / 0.25);
 }
 
 /* Opciones como pastillas (sede y franja) */
@@ -225,8 +225,10 @@ select:focus {
 }
 
 .chip span {
-  display: inline-block;
-  padding: 0.5rem 1.05rem;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 1.05rem;
   border-radius: 999px;
   background: var(--surface);
   font-weight: 500;
@@ -252,6 +254,9 @@ select:focus {
 }
 
 .direct {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
   font-weight: 600;
   color: var(--ink);
 }

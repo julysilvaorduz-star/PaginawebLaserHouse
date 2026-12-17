@@ -38,7 +38,7 @@
   border-radius: 999px;
   background: var(--skin);
   color: var(--ink);
-  box-shadow: 0 6px 20px rgb(74 58 52 / 0.18);
+  box-shadow: 0 6px 20px rgb(73 55 43 / 0.18);
   font-size: var(--step--1);
   font-weight: 600;
   white-space: nowrap;
@@ -74,11 +74,11 @@
   border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, var(--ink-soft), var(--ink) 70%);
   /* Borde crema suave: así se distingue también sobre las secciones oscuras */
-  border: 2px solid rgb(249 242 228 / 0.35);
+  border: 2px solid rgb(247 243 236 / 0.35);
   color: var(--skin);
   box-shadow:
-    0 10px 24px -6px rgb(74 58 52 / 0.55),
-    inset 0 1px 0 rgb(249 242 228 / 0.15);
+    0 10px 24px -6px rgb(73 55 43 / 0.55),
+    inset 0 1px 0 rgb(247 243 236 / 0.15);
   transform: rotate(18deg); /* el ícono queda derecho */
   transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
   animation: glow 8s ease-in-out 2s infinite;
@@ -119,8 +119,8 @@
   top: 0;
   width: 1.05rem;
   height: 1.05rem;
-  fill: var(--gold);
-  filter: drop-shadow(0 0 3px rgb(249 242 228)) drop-shadow(0 0 6px rgb(249 242 228 / 0.8));
+  fill: var(--sand);
+  filter: drop-shadow(0 0 3px rgb(247 243 236)) drop-shadow(0 0 6px rgb(247 243 236 / 0.8));
   /* Elipse alrededor del botón (60 x 60): primero la mitad de abajo, luego la de arriba */
   offset-path: path('M -21 30 A 51 15.6 0 1 0 81 30 A 51 15.6 0 1 0 -21 30');
   offset-rotate: 0deg;
@@ -188,14 +188,14 @@
   16%,
   100% {
     box-shadow:
-      0 10px 24px -6px rgb(74 58 52 / 0.55),
-      inset 0 1px 0 rgb(249 242 228 / 0.15);
+      0 10px 24px -6px rgb(73 55 43 / 0.55),
+      inset 0 1px 0 rgb(247 243 236 / 0.15);
   }
   9% {
     box-shadow:
-      0 10px 24px -6px rgb(74 58 52 / 0.55),
-      0 0 0 6px rgb(235 215 190 / 0.45),
-      inset 0 1px 0 rgb(249 242 228 / 0.15);
+      0 10px 24px -6px rgb(73 55 43 / 0.55),
+      0 0 0 6px rgb(232 221 204 / 0.45),
+      inset 0 1px 0 rgb(247 243 236 / 0.15);
   }
 }
 

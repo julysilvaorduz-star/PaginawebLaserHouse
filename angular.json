@@ -31,13 +31,13 @@
               }
             ],
             "styles": [
-              "@fontsource/schibsted-grotesk/latin-400.css",
-              "@fontsource/schibsted-grotesk/latin-500.css",
-              "@fontsource/schibsted-grotesk/latin-600.css",
-              "@fontsource/schibsted-grotesk/latin-700.css",
-              "@fontsource/schibsted-grotesk/latin-800.css",
-              "@fontsource/bodoni-moda/latin-600.css",
-              "@fontsource/bodoni-moda/latin-700.css",
+              "@fontsource/dm-sans/latin-300.css",
+              "@fontsource/dm-sans/latin-400.css",
+              "@fontsource/dm-sans/latin-500.css",
+              "@fontsource/dm-sans/latin-600.css",
+              "@fontsource/newsreader/latin-300.css",
+              "@fontsource/newsreader/latin-400.css",
+              "@fontsource/newsreader/latin-500.css",
               "src/styles.css"
             ],
             "server": "src/main.server.ts",

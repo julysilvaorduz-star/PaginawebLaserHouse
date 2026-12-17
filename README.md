@@ -38,7 +38,7 @@ Los valores marcados con **POR CONFIRMAR** son de ejemplo y deben reemplazarse c
 
 Paleta provisional en `src/styles.css` (variables `--ink`, `--beam`, etc.). Cambiarla por los colores del manual de marca.
 
-Fuentes: Bodoni Moda para títulos y Schibsted Grotesk para textos, menú y botones (variables `--font-display` y `--font` en `src/styles.css`). Ambas se instalan con `@fontsource` y se cargan desde `angular.json`, sin depender de Google Fonts.
+Fuentes: Newsreader para títulos y DM Sans para textos, menú y botones (variables `--font-display` y `--font` en `src/styles.css`). Ambas se instalan con `@fontsource` y se cargan desde `angular.json`, sin depender de Google Fonts.
 
 ## Estructura
 

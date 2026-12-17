@@ -1,0 +1,33 @@
+<section class="highlights" aria-label="Tratamientos destacados">
+  <div class="list">
+    @for (item of items; track item.title; let odd = $odd) {
+      <article class="band" [class.mirror]="odd" [class.cafe]="odd">
+        <picture class="photo">
+          <source [srcset]="item.image + '.webp'" type="image/webp" />
+          <img [src]="item.image + '.jpg'" [alt]="item.imageAlt" loading="lazy" decoding="async" />
+        </picture>
+
+        <div class="panel">
+          <h2>{{ item.title }}</h2>
+          <p>{{ item.text }}</p>
+          <a
+            class="link"
+            [href]="item.link"
+            [attr.target]="item.external ? '_blank' : null"
+            [attr.rel]="item.external ? 'noopener' : null"
+            >{{ item.cta }}</a
+          >
+        </div>
+
+        <ul class="points">
+          @for (point of item.points; track point) {
+            <li>
+              <svg class="star" [attr.viewBox]="starViewBox" aria-hidden="true"><path [attr.d]="starPath" /></svg>
+              {{ point }}
+            </li>
+          }
+        </ul>
+      </article>
+    }
+  </div>
+</section>

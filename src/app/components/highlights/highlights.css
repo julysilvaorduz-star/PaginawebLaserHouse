@@ -1,0 +1,134 @@
+.highlights {
+  background: var(--sand);
+}
+
+/* Las dos franjas pegadas, de borde a borde y del mismo alto */
+.list {
+  display: grid;
+}
+
+/* Foto · bloque oscuro · puntos (la segunda franja va en espejo) */
+.band {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr 1.25fr;
+  grid-template-areas: 'photo panel points';
+  height: clamp(20rem, 26vw, 24rem);
+  background: var(--sand);
+}
+
+.band.mirror {
+  grid-template-columns: 1.25fr 1.35fr 1fr;
+  grid-template-areas: 'points panel photo';
+}
+
+.photo {
+  grid-area: photo;
+  display: block;
+  min-height: 0;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.panel {
+  grid-area: panel;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1rem;
+  padding: clamp(1.75rem, 3.5vw, 2.75rem);
+  background: var(--ink);
+  color: #fff;
+}
+
+.cafe .panel {
+  background: var(--ink-soft);
+}
+
+h2 {
+  font-size: var(--step-3);
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.panel p {
+  max-width: 22rem;
+  font-weight: 300;
+  line-height: 1.55;
+  color: var(--sand);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  min-height: 2.75rem;
+  font-weight: 500;
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--nude);
+}
+
+.link:hover {
+  text-decoration-color: #fff;
+}
+
+.link:focus-visible {
+  outline-color: #fff;
+}
+
+.points {
+  grid-area: points;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.35rem;
+  margin: 0;
+  padding: clamp(1.75rem, 3.5vw, 2.75rem);
+  list-style: none;
+  color: var(--ink);
+}
+
+.points li {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: var(--step--1);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.star {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: var(--ink-soft);
+}
+
+/* Celular: foto arriba, bloque oscuro y puntos debajo (las dos franjas iguales) */
+@media (max-width: 760px) {
+  .band,
+  .band.mirror {
+    grid-template-columns: 1fr;
+    grid-template-areas: 'photo' 'panel' 'points';
+  }
+
+  .band {
+    height: auto;
+  }
+
+  .photo {
+    aspect-ratio: 16 / 9;
+  }
+
+  .points {
+    gap: 1rem;
+  }
+}

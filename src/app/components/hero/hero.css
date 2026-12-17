@@ -15,198 +15,121 @@
 .hero {
   position: relative;
   display: grid;
-  place-items: center;
+  /* Todo el contenido a la izquierda, sobre la parte tranquila de la foto */
+  place-items: center start;
   height: min(100svh, 860px);
   min-height: 560px;
   padding: calc(var(--header-h) + 3rem) 0 4rem;
   overflow: hidden;
-  text-align: center;
-  color: var(--skin);
-  background: var(--ink) url('/media/hero-poster.jpg') center / cover no-repeat;
+  text-align: left;
+  color: #fff;
+  background: var(--ink);
 }
 
-/* Video de fondo con un tono cálido para que combine con la paleta */
-.bg {
+/* Imagen de fondo tal cual, sin filtros ni capas encima */
+.bg,
+.bg img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+}
+
+.bg img {
   object-fit: cover;
-  object-position: 50% 55%;
-  filter: sepia(0.3) saturate(0.85);
+  /* La persona está a la derecha: en pantallas angostas se enfoca su rostro */
+  object-position: 78% 30%;
 }
 
+/* Pantallas más anchas que la foto: se muestra completa (sin acercarla),
+   pegada a la derecha; a la izquierda sigue el mismo café del borde de la foto */
+@media (min-aspect-ratio: 16/9) {
+  .bg {
+    background: #20170e;
+  }
 
-/* Capa espresso para que el texto se lea sobre cualquier parte del video */
-.shade {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgb(74 58 52 / 0.6) 0%,
-    rgb(74 58 52 / 0.48) 45%,
-    rgb(74 58 52 / 0.75) 100%
-  );
+  .bg img {
+    object-fit: contain;
+    object-position: right center;
+  }
 }
 
+/* Texto blanco con una sombra suave en las letras (la foto no se toca) */
 .content {
   position: relative;
+  width: 100%;
+  text-shadow:
+    0 2px 18px rgb(32 23 14 / 0.45),
+    0 1px 3px rgb(32 23 14 / 0.3);
 }
 
+/* Título grande en serifa fina, en minúscula, en dos o tres líneas */
 h1 {
+  max-width: 17ch;
   margin: 0;
-}
-
-.wordmark {
-  display: block;
-  font-size: var(--wordmark-size);
-  font-weight: 700;
-  line-height: 1.02;
-  letter-spacing: 0.01em;
-  /* En mayúsculas, como el logo */
-  text-transform: uppercase;
-}
-
-/*
- * El haz láser: idéntico a la línea de la animación de entrada (degradado
- * simétrico y un punto de luz en cada extremo), para que el traspaso no se note.
- * Cuando no hay entrada, se abre desde el centro hacia los dos lados.
- */
-.beam {
-  position: relative;
-  width: var(--beam-width);
-  height: 2px;
-  margin: var(--beam-gap) auto;
-}
-
-.beam-light {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, var(--sand), var(--beam) 50%, var(--sand));
-  box-shadow: 0 0 14px 1px rgb(235 215 190 / 0.6);
-  transform-origin: center;
-  animation: beam-open 0.8s cubic-bezier(0.65, 0, 0.35, 1) 0.3s both;
-}
-
-.beam-dot {
-  position: absolute;
-  top: 50%;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--skin);
-  box-shadow: 0 0 0 3px var(--beam), 0 0 18px 5px rgb(235 215 190 / 0.6);
-  transform: translate(-50%, -50%);
-}
-
-.beam-dot-left {
-  left: 0;
-  animation: beam-dot-left 0.8s cubic-bezier(0.65, 0, 0.35, 1) 0.3s both;
-}
-
-.beam-dot-right {
-  left: 100%;
-  animation: beam-dot-right 0.8s cubic-bezier(0.65, 0, 0.35, 1) 0.3s both;
-}
-
-@keyframes beam-open {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-
-@keyframes beam-dot-left {
-  from {
-    left: 50%;
-  }
-  to {
-    left: 0;
-  }
-}
-
-@keyframes beam-dot-right {
-  from {
-    left: 50%;
-  }
-  to {
-    left: 100%;
-  }
-}
-
-.tagline {
-  font-family: var(--font-display);
-  font-size: var(--step-2);
-  font-weight: 600;
-  letter-spacing: 0;
+  /* Mismo tamaño que el título del hero de Presbicia Latam */
+  font-size: clamp(2rem, 3.6vw, 3.2rem);
+  font-weight: 300;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
 }
 
 .subtitle {
-  max-width: 32rem;
-  margin: 0.75rem auto 0;
-  font-size: 1.0625rem;
-  line-height: 1.5;
-  color: var(--sand);
+  max-width: 22rem;
+  margin: 1.25rem 0 0;
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.45;
+  color: #fff;
 }
 
+/* Dos botones: principal café oscuro y secundario con contorno (estilos del brief) */
 .actions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: 0.75rem;
   margin-top: 2rem;
 }
 
-/* Botones sobre la portada (el relleno de izquierda a derecha está en styles.css) */
-.btn-cream {
-  --btn-bg: var(--skin);
-  --btn-fg: var(--ink);
-  --btn-fill: var(--nude);
-  --btn-fill-fg: var(--ink);
+.btn-hero,
+.btn-hero-outline {
+  min-height: 3.25rem;
+  padding: 0 1.75rem;
+  border-radius: 10px;
+  font-size: var(--step--1);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-shadow: none;
 }
 
-.btn-outline-cream {
-  --btn-border: var(--skin);
-  --btn-fg: var(--skin);
-  --btn-fill: var(--skin);
+.btn-hero {
+  --btn-bg: var(--ink);
+  --btn-fg: #fff;
+  --btn-border: var(--ink);
+  --btn-fill: var(--ink-soft);
+  --btn-fill-fg: #fff;
+}
+
+.btn-hero-outline {
+  --btn-bg: transparent;
+  --btn-fg: #fff;
+  --btn-border: #fff;
+  --btn-fill: #fff;
   --btn-fill-fg: var(--ink);
 }
 
 .hero :focus-visible {
-  outline-color: var(--skin);
+  outline-color: #fff;
 }
 
-/* Sedes como texto (no parecen botones), separadas por la estrella del logo */
-.cities {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 0.25rem 0.9rem;
-  margin: 2rem 0 0;
-  padding: 0;
-  list-style: none;
-  font-size: var(--step--1);
-  font-weight: 500;
-  letter-spacing: 0.03em;
-  color: rgb(249 242 228 / 0.85);
+@media (max-width: 700px) {
+  .bg img {
+    object-position: 50% 30%;
+  }
 }
 
-.cities li {
-  display: flex;
-  align-items: center;
-  gap: 0.9rem;
-}
-
-.cities li + li::before {
-  content: '✦';
-  font-size: 0.6rem;
-  color: var(--nude);
-}
-
-@media (max-width: 860px) {
+@media (max-width: 600px) {
   .actions .btn {
     flex: 1 1 100%;
   }

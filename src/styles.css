@@ -1,33 +1,35 @@
 /* Estilos globales de Láser House. */
 /*
- * Paleta de Láser House (entregada por el cliente):
- * #4A3A34 espresso · #77574A cacao · #A8836C caramelo · #D0AE92 nude · #EBD7BE arena · #F9F2E4 crema
+ * Paleta de Láser House (brief de diciembre de 2026). Solo estos 5 colores,
+ * más blanco para texto sobre fondos oscuros y fondo de tarjetas/campos:
+ * #F7F3EC crema · #E8DDCC beige · #C9B69E arena · #795C46 café · #49372B café oscuro
+ * Contraste (WCAG AA): café oscuro sobre crema 10.2:1 · café sobre crema 5.5:1 ·
+ * café sobre beige 4.6:1. La arena es solo decorativa (no para texto sobre claro).
  */
 :root {
-  --ink: #4a3a34;          /* Espresso: texto principal y fondos oscuros */
-  --ink-soft: #77574a;     /* Cacao: texto secundario */
-  --skin: #f9f2e4;         /* Crema: fondo general */
-  --surface: #fffcf6;      /* Crema más clara para secciones alternas y tarjetas */
-  --sand: #ebd7be;         /* Arena: detalles y texto claro sobre fondo oscuro */
-  --nude: #d0ae92;         /* Nude: apoyo decorativo */
-  --beam: #a8836c;         /* Caramelo: haz láser y detalles (solo decorativo, no para texto) */
-  --beam-dark: #77574a;    /* Cacao: enlaces sobre fondo claro */
-  --accent: #77574a;       /* Cacao: botones (contraste 6.5:1 con blanco) */
-  --accent-dark: #4a3a34;  /* Espresso: hover de botones */
-  --line: #e6d2b9;         /* Bordes y divisores */
-  --paper: #fffdf9;        /* Casi blanco cálido: fondo de lectura (más luz, menos cansancio) */
-  --sand-light: #f3e6d4;   /* Arena suave: bloques destacados sobre fondo claro */
-  --gold: #786210;         /* Dorado del logo */
+  --ink: #49372b;          /* Café oscuro: texto principal, botón principal y fondos oscuros */
+  --ink-soft: #795c46;     /* Café: texto secundario y acentos */
+  --skin: #f7f3ec;         /* Crema: fondo general */
+  --surface: #ffffff;      /* Blanco: tarjetas y campos sobre crema */
+  --sand: #e8ddcc;         /* Beige: bloques y texto claro sobre fondo oscuro */
+  --nude: #c9b69e;         /* Arena: apoyo decorativo */
+  --beam: #c9b69e;         /* Arena: haz láser y detalles (solo decorativo) */
+  --beam-dark: #795c46;    /* Café: enlaces sobre fondo claro */
+  --accent: #49372b;       /* Café oscuro: botón principal */
+  --accent-dark: #795c46;  /* Café: relleno al pasar el cursor */
+  --line: #e8ddcc;         /* Beige: bordes y divisores */
+  --paper: #f7f3ec;        /* Crema: fondo de lectura */
+  --sand-light: #e8ddcc;   /* Beige: bloques destacados sobre crema */
 
-  --font: 'Schibsted Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  /* Títulos: Bodoni Moda (serifa de alto contraste, como el logo) */
-  --font-display: 'Bodoni Moda', Georgia, 'Times New Roman', serif;
+  --font: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* Solo dos letras: Newsreader (serifa fina) para títulos y DM Sans para el texto */
+  --font-display: 'Newsreader', Georgia, 'Times New Roman', serif;
 
   --step--1: 0.8125rem;
-  --step-0: 0.9375rem;
+  --step-0: 1rem;
   --step-1: 1.125rem;
   --step-2: 1.375rem;
-  --step-3: clamp(1.625rem, 2.6vw, 2.125rem);
+  --step-3: clamp(1.75rem, 2.8vw, 2.375rem);
   --step-4: clamp(2.25rem, 4.5vw, 3.5rem);
 
   --wrap: 84rem;
@@ -37,8 +39,8 @@
   --hero-radius: clamp(24px, 4vw, 48px);
 
   /* "Láser House" grande y su línea: compartido por la portada y la animación de entrada */
-  --wordmark-size: clamp(2.5rem, 7.5vw, 5.75rem);
-  --beam-width: min(26rem, 70%);
+  --wordmark-size: clamp(2.25rem, 6.2vw, 4.75rem);
+  --beam-width: min(26rem, 62vw);
   --beam-gap: clamp(1.5rem, 3vw, 2.25rem);
   --header-h: 4rem;
 }
@@ -70,18 +72,15 @@ h3,
 h4 {
   margin: 0;
   font-family: var(--font-display);
-  line-height: 1.12;
+  line-height: 1.1;
   letter-spacing: -0.01em;
-  font-weight: 700;
+  font-weight: 400;
 }
 
-h2 {
-  font-weight: 600;
-}
-
+h2,
 h3,
 h4 {
-  font-weight: 600;
+  font-weight: 400;
 }
 
 h2 {
@@ -90,6 +89,15 @@ h2 {
 
 p {
   margin: 0;
+}
+
+/* Campos, listas y botones usan la misma letra de la página (por defecto el
+   navegador les pone la del sistema) */
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
 }
 
 a {
@@ -138,6 +146,7 @@ app-home > :not(app-hero) {
   margin-top: 0.85rem;
   color: var(--ink);
   font-size: 1.0625rem;
+  font-weight: 300;
   line-height: 1.6;
 }
 
@@ -231,10 +240,6 @@ html.intro-play .beam-dot {
   animation: none;
 }
 
-html.intro-play .brand-star.show {
-  animation-delay: 3.2s, 4.1s;
-}
-
 /*
  * Traspaso: mientras el logo de la entrada se desliza a su lugar, el de la
  * portada espera oculto (con su línea ya completa) y aparece al terminar.
@@ -283,7 +288,7 @@ html.intro-handoff:not(.intro-done) .hero .beam {
   inset: 0;
   border-radius: 50%;
   background: var(--skin);
-  box-shadow: 0 4px 14px rgb(74 58 52 / 0.25);
+  box-shadow: 0 4px 14px rgb(73 55 43 / 0.25);
   transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
@@ -323,10 +328,10 @@ html.intro-handoff:not(.intro-done) .hero .beam {
 
 @keyframes lh-pin-pulse {
   0% {
-    box-shadow: 0 4px 14px rgb(74 58 52 / 0.25), 0 0 0 0 rgb(249 242 228 / 0.8);
+    box-shadow: 0 4px 14px rgb(73 55 43 / 0.25), 0 0 0 0 rgb(247 243 236 / 0.8);
   }
   100% {
-    box-shadow: 0 4px 14px rgb(74 58 52 / 0.25), 0 0 0 18px rgb(249 242 228 / 0);
+    box-shadow: 0 4px 14px rgb(73 55 43 / 0.25), 0 0 0 18px rgb(247 243 236 / 0);
   }
 }
 
@@ -338,4 +343,16 @@ html.intro-handoff:not(.intro-done) .hero .beam {
   .lh-pin.on .lh-pin-halo {
     animation: none;
   }
+}
+
+/*
+ * La sección que sigue a la portada sube por encima de ella como una tarjeta:
+ * esquinas de arriba redondeadas y sombra suave hacia arriba.
+ */
+app-hero + * {
+  position: relative;
+  margin-top: calc(-1 * var(--hero-radius));
+  overflow: hidden;
+  border-radius: var(--hero-radius) var(--hero-radius) 0 0;
+  box-shadow: 0 -18px 40px -20px rgb(73 55 43 / 0.45);
 }

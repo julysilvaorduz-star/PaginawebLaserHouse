@@ -9,10 +9,13 @@ import { Locations } from '../../components/locations/locations';
 import { Testimonials } from '../../components/testimonials/testimonials';
 import { Faq } from '../../components/faq/faq';
 import { Contact } from '../../components/contact/contact';
+import { Quote } from '../../components/quote/quote';
+import { Gift } from '../../components/gift/gift';
+import { Highlights } from '../../components/highlights/highlights';
 
 @Component({
   selector: 'app-home',
-  imports: [Hero, TattooRemoval, Services, Process, Locations, Testimonials, Faq, Contact],
+  imports: [Hero, TattooRemoval, Services, Process, Locations, Testimonials, Faq, Contact, Quote, Gift, Highlights],
   templateUrl: './home.html',
 })
 export class Home {

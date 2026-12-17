@@ -1,9 +1,9 @@
 import { Component, DestroyRef, afterNextRender, inject, signal } from '@angular/core';
-import { BRAND_HORIZONTAL, BRAND_PATHS, BRAND_STAR_VIEWBOX } from '../../content/brand-paths';
+import { PROMO } from '../../content/site-content';
 
 /**
- * Encabezado. Transparente sobre la portada, donde solo muestra la estrella del
- * logo. Al bajar muestra el logo horizontal y cambia según lo que tenga detrás:
+ * Encabezado con el monograma L·H. Transparente sobre la portada (texto crema).
+ * Al bajar cambia según lo que tenga detrás:
  * - sobre secciones claras: fondo chocolate con texto crema;
  * - sobre secciones oscuras (tratamiento y pie de página): fondo crema con texto chocolate.
  */
@@ -16,9 +16,7 @@ const DARK_SECTIONS = '.process, .footer';
   styleUrl: './site-header.css',
 })
 export class SiteHeader {
-  protected readonly paths = BRAND_PATHS;
-  protected readonly horizontal = BRAND_HORIZONTAL;
-  protected readonly starViewBox = BRAND_STAR_VIEWBOX;
+  protected readonly promo = PROMO;
   protected readonly menuOpen = signal(false);
 
   /** true cuando ya se bajó de la portada. */
@@ -26,13 +24,16 @@ export class SiteHeader {
   /** true cuando detrás del encabezado hay una sección oscura. */
   protected readonly overDark = signal(false);
 
+  /** Menú del plan de mejoramiento (tarea 1.5). */
   protected readonly links = [
+    { label: 'Depilación láser', href: '#depilacion' },
     { label: 'Tatuajes', href: '#tatuajes' },
-    { label: 'Servicios', href: '#servicios' },
-    { label: 'Tratamiento', href: '#tratamiento' },
+    { label: 'Tratamientos', href: '#servicios' },
+    { label: 'Calculadora', href: '#calculadora' },
     { label: 'Sedes', href: '#sedes' },
+    { label: 'Bonos', href: '#bonos' },
     { label: 'Preguntas', href: '#preguntas' },
-  ];
+  ]
 
   constructor() {
     const destroyRef = inject(DestroyRef);

@@ -15,7 +15,7 @@ type Particle = {
   color: string;
 };
 
-const COLORS = ['#77574a', '#a8836c', '#4a3a34'];
+const COLORS = ['#795c46', '#c9b69e', '#49372b'];
 const COUNT = 70;
 
 export function startInkParticles(canvas: HTMLCanvasElement): {
