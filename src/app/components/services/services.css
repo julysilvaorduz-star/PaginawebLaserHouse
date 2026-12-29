@@ -199,42 +199,55 @@ h3 {
 }
 
 /* ---------- Celular: una columna, foto al lado del texto ---------- */
-@media (max-width: 600px) {
+/*
+ * Celular: las tarjetas van en fila y se deslizan con el dedo de derecha a
+ * izquierda, una por una. Se asoma un pedazo de la siguiente para que se
+ * entienda que hay más.
+ */
+@media (max-width: 760px) {
   .deck {
-    grid-template-columns: minmax(0, 1fr);
+    display: flex;
+    gap: 0.85rem;
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 0 var(--gutter) 1.5rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+
+  .deck::-webkit-scrollbar {
+    display: none;
   }
 
   .card {
-    flex-direction: row;
+    flex: 0 0 82%;
+    scroll-snap-align: start;
   }
 
   .photo {
-    flex: 0 0 38%;
-    aspect-ratio: auto;
+    aspect-ratio: 4 / 3;
   }
 
   .body {
-    padding: 1rem;
+    padding: 1.1rem;
   }
 
   .names {
-    margin: 0.6rem 0 1rem;
+    margin: 0.75rem 0 1.25rem;
     font-size: 0.875rem;
   }
 
   .names li {
-    padding: 0.35rem 0;
-  }
-
-  .more {
-    min-height: 2.5rem;
-    padding: 0 0.9rem;
+    padding: 0.4rem 0;
   }
 }
 
 /* Tableta y celular: cada tarjeta sube inclinada al aparecer */
 @supports (animation-timeline: view()) {
-  @media (max-width: 1100px) and (prefers-reduced-motion: no-preference) {
+  /* (En celular no: ahí las tarjetas se deslizan de lado) */
+  @media (min-width: 761px) and (max-width: 1100px) and (prefers-reduced-motion: no-preference) {
     .card {
       animation: rise linear both;
       animation-timeline: view();

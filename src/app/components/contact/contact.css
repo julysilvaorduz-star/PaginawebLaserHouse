@@ -115,11 +115,17 @@
   line-height: 1.05;
 }
 
+.title {
+  width: fit-content;
+  max-width: 100%;
+  margin-bottom: 1.4rem;
+}
+
 .beam {
   position: relative;
-  width: min(14rem, 60%);
+  width: 100%;
   height: 2px;
-  margin: 1.4rem 0;
+  margin-top: 0.9rem;
 }
 
 .beam-line {

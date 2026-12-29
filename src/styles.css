@@ -55,6 +55,9 @@
 html {
   /* Gloock solo tiene un grosor: que el navegador no invente negrillas */
   font-synthesis: none;
+  /* Que el celular (sobre todo iPhone) no agrande por su cuenta textos largos como los de la franja de promociones */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   scroll-behavior: smooth;
   scroll-padding-top: var(--header-h);
 }

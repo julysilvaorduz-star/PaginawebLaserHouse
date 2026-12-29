@@ -23,10 +23,12 @@ summary {
   align-items: center;
   gap: 1rem;
   padding: 1.1rem 0;
-  /* Igual que los demás subtítulos de la página (Gloock, 18px) */
-  font-family: var(--font-display);
-  font-size: var(--step-1);
+  /* Preguntas en la letra de texto: la del logo no se lee bien en tamaño pequeño */
+  font-family: var(--font);
+  font-size: 1.0625rem;
   font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0;
   cursor: pointer;
   list-style: none;
 }

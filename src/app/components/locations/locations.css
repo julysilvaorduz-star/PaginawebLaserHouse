@@ -16,6 +16,21 @@
   height: calc(100svh - var(--header-h));
 }
 
+/*
+ * Celular: más aire arriba. Al llegar a la sección hay un espacio antes del
+ * título, y mientras queda fija el título no se pega al menú.
+ */
+@media (max-width: 760px) {
+  .section.scroll-mode {
+    padding-top: 2.5rem;
+  }
+
+  .scroll-mode .sticky {
+    box-sizing: border-box;
+    padding-block: 1.75rem 1rem;
+  }
+}
+
 .layout {
   display: grid;
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
@@ -103,7 +118,11 @@
 }
 
 .address {
-  font-size: var(--step--1);
+  display: block;
+  margin-top: 0.15rem;
+  font-family: var(--font);
+  font-size: 0.9375rem;
+  line-height: 1.4;
   color: var(--ink);
 }
 
@@ -296,11 +315,13 @@
     display: block;
   }
 
+  /* Dirección en la letra de texto: la del logo no se lee bien en tamaño pequeño */
   .below-place {
-    margin: 0 0 0.75rem;
-    font-family: var(--font-display);
-    font-size: var(--step-1);
+    margin: 0 0 0.9rem;
+    font-family: var(--font);
+    font-size: 1rem;
     font-weight: 500;
+    line-height: 1.4;
   }
 
   .details-below   .details-below .route {

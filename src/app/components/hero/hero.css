@@ -59,6 +59,13 @@
   object-position: 55% 35%;
 }
 
+/* En celular la foto se oscurece un poco para que el título se lea mejor */
+@media (max-width: 760px) {
+  .bg img {
+    filter: brightness(0.7);
+  }
+}
+
 /* Pantallas más anchas que la foto: se muestra completa (sin acercarla),
    pegada a la derecha; a la izquierda sigue el mismo café del borde de la foto */
 @media (min-aspect-ratio: 16/9) {
