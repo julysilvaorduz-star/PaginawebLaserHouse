@@ -88,16 +88,35 @@
 }
 
 /*
- * Encendido letra por letra, como el título del hero: --p es el avance del
- * scroll (0 a 1) y cada letra pasa del café oscuro al tono claro con un
- * brillo cálido cuando le llega su turno.
+ * Encendido letra por letra, como el título del hero: al llegar al final cada
+ * letra pasa del café oscuro a casi blanco con un brillo cálido, una tras otra
+ * (0,22 s entre letras, cada una tarda 1 s). Al subir se apaga de una vez.
  */
 .char {
-  --x: calc(var(--p, 0) * (var(--n) + 4) - var(--i) - 1);
-  --l: clamp(0, var(--x), 1);
-  color: color-mix(in srgb, var(--beam) calc(var(--l) * 100%), var(--ink));
-  text-shadow: 0 0 calc(var(--l) * 0.12em) rgb(201 182 158 / calc(var(--l) * 0.55));
+  color: var(--ink);
+  text-shadow:
+    0 0 0 rgb(247 243 236 / 0),
+    0 0 0 rgb(201 182 158 / 0);
   white-space: pre;
+  transition:
+    color 0.4s ease,
+    text-shadow 0.4s ease;
+}
+
+.signature.on .char {
+  color: var(--skin);
+  text-shadow:
+    0 0 0.08em rgb(247 243 236 / 0.6),
+    0 0 0.3em rgb(201 182 158 / 0.75);
+  transition-duration: 1s;
+  transition-delay: calc(var(--i) * 0.22s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .char,
+  .signature.on .char {
+    transition: none;
+  }
 }
 
 /* En celular, espacio para que el botón flotante de WhatsApp no tape el texto legal */

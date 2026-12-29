@@ -14,8 +14,12 @@ export class SiteFooter {
   /** Letras de la firma, para encenderlas en orden. */
   protected readonly letters = [...SITE.name];
 
-  /** Avance del encendido: 0 justo antes de que se vea la firma, 1 al llegar al final de la página. */
-  protected readonly progress = signal(0);
+  /**
+   * Si la firma está encendida. Se enciende cuando ya se ve la mitad de la
+   * firma; desde ahí el encendido letra por letra va solo, con su propio
+   * tiempo (unos 3 segundos), aunque la persona deje de bajar.
+   */
+  protected readonly lit = signal(false);
 
   private readonly signature = viewChild<ElementRef<HTMLElement>>('signature');
 
@@ -25,18 +29,18 @@ export class SiteFooter {
     afterNextRender(() => {
       // Con "reducir movimiento" la firma se ve encendida desde el inicio.
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        this.progress.set(1);
+        this.lit.set(true);
         return;
       }
 
       let frame = 0;
       const update = () => {
         frame = 0;
-        // Lo que falta para llegar al final de la página. Se empieza a encender
-        // justo antes de que la firma aparezca y termina al llegar al final.
+        // Lo que falta para llegar al final de la página: con menos de media
+        // firma por recorrer, la firma ya se ve en buena parte y se enciende
         const left = document.documentElement.scrollHeight - scrollY - innerHeight;
-        const span = (this.signature()?.nativeElement.offsetHeight || 200) * 1.5;
-        this.progress.set(Math.min(1, Math.max(0, 1 - left / span)));
+        const half = (this.signature()?.nativeElement.offsetHeight || 200) * 0.5;
+        this.lit.set(left <= half);
       };
       const onScroll = () => {
         if (!frame) {

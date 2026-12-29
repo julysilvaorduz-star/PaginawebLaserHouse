@@ -17,17 +17,14 @@
 }
 
 /*
- * Celular: más aire arriba. Al llegar a la sección hay un espacio antes del
- * título, y mientras queda fija el título no se pega al menú.
+ * Celular: el contenido fijo empieza arriba (no centrado), con un poco de aire
+ * para que el título no quede pegado al menú.
  */
 @media (max-width: 760px) {
-  .section.scroll-mode {
-    padding-top: 2.5rem;
-  }
-
   .scroll-mode .sticky {
     box-sizing: border-box;
-    padding-block: 1.75rem 1rem;
+    justify-content: flex-start;
+    padding-top: 1.5rem;
   }
 }
 
