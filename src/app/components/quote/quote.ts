@@ -1,5 +1,6 @@
-import { Component, afterNextRender, computed, inject, signal } from '@angular/core';
+import { Component, DestroyRef, ElementRef, afterNextRender, computed, inject, signal, viewChild } from '@angular/core';
 import { Booking } from '../../services/booking';
+import { BRAND_PATHS, BRAND_STAR_VIEWBOX } from '../../content/brand-paths';
 import {
   DEPILATION_PACKAGES,
   DEPILATION_ZONES,
@@ -35,9 +36,44 @@ function cop(value: number): string {
 export class Quote {
   protected readonly booking = inject(Booking);
   protected readonly zones = DEPILATION_ZONES;
+
+  /** Partes de la silueta de los íconos de zona (vista de frente). */
+  protected readonly body = [
+    { id: 'head', d: 'M12 1a3.6 3.6 0 1 1 0 7.2A3.6 3.6 0 0 1 12 1z' },
+    { id: 'torso', d: 'M9.5 9h5a2.5 2.5 0 0 1 2.5 2.5V21H7v-9.5A2.5 2.5 0 0 1 9.5 9z' },
+    { id: 'armL', d: 'M4.6 9.6a1.6 1.6 0 0 1 1.6 1.6v11.6a1.6 1.6 0 0 1-3.2 0V11.2a1.6 1.6 0 0 1 1.6-1.6z' },
+    { id: 'armR', d: 'M19.4 9.6a1.6 1.6 0 0 1 1.6 1.6v11.6a1.6 1.6 0 0 1-3.2 0V11.2a1.6 1.6 0 0 1 1.6-1.6z' },
+    { id: 'hips', d: 'M7 21.6h10V25a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 7 25z' },
+    { id: 'thighL', d: 'M7.6 27h3.8v6.6H7.6z' },
+    { id: 'thighR', d: 'M12.6 27h3.8v6.6h-3.8z' },
+    { id: 'shinL', d: 'M7.8 34.2h3.4v7.6a1.7 1.7 0 0 1-3.4 0z' },
+    { id: 'shinR', d: 'M12.8 34.2h3.4v7.6a1.7 1.7 0 0 1-3.4 0z' },
+  ];
+
+  /** Partes de la silueta que se resaltan en cada zona. */
+  protected litParts(zone: string): string[] {
+    switch (zone) {
+      case 'Rostro':
+        return ['head'];
+      case 'Brazos':
+        return ['armL', 'armR'];
+      case 'Glúteos':
+        return ['hips'];
+      case 'Media pierna':
+        return ['shinL', 'shinR'];
+      case 'Pierna completa':
+        return ['thighL', 'thighR', 'shinL', 'shinR'];
+      case 'Full Body':
+        return this.body.map((p) => p.id);
+      default:
+        return [];
+    }
+  }
   protected readonly packages = DEPILATION_PACKAGES;
   protected readonly cities = LOCATIONS.map((l) => l.city);
   protected readonly cop = cop;
+  protected readonly starPath = BRAND_PATHS.star;
+  protected readonly starViewBox = BRAND_STAR_VIEWBOX;
 
   protected readonly selected = signal<string[]>([]);
   /** 1 = sesión individual; 6, 8, 10… = paquete. */
@@ -56,11 +92,25 @@ export class Quote {
   /** Regalo que corresponde al total elegido (o null). */
   protected readonly gift = computed(() => this.giftFor(this.total()));
 
-  /** Siguiente regalo y cuánto falta para alcanzarlo. */
+  /**
+   * Siguiente regalo: cuánto falta y la forma más corta de llegar. Si un paquete
+   * con más sesiones lo alcanza (con las mismas zonas), se sugiere ese paquete;
+   * si no, se invita a sumar otra zona.
+   */
   protected readonly nextGift = computed(() => {
+    if (!this.chosenZones().length) {
+      return null;
+    }
     const total = this.total();
     const next = [...this.packages.gifts].reverse().find((g) => g.from > total);
-    return next && this.chosenZones().length ? { gift: next.gift, missing: next.from - total } : null;
+    if (!next) {
+      return null;
+    }
+    const plan = this.packages.sessions
+      .filter((n) => n > this.sessions())
+      .map((n) => ({ sessions: n, total: this.priceFor(n) }))
+      .find((p) => p.total >= next.from);
+    return { gift: next.gift, missing: next.from - total, plan: plan ?? null };
   });
 
   /** Opciones del paso 2: sesión individual y paquetes, con su precio y ahorro. */
@@ -130,7 +180,39 @@ export class Quote {
     ].join('\n');
   });
 
+  /**
+   * Impresión del recibo al llegar a la sección: "armed" lo deja dentro de la
+   * impresora (oculto) y "printed" lo hace salir. Sin JavaScript o con
+   * "reducir movimiento" el recibo se ve completo desde el inicio.
+   */
+  protected readonly armed = signal(false);
+  protected readonly printed = signal(false);
+  protected readonly done = signal(false);
+  private readonly printer = viewChild.required<ElementRef<HTMLElement>>('printer');
+
   constructor() {
+    const destroyRef = inject(DestroyRef);
+
+    afterNextRender(() => {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+        return;
+      }
+      this.armed.set(true);
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            this.printed.set(true);
+            observer.disconnect();
+            const timer = setTimeout(() => this.done.set(true), 2200);
+            destroyRef.onDestroy(() => clearTimeout(timer));
+          }
+        },
+        { threshold: 0.35 },
+      );
+      observer.observe(this.printer().nativeElement);
+      destroyRef.onDestroy(() => observer.disconnect());
+    });
+
     afterNextRender(() => {
       this.date.set(new Date().toLocaleDateString('es-CO', { day: '2-digit', month: '2-digit', year: 'numeric' }));
     });

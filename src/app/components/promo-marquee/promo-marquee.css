@@ -1,0 +1,73 @@
+.marquee {
+  overflow: hidden;
+  background: var(--nude);
+  color: var(--night);
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: slide 45s linear infinite;
+}
+
+/* Se detiene al pasar el mouse, para poder leerla con calma */
+.marquee:hover .track {
+  animation-play-state: paused;
+}
+
+.group {
+  display: flex;
+  flex: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.25rem, 2.5vw, 2.25rem);
+  padding: 0.85rem 0 0.85rem clamp(1.25rem, 2.5vw, 2.25rem);
+  /* Letra de texto en mayúsculas: se lee mejor en movimiento que la del logo */
+  font-family: var(--font);
+  font-size: var(--step--1);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.star {
+  flex: none;
+  width: 0.9em;
+  height: 0.9em;
+  fill: var(--ink);
+}
+
+@keyframes slide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Con "reducir movimiento" la franja queda quieta y el texto se acomoda en varias líneas */
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    width: auto;
+    animation: none;
+  }
+
+  .group {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .group + .group {
+    display: none;
+  }
+
+  li {
+    white-space: normal;
+  }
+}

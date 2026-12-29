@@ -13,10 +13,16 @@ export interface Service {
   /** Equipo o tecnología con la que se hace (opcional). */
   technology?: string;
   description: string;
+  /** Texto del botón de WhatsApp (por defecto "Más información"). */
+  cta?: string;
+  /** Mensaje propio para WhatsApp; {sede} se reemplaza por " en la sede X" si ya eligió sede. */
+  whatsappMessage?: string;
 }
 
 export interface ServiceGroup {
   title: string;
+  /** Foto de la categoría (sin extensión: se usa .webp y .jpg). Vacío = foto pendiente. */
+  image?: string;
   services: Service[];
 }
 
@@ -73,7 +79,8 @@ export const SITE = {
  */
 export const HERO = {
   title: 'Tu piel, sin vello, manchas ni tatuajes',
-  subtitle: 'Láser de diodo, picosegundos y CO2 en Bogotá, Cajicá, Pereira y Tunja.',
+  subtitle:
+    'Depilación láser, eliminación de tatuajes, cuidado facial y rejuvenecimiento con tecnología de diodo, picosegundos y CO2. Te valoramos, armamos tu plan y te acompañamos en cada sesión en Bogotá, Cajicá, Pereira y Tunja.',
   primaryCta: 'Cotizar por WhatsApp',
   whatsappMessage: 'Hola, Láser House. Quiero cotizar un tratamiento. Escribo desde la web (portada).',
   secondaryCta: 'Calcular mi paquete',
@@ -207,80 +214,73 @@ export const TATTOO = {
 };
 
 /**
+ * Promociones de la franja que corre entre Servicios y Cómo funciona.
+ * Revisar con Láser House: textos, montos y vigencia.
+ */
+export const PROMOS: string[] = [
+  '50% de descuento en depilación láser',
+  'Eliminación de tatuajes desde $69.000',
+  'Gánate un Carbon Peel de obsequio en compras mayores de $1.500.000',
+];
+
+/**
  * Servicios de Láser House, agrupados por categoría.
  * Revisar las descripciones con Láser House antes de publicar.
  */
 export const SERVICE_GROUPS: ServiceGroup[] = [
   {
-    title: 'Tecnología láser',
+    title: 'Procedimientos láser',
+    image: 'media/tarjeta-laser',
     services: [
-      {
-        name: 'Depilación láser',
-        technology: 'Láser Diodo Trionda',
-        description: 'Reduce el vello de forma duradera en rostro y cuerpo, por sesiones.',
-      },
-      {
-        name: 'Eliminación de tatuajes',
-        technology: 'Láser de picosegundos',
-        description: 'Fragmenta la tinta para aclarar el tatuaje sesión a sesión.',
-      },
-      {
-        name: 'Eliminación de cicatrices',
-        technology: 'Láser CO2',
-        description: 'Mejora la textura y la apariencia de cicatrices, como las de acné.',
-      },
+      { name: 'Depilación láser', technology: 'Láser Diodo Trionda', description: 'Reduce el vello de forma duradera en rostro y cuerpo, por sesiones.' },
+      { name: 'Eliminación de tatuajes', technology: 'Láser de picosegundos', description: 'Fragmenta la tinta para aclarar el tatuaje sesión a sesión.' },
+      { name: 'Despigmentación de zonas', description: 'Aclara zonas oscuras como axilas, entrepierna, codos o rodillas.' },
+      { name: 'Eliminación de manchas', description: 'Trata manchas en el rostro y el cuerpo.' },
+      { name: 'Nd:YAG y Hollywood Peel', description: 'Láser con carbón para una piel más uniforme y luminosa.' },
+      { name: 'Láser CO2', technology: 'Láser CO2', description: 'Mejora textura, cicatrices y líneas finas.' },
+    ],
+  },
+  {
+    title: 'Tecnología facial y corporal',
+    image: 'media/tarjeta-tecnologia',
+    services: [
+      { name: 'HIFU', description: 'Ultrasonido focalizado que ayuda a reafirmar la piel del rostro y el cuerpo.' },
+      { name: 'Morpheus8', description: 'Microagujas con radiofrecuencia para mejorar la firmeza y la textura.' },
+      { name: 'Exilis', description: 'Radiofrecuencia para reafirmar y moldear zonas del cuerpo y el rostro.' },
+      { name: 'Tensamax', description: 'Radiofrecuencia monopolar no invasiva para reafirmar la piel.' },
     ],
   },
   {
     title: 'Cuidado facial',
+    image: 'media/tarjeta-facial',
     services: [
-      {
-        name: 'Limpiezas faciales',
-        description: 'Limpieza profunda para retirar impurezas y renovar la piel.',
-      },
-      {
-        name: 'Hollywood Peel',
-        description: 'Peeling con carbón y láser para una piel más uniforme y luminosa.',
-      },
-      {
-        name: 'Dermapen',
-        description: 'Microagujas que estimulan la renovación de la piel.',
-      },
+      { name: 'Limpiezas faciales', description: 'Limpieza profunda para retirar impurezas y renovar la piel.' },
+      { name: 'Hidrofacial', description: 'Limpia, exfolia e hidrata la piel en una sola sesión.' },
+      { name: 'Peeling químico', description: 'Renueva la piel y ayuda con manchas, textura y poros.' },
+      { name: 'Línea de skincare', description: 'Productos para continuar el cuidado de tu piel en casa.' },
+      { name: 'Dermapen', description: 'Microagujas que estimulan la renovación de la piel.' },
+      { name: 'Hidratación', description: 'Devuelve a la piel agua, suavidad y luminosidad.' },
     ],
   },
   {
-    title: 'Manchas y pigmentación',
+    title: 'Salud capilar',
+    image: 'media/tarjeta-capilar',
     services: [
-      {
-        name: 'Eliminación de manchas',
-        description: 'Tratamiento para aclarar manchas en el rostro y el cuerpo.',
-      },
-      {
-        name: 'Despigmentación de zonas',
-        description: 'Aclara zonas oscuras como axilas, entrepierna, codos o rodillas.',
-      },
+      { name: 'Mesoterapia', description: 'Nutrientes aplicados en el cuero cabelludo para fortalecer el cabello.' },
+      { name: 'Plasma', description: 'Plasma rico en plaquetas para estimular el crecimiento del cabello.' },
+      { name: 'Línea capilar (anticaspa)', description: 'Productos para controlar la caspa y cuidar el cuero cabelludo.' },
+      { name: 'Dermapen capilar', description: 'Microagujas en el cuero cabelludo para potenciar el tratamiento.' },
     ],
   },
   {
-    title: 'Rejuvenecimiento y firmeza',
+    title: 'Otros procedimientos',
+    image: 'media/tarjeta-otros',
     services: [
-      {
-        name: 'HIFU',
-        description: 'Ultrasonido focalizado que ayuda a reafirmar la piel del rostro y el cuerpo.',
-      },
-      {
-        name: 'Morpheus8',
-        description: 'Microagujas con radiofrecuencia para mejorar la firmeza y la textura.',
-      },
-      {
-        name: 'Tensamax',
-        description: 'Radiofrecuencia monopolar no invasiva para reafirmar la piel.',
-      },
-      {
-        // POR CONFIRMAR: indicar quién lo aplica (profesional médico).
-        name: 'Botox',
-        description: 'Toxina botulínica para suavizar las líneas de expresión.',
-      },
+      { name: 'Exosomas', description: 'Ayudan a regenerar la piel y mejorar su calidad.' },
+      { name: 'NCTF', description: 'Cóctel de vitaminas y ácido hialurónico para revitalizar la piel.' },
+      { name: 'Enzimas', description: 'Tratamiento con enzimas para zonas localizadas.' },
+      { name: 'PDRN (esperma de salmón)', description: 'Estimula la reparación y la regeneración de la piel.' },
+      { name: 'Radiesse y Sculptra', description: 'Bioestimuladores que promueven la producción de colágeno.' },
     ],
   },
 ];
@@ -316,28 +316,30 @@ export const STEPS: Step[] = [
 export const LOCATIONS: Location[] = [
   {
     city: 'Bogotá',
-    address: 'Cedritos',
+    address: 'Edificio Cedropoint, Cedritos',
     whatsapp: MAIN_WHATSAPP,
-    mapQuery: 'Cedritos, Bogotá, Colombia',
+    mapQuery: 'Edificio Cedropoint, Cedritos, Bogotá, Colombia',
     coords: [-74.039, 4.724],
   },
   {
     city: 'Cajicá',
-    address: 'Sabana Park',
+    address: 'Hotel Sabana Park, Carrera 5 #9-26 Sur',
     whatsapp: MAIN_WHATSAPP,
-    mapQuery: 'Centro Empresarial Sabana Park, Carrera 5 #9-26 Sur, Cajicá, Cundinamarca',
-    coords: [-74.03, 4.905],
+    mapQuery: 'Hotel Sabana Park, Carrera 5 #9-26 Sur, Cajicá, Cundinamarca',
+    // Coordenadas del hotel según su propia página (hotelsabanapark.com)
+    coords: [-74.02933, 4.90152],
   },
   {
     city: 'Pereira',
-    address: 'Centro Comercial Cerritos Mall',
+    address: 'C.C. Cerritos Mall, Km 5 vía Cerritos',
     whatsapp: MAIN_WHATSAPP,
-    mapQuery: 'Centro Comercial Cerritos Mall, Pereira, Risaralda',
-    coords: [-75.748, 4.816],
+    mapQuery: 'Centro Comercial Cerritos Mall, Km 5 vía Cerritos, Pereira, Risaralda',
+    // Coordenadas de Cerritos Mall (Km 5 vía Cerritos)
+    coords: [-75.80036, 4.81337],
   },
   {
     city: 'Tunja',
-    address: 'Edificio Enterprise',
+    address: 'Edificio Enterprise Tower, Carrera 1F #40-195',
     whatsapp: MAIN_WHATSAPP,
     mapQuery: 'Edificio Enterprise Tower, Carrera 1F #40-195, Tunja, Boyacá',
     coords: [-73.347, 5.5525],

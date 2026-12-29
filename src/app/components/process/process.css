@@ -56,7 +56,7 @@
   background: var(--ink);
   border: 2px solid color-mix(in srgb, var(--beam) 45%, transparent);
   color: color-mix(in srgb, var(--skin) 55%, var(--ink));
-  font-weight: 700;
+  font-weight: 500;
   position: relative;
   transition:
     background-color 0.4s ease,

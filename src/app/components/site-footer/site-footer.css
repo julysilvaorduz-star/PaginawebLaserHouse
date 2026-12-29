@@ -1,7 +1,14 @@
 .footer {
   background: var(--night);
   color: var(--skin);
-  padding-block: 3rem 2rem;
+  padding-block: 3rem 0;
+  container-type: inline-size;
+}
+
+/* Contenido a casi todo el ancho, alineado con la firma de abajo */
+.footer .wrap {
+  max-width: none;
+  padding-inline: max(1.25rem, 2.5cqw);
 }
 
 .inner {
@@ -52,6 +59,45 @@
 
 .footer :focus-visible {
   outline-color: #fff;
+}
+
+/*
+ * Firma gigante de lado a lado, cortada por abajo. "LÁSER HOUSE" en Gloock
+ * mide unas 6,8 veces su tamaño de letra; con 96cqw / 6.8 ocupa el ancho con
+ * un pequeño margen a cada lado, sin salirse de la pantalla. Con line-height 1
+ * la mayúscula empieza a 0,125em del borde y mide 0,75em: se deja ver el 0,125em + 70 % de la mayúscula (≈ 0,65em) y el resto
+ * queda cortado (overflow-y: clip, que además no alarga la página). Los 0,3em
+ * de padding arriba dejan sitio a la tilde de la Á.
+ */
+.signature {
+  box-sizing: border-box;
+  margin: calc(clamp(1.5rem, 4cqw, 3rem) - 0.3em) 0 0;
+  padding-top: 0.3em;
+  height: 0.95em;
+  overflow-x: visible;
+  overflow-y: clip;
+  font-family: var(--font-display);
+  font-size: calc(96cqw / 6.8);
+  font-weight: 400;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-align: center;
+  color: var(--ink);
+  user-select: none;
+}
+
+/*
+ * Encendido letra por letra, como el título del hero: --p es el avance del
+ * scroll (0 a 1) y cada letra pasa del café oscuro al tono claro con un
+ * brillo cálido cuando le llega su turno.
+ */
+.char {
+  --x: calc(var(--p, 0) * (var(--n) + 4) - var(--i) - 1);
+  --l: clamp(0, var(--x), 1);
+  color: color-mix(in srgb, var(--beam) calc(var(--l) * 100%), var(--ink));
+  text-shadow: 0 0 calc(var(--l) * 0.12em) rgb(201 182 158 / calc(var(--l) * 0.55));
+  white-space: pre;
 }
 
 /* En celular, espacio para que el botón flotante de WhatsApp no tape el texto legal */

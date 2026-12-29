@@ -10,10 +10,11 @@ import { Faq } from '../../components/faq/faq';
 import { Contact } from '../../components/contact/contact';
 import { Quote } from '../../components/quote/quote';
 import { Gift } from '../../components/gift/gift';
+import { PromoMarquee } from '../../components/promo-marquee/promo-marquee';
 
 @Component({
   selector: 'app-home',
-  imports: [Hero, Services, Process, Locations, Testimonials, Faq, Contact, Quote, Gift],
+  imports: [Hero, Services, PromoMarquee, Process, Locations, Testimonials, Faq, Contact, Quote, Gift],
   templateUrl: './home.html',
 })
 export class Home {
@@ -27,5 +28,6 @@ export class Home {
     meta.updateTag({ property: 'og:description', content: SITE.seoDescription });
     meta.updateTag({ property: 'og:type', content: 'website' });
     meta.updateTag({ property: 'og:locale', content: 'es_CO' });
+    meta.updateTag({ property: 'og:url', content: 'https://laserhouse.house/' });
   }
 }

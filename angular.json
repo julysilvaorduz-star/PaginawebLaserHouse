@@ -35,9 +35,7 @@
               "@fontsource/dm-sans/latin-400.css",
               "@fontsource/dm-sans/latin-500.css",
               "@fontsource/dm-sans/latin-600.css",
-              "@fontsource/newsreader/latin-300.css",
-              "@fontsource/newsreader/latin-400.css",
-              "@fontsource/newsreader/latin-500.css",
+              "@fontsource/gloock/latin-400.css",
               "src/styles.css"
             ],
             "server": "src/main.server.ts",
@@ -59,8 +57,8 @@
                 },
                 {
                   "type": "anyComponentStyle",
-                  "maximumWarning": "6kB",
-                  "maximumError": "8kB"
+                  "maximumWarning": "8kB",
+                  "maximumError": "10kB"
                 }
               ],
               "outputHashing": "all"

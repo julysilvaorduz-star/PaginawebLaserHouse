@@ -17,13 +17,31 @@
   display: grid;
   /* Todo el contenido a la izquierda, sobre la parte tranquila de la foto */
   place-items: center start;
-  height: min(100svh, 860px);
+  height: 100svh;
   min-height: 560px;
   padding: calc(var(--header-h) + 3rem) 0 4rem;
   overflow: hidden;
   text-align: left;
   color: #fff;
   background: var(--night);
+}
+
+/*
+ * Borde de la sección siguiente asomándose abajo. Es parte de la portada (que
+ * está fija), así no se mueve durante la pausa del título; al terminar la
+ * pausa, la sección de verdad llega justo a este mismo lugar y lo tapa.
+ */
+.hero::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  height: var(--hero-radius);
+  border-radius: var(--hero-radius) var(--hero-radius) 0 0;
+  background: var(--paper);
+  box-shadow: 0 -18px 40px -20px rgb(73 55 43 / 0.45);
 }
 
 /* Imagen de fondo tal cual, sin filtros ni capas encima */
@@ -63,26 +81,57 @@
 .content {
   position: relative;
   width: 100%;
+  /* A la izquierda con un margen amplio (no centrado en el ancho máximo, para no tapar a la paciente) */
+  max-width: none;
+  margin-inline: 0;
+  padding-inline: clamp(var(--gutter), 7vw, 8rem) var(--gutter);
   text-shadow:
     0 2px 18px rgb(32 23 14 / 0.45),
     0 1px 3px rgb(32 23 14 / 0.3);
 }
 
-/* Título grande en serifa fina, en minúscula, en dos o tres líneas */
+/*
+ * Encendido letra por letra: cada letra tiene su turno según --p (avance del
+ * scroll, 0 a 1). Empieza a media luz (45 %) para que se lea aunque no se baje, y al
+ * encenderse deja un destello cálido que se apaga en las letras siguientes.
+ */
+.word {
+  display: inline-block;
+}
+
+/* Mezcla de letras: después de "Tu piel," el título sigue en DM Sans fina */
+.word.alt {
+  font-family: var(--font);
+  font-size: 0.9em;
+  font-weight: 300;
+  letter-spacing: -0.01em;
+}
+
+.char {
+  --x: calc(var(--p, 0) * (var(--n) + 6) - var(--i));
+  opacity: clamp(0.45, calc(0.45 + var(--x) * 0.55), 1);
+  text-shadow:
+    0 0 18px rgb(255 225 180 / calc(clamp(0, var(--x), 1) * clamp(0, (6 - var(--x)) / 4, 1))),
+    0 2px 18px rgb(32 23 14 / 0.45);
+  transition: opacity 0.15s linear;
+}
+
+/* Título grande en la serifa del logo (Gloock), en dos líneas */
 h1 {
-  max-width: 17ch;
+  max-width: 20ch;
+  text-wrap: balance;
   margin: 0;
   /* Mismo tamaño que el título del hero de Presbicia Latam */
   font-size: clamp(2rem, 3.6vw, 3.2rem);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.08;
   letter-spacing: -0.02em;
 }
 
 .subtitle {
-  max-width: 22rem;
+  max-width: 34rem;
   margin: 1.25rem 0 0;
-  font-size: 1rem;
+  font-size: clamp(1rem, 1.3vw, 1.125rem);
   font-weight: 300;
   line-height: 1.45;
   color: #fff;
@@ -98,13 +147,6 @@ h1 {
 
 .btn-hero,
 .btn-hero-outline {
-  min-height: 3.25rem;
-  padding: 0 1.75rem;
-  border-radius: 10px;
-  font-size: var(--step--1);
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   text-shadow: none;
 }
 

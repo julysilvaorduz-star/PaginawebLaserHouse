@@ -9,7 +9,20 @@
 
   <!-- Título, una línea de apoyo y los dos caminos: cotizar o calcular -->
   <div class="wrap content">
-    <h1>{{ hero.title }}</h1>
+    <!-- El título se enciende letra por letra al bajar (el texto completo queda para lectores de pantalla) -->
+    <h1 [attr.aria-label]="hero.title" [style.--p]="progress()" [style.--n]="letters">
+      @for (word of words; track $index; let w = $index, last = $last) {
+        <!-- "Tu piel," en la letra del logo; el resto en la letra de texto -->
+        <span class="word" [class.alt]="w >= 2" aria-hidden="true">
+          @for (c of word; track c.index) {
+            <span class="char" [style.--i]="c.index">{{ c.char }}</span>
+          }
+        </span>
+        @if (!last) {
+          {{ ' ' }}
+        }
+      }
+    </h1>
     <p class="subtitle">{{ hero.subtitle }}</p>
     <div class="actions">
       <a class="btn btn-hero" [href]="whatsapp" target="_blank" rel="noopener">{{ hero.primaryCta }}</a>

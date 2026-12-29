@@ -1,56 +1,41 @@
 <section id="servicios" class="section services">
-  <div class="wrap">
-    <!-- Encabezado centrado: rompe la repetición de títulos a la izquierda -->
-    <div class="head">
-      <h2>Servicios</h2>
-      <p class="section-intro">
-        Tecnología láser, cuidado facial y tratamientos de rejuvenecimiento. En la valoración te
-        decimos cuál es el indicado para ti.
-      </p>
-    </div>
+  <!-- Ancla del menú "Depilación láser": la primera tarjeta es la de procedimientos láser -->
+  <span id="depilacion" class="anchor" aria-hidden="true"></span>
 
-    <!--
-      Computador: tarjetas que se apilan (cada una queda fija arriba y la siguiente sube encima).
-      Celular: carrusel que se desliza hacia la derecha.
-    -->
-    <!-- Ancla del menú "Depilación láser": la primera tarjeta es la de tecnología láser -->
-    <span id="depilacion" class="anchor" aria-hidden="true"></span>
-    <div class="stack" #stack (scroll)="onScroll()">
+  <header class="wrap head">
+    <h2 class="title">Servicios</h2>
+    <p class="section-intro">
+      Láser, tecnología facial y corporal, cuidado facial, salud capilar y más. En la valoración te decimos cuál es el
+      indicado para ti.
+    </p>
+  </header>
+
+  <!-- Las tarjetas llegan juntas y giradas, y se abren en abanico al bajar -->
+  <div class="deck-wrap">
+    <ul class="deck" role="list">
       @for (group of groups; track group.title; let i = $index) {
-        <article class="card" [class]="'card theme-' + group.theme" [style.--i]="i">
-          <header class="card-head">
-            <h3>{{ group.title }}</h3>
-            <span class="count">{{ group.services.length }} tratamientos</span>
-          </header>
-
-          <!-- Los tratamientos van en columnas, separados por una línea fina -->
-          <ul class="list" [class.many]="group.services.length > 3" [style.--cols]="group.services.length">
-            @for (service of group.services; track service.name) {
-              <li>
-                <h4>{{ service.name }}</h4>
-                @if (service.technology) {
-                  <span class="tech">{{ service.technology }}</span>
-                }
-                <p>{{ service.description }}</p>
-              </li>
+        <li class="card" [style.--i]="i" [style.--c]="group.offset" [style.--a]="group.distance">
+          <picture class="photo">
+            @if (group.image) {
+              <source [srcset]="group.image + '.webp'" type="image/webp" />
+              <img [src]="group.image + '.jpg'" alt="" loading="lazy" decoding="async" />
+            } @else {
+              <span class="no-photo" aria-hidden="true">{{ group.number }}</span>
             }
-          </ul>
-        </article>
-      }
-    </div>
+          </picture>
 
-    <!-- Puntos del carrusel (solo en celular) -->
-    <div class="dots" role="group" aria-label="Categorías de servicios">
-      @for (group of groups; track group.title; let i = $index) {
-        <button
-          type="button"
-          class="dot"
-          [class.on]="i === active()"
-          [attr.aria-label]="'Ver ' + group.title"
-          [attr.aria-current]="i === active() ? 'true' : null"
-          (click)="goTo(i)"
-        ></button>
+          <div class="body">
+            <span class="num">{{ group.number }}</span>
+            <h3>{{ group.title }}</h3>
+            <ul class="names" role="list">
+              @for (service of group.services; track service.name) {
+                <li>{{ service.name }}</li>
+              }
+            </ul>
+            <a class="btn more" [href]="whatsapp(group.title)" target="_blank" rel="noopener">Más información</a>
+          </div>
+        </li>
       }
-    </div>
+    </ul>
   </div>
 </section>

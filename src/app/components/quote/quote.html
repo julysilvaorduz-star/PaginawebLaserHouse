@@ -13,7 +13,22 @@
           @for (zone of zones; track zone.name) {
             <label class="chip">
               <input type="checkbox" [checked]="selected().includes(zone.name)" (change)="toggle(zone.name)" />
-              <span>{{ zone.name }} <small>{{ cop(zone.price) }}</small></span>
+              <span>
+                <!-- Silueta pequeña con la zona resaltada -->
+                <svg class="zone-icon" viewBox="0 0 24 44" aria-hidden="true">
+                  @for (part of body; track part.id) {
+                    <path [attr.d]="part.d" [class.on]="litParts(zone.name).includes(part.id)" />
+                  }
+                  @if (zone.name === 'Axilas') {
+                    <circle class="on" cx="7.2" cy="11.5" r="1.6" />
+                    <circle class="on" cx="16.8" cy="11.5" r="1.6" />
+                  }
+                  @if (zone.name === 'Bikini') {
+                    <path class="on" d="M9 22h6l-3 4.5z" />
+                  }
+                </svg>
+                {{ zone.name }} <small>{{ cop(zone.price) }}</small>
+              </span>
             </label>
           }
         </div>
@@ -70,8 +85,8 @@
     </div>
 
     <!-- Recibo: sale de la "impresora" y crece con cada elección -->
-    <div class="printer">
-      <div class="slot" aria-hidden="true"></div>
+    <div class="printer" #printer [class.armed]="armed()" [class.printed]="printed()" [class.done]="done()">
+      <div class="slot" aria-hidden="true"><span class="led"></span></div>
 
       <div class="paper-shadow">
         <div class="paper" aria-live="polite">
@@ -124,9 +139,26 @@
                 </div>
               }
             }
+            <!-- Motivación: cuánto falta para el siguiente regalo y cómo llegar -->
             @if (nextGift(); as n) {
-              @for (x of [n.missing]; track x) {
-                <p class="next line">Te faltan {{ cop(x) }} para recibir de regalo: {{ n.gift }}.</p>
+              @for (x of [n.missing + '-' + sessions()]; track x) {
+                <div class="next line">
+                  <p class="next-title">
+                    <svg class="next-star" [attr.viewBox]="starViewBox" aria-hidden="true"><path [attr.d]="starPath" /></svg>
+                    {{ gift() ? '¡Puedes llevarte más!' : n.missing <= 200000 ? '¡Estás muy cerca de tu regalo!' : 'Llévate un regalo' }}
+                  </p>
+                  <p>
+                    Te faltan <strong>{{ cop(n.missing) }}</strong> para llevarte de regalo
+                    <strong>{{ n.gift }}</strong>.
+                  </p>
+                  @if (n.plan; as plan) {
+                    <button type="button" class="next-btn" (click)="chooseSessions(plan.sessions)">
+                      Lo quiero con {{ plan.sessions }} sesiones · {{ cop(plan.total) }}
+                    </button>
+                  } @else {
+                    <p class="next-hint">Agrega otra zona para alcanzarlo.</p>
+                  }
+                </div>
               }
             }
 

@@ -1,18 +1,13 @@
 <div class="intro" aria-hidden="true">
-  <!-- El telón: solo el fondo sube -->
+  <!-- El telón: el fondo sube y se lleva el logo -->
   <div class="curtain"></div>
 
-  <!-- El logo y la línea: al subir el telón se deslizan hasta su lugar en la portada -->
-  <div class="content" #content>
-    <p class="wordmark">Láser House</p>
-
-    <div class="line">
-      <span class="fill"></span>
-      <span class="dot dot-left"></span>
-      <span class="dot dot-right"></span>
-      <svg class="star" [attr.viewBox]="starViewBox" focusable="false">
-        <path [attr.d]="starPath" />
-      </svg>
+  <!-- Logo de Láser House en blanco: estrella, nombre y "Centro estético" -->
+  <div class="content">
+    <div class="logo">
+      <img class="star" src="media/logo-estrella.png" alt="" width="121" height="119" />
+      <img class="name" src="media/logo-laser-house.png" alt="" width="549" height="263" />
+      <img class="tagline" src="media/logo-centro-estetico.png" alt="" width="710" height="61" />
     </div>
   </div>
 </div>

@@ -23,8 +23,8 @@
   --sand-light: #e8ddcc;   /* Beige: bloques destacados sobre crema */
 
   --font: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  /* Solo dos letras: Newsreader (serifa fina) para títulos y DM Sans para el texto */
-  --font-display: 'Newsreader', Georgia, 'Times New Roman', serif;
+  /* Solo dos letras: Gloock (la serifa del logo) para títulos y DM Sans para el texto */
+  --font-display: 'Gloock', Georgia, 'Times New Roman', serif;
 
   --step--1: 0.8125rem;
   --step-0: 1rem;
@@ -53,6 +53,8 @@
 }
 
 html {
+  /* Gloock solo tiene un grosor: que el navegador no invente negrillas */
+  font-synthesis: none;
   scroll-behavior: smooth;
   scroll-padding-top: var(--header-h);
 }
@@ -171,12 +173,16 @@ app-home > :not(app-hero) {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  min-height: 2.75rem;
-  padding: 0.65rem 1.35rem;
-  border-radius: 999px;
+  /* Mismo diseño en toda la página: el del botón "Cotizar por WhatsApp" */
+  min-height: 3.25rem;
+  padding: 0 1.75rem;
+  border-radius: 10px;
   font: inherit;
-  font-size: var(--step-0);
-  font-weight: 600;
+  font-size: var(--step--1);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-align: center;
   text-decoration: none;
   background: var(--btn-bg);
   color: var(--btn-fg);
@@ -239,15 +245,6 @@ app-home > :not(app-hero) {
 html.intro-play .beam-light,
 html.intro-play .beam-dot {
   animation: none;
-}
-
-/*
- * Traspaso: mientras el logo de la entrada se desliza a su lugar, el de la
- * portada espera oculto (con su línea ya completa) y aparece al terminar.
- */
-html.intro-handoff:not(.intro-done) .hero .wordmark,
-html.intro-handoff:not(.intro-done) .hero .beam {
-  visibility: hidden;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -352,9 +349,20 @@ html.intro-handoff:not(.intro-done) .hero .beam {
  */
 app-hero + * {
   position: relative;
-  margin-top: calc(-1 * var(--hero-radius));
+  margin-top: calc(var(--hero-pin, 0px) - var(--hero-radius));
   /* clip (no hidden) para no romper las tarjetas fijas (sticky) de adentro */
   overflow: clip;
   border-radius: var(--hero-radius) var(--hero-radius) 0 0;
   box-shadow: 0 -18px 40px -20px rgb(73 55 43 / 0.45);
+}
+
+/*
+ * La portada se queda quieta mientras su título se enciende: la sección
+ * siguiente empieza a subir solo después de este tramo de scroll.
+ * (Sin portada fija en pantallas bajas ni con "reducir movimiento").
+ */
+@media (min-height: 600px) and (prefers-reduced-motion: no-preference) {
+  :root {
+    --hero-pin: 70svh;
+  }
 }

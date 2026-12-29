@@ -1,0 +1,5 @@
+# Láser House: se permite revisar toda la página
+User-agent: *
+Allow: /
+
+Sitemap: https://laserhouse.house/sitemap.xml

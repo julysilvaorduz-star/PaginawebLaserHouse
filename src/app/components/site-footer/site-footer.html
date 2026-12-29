@@ -13,4 +13,10 @@
   <div class="wrap legal">
     <p>© {{ year }} {{ site.name }}. Todos los derechos reservados.</p>
   </div>
+  <!-- Firma gigante: sus letras se encienden una a una al llegar al final -->
+  <p class="signature" #signature aria-hidden="true" [style.--p]="progress()" [style.--n]="letters.length">
+    @for (letter of letters; track $index) {
+      <span class="char" [style.--i]="$index">{{ letter }}</span>
+    }
+  </p>
 </footer>
