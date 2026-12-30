@@ -43,9 +43,9 @@ export function scheduleSummary(city: string | null, service: string): string {
         ? 'En Bogotá la eliminación de tatuajes es los viernes de 1:00 a 6:00 p. m. y los sábados de 8:00 a. m. a 6:00 p. m.'
         : 'En Bogotá atendemos de lunes a sábado, de 8:00 a. m. a 8:00 p. m.';
     case 'Cajicá':
-      return 'En Cajicá atendemos de lunes a viernes, de 8:00 a. m. a 5:00 p. m.';
+      return 'En Cajicá atendemos de lunes a sábado, de 8:00 a. m. a 7:00 p. m.';
     case 'Pereira':
-      return 'En Pereira atendemos de 8:00 a. m. a 5:00 p. m., excepto los miércoles y los domingos.';
+      return 'En Pereira atendemos de 8:00 a. m. a 6:00 p. m., excepto los miércoles y los domingos.';
     case 'Tunja':
       return 'En Tunja atendemos solo los domingos.';
     default:
@@ -83,16 +83,16 @@ export function checkDay(city: string | null, iso: string, service: string): Day
     }
 
     case 'Cajicá':
-      if (weekday === 6 || weekday === 0) {
-        return { open: false, reason: `En Cajicá no atendemos los ${weekday === 6 ? 'sábados' : 'domingos'}.` };
+      if (weekday === 0) {
+        return { open: false, reason: 'En Cajicá no atendemos los domingos.' };
       }
-      return { open: true, hours: [8, 17] };
+      return { open: true, hours: [8, 19] };
 
     case 'Pereira':
       if (weekday === 3 || weekday === 0) {
         return { open: false, reason: `En Pereira no atendemos los ${weekday === 3 ? 'miércoles' : 'domingos'}.` };
       }
-      return { open: true, hours: [8, 17] };
+      return { open: true, hours: [8, 18] };
 
     case 'Tunja': {
       if (weekday !== 0) {
@@ -101,9 +101,9 @@ export function checkDay(city: string | null, iso: string, service: string): Day
       if (TUNJA_CLOSED_DATES.includes(iso)) {
         return { open: false, reason: `El domingo ${formatShort(date)} la sede de Tunja no abre.` };
       }
-      // Domingos alternos: uno de 8:00 a 5:00 p. m. y el siguiente de 8:00 a 12:00 m.
+      // Domingos alternos: uno de 8:00 a. m. a 6:00 p. m. y el siguiente de 8:00 a 12:00 m.
       const weeks = Math.round((date.getTime() - new Date(`${TUNJA_FIRST_FULL_SUNDAY}T12:00:00`).getTime()) / (7 * 864e5));
-      return { open: true, hours: weeks % 2 === 0 ? [8, 17] : [8, 12] };
+      return { open: true, hours: weeks % 2 === 0 ? [8, 18] : [8, 12] };
     }
 
     default:

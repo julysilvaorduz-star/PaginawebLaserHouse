@@ -12,7 +12,7 @@
     <!-- El título se enciende letra por letra al bajar (el texto completo queda para lectores de pantalla) -->
     <h1 [attr.aria-label]="hero.title" [style.--p]="progress()" [style.--n]="letters">
       @for (word of words; track $index; let w = $index, last = $last) {
-        <!-- "Tu piel," en la letra del logo; el resto en la letra de texto -->
+        <!-- "Tu piel," en la serifa cursiva; el resto en Inter Tight negrita (como en el linktree) -->
         <span class="word" [class.alt]="w >= 2" aria-hidden="true">
           @for (c of word; track c.index) {
             <span class="char" [style.--i]="c.index">{{ c.char }}</span>

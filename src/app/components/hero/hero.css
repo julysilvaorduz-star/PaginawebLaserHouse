@@ -106,12 +106,13 @@
   display: inline-block;
 }
 
-/* Mezcla de letras: después de "Tu piel," el título sigue en DM Sans fina */
-.word.alt {
-  font-family: var(--font);
-  font-size: 0.9em;
-  font-weight: 300;
-  letter-spacing: -0.01em;
+/* Mezcla de letras: "Tu piel," en la serifa cursiva y el resto en negrita */
+.word:not(.alt) {
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.14em;
+  letter-spacing: -0.025em;
 }
 
 .char {
@@ -130,9 +131,9 @@ h1 {
   margin: 0;
   /* Mismo tamaño que el título del hero de Presbicia Latam */
   font-size: clamp(2rem, 3.6vw, 3.2rem);
-  font-weight: 400;
+  font-weight: 700;
   line-height: 1.08;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.04em;
 }
 
 .subtitle {

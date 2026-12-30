@@ -1,7 +1,7 @@
 <section id="bonos" class="section gift">
   <div class="wrap layout">
     <div class="copy">
-      <h2>{{ gift.title }}</h2>
+      <h2><i>{{ gift.title.split(' ')[0] }}</i> {{ gift.title.split(' ').slice(1).join(' ') }}</h2>
       <p class="text">
         {{ gift.text }} Por cada {{ cop(gift.bonusPer) }} que compras, te regalamos {{ cop(gift.bonus) }} más.
       </p>

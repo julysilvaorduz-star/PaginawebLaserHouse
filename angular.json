@@ -31,11 +31,12 @@
               }
             ],
             "styles": [
-              "@fontsource/dm-sans/latin-300.css",
-              "@fontsource/dm-sans/latin-400.css",
-              "@fontsource/dm-sans/latin-500.css",
-              "@fontsource/dm-sans/latin-600.css",
-              "@fontsource/gloock/latin-400.css",
+              "@fontsource/inter-tight/latin-300.css",
+              "@fontsource/inter-tight/latin-400.css",
+              "@fontsource/inter-tight/latin-500.css",
+              "@fontsource/inter-tight/latin-600.css",
+              "@fontsource/inter-tight/latin-700.css",
+              "@fontsource/instrument-serif/latin-400-italic.css",
               "src/styles.css"
             ],
             "server": "src/main.server.ts",

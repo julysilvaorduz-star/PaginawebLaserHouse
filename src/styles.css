@@ -22,9 +22,14 @@
   --paper: #f7f3ec;        /* Crema: fondo de lectura */
   --sand-light: #e8ddcc;   /* Beige: bloques destacados sobre crema */
 
-  --font: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  /* Solo dos letras: Gloock (la serifa del logo) para títulos y DM Sans para el texto */
-  --font-display: 'Gloock', Georgia, 'Times New Roman', serif;
+  /*
+   * Las letras del linktree: Inter Tight para todo (títulos en negrita y
+   * apretados) e Instrument Serif en cursiva para la palabra que se destaca
+   * en cada título (<i> dentro del h1/h2).
+   */
+  --font: 'Inter Tight', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-display: 'Inter Tight', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-accent: 'Instrument Serif', 'Times New Roman', serif;
 
   --step--1: 0.8125rem;
   --step-0: 1rem;
@@ -78,15 +83,26 @@ h3,
 h4 {
   margin: 0;
   font-family: var(--font-display);
-  line-height: 1.1;
-  letter-spacing: -0.01em;
-  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  font-weight: 700;
+  text-wrap: balance;
 }
 
-h2,
 h3,
 h4 {
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+/* Palabra destacada del título, en la serifa cursiva (como en el linktree) */
+h1 i,
+h2 i {
+  font-family: var(--font-accent);
+  font-style: italic;
   font-weight: 400;
+  font-size: 1.14em;
+  letter-spacing: -0.025em;
 }
 
 h2 {
