@@ -100,7 +100,15 @@
             <div class="chips">
               @for (option of times; track option) {
                 <label class="chip">
-                  <input type="radio" name="franja" [value]="option" (change)="time.set(option)" />
+                  <!-- La franja que no se puede ese día queda desactivada -->
+                  <input
+                    type="radio"
+                    name="franja"
+                    [value]="option"
+                    [checked]="time() === option"
+                    [disabled]="unavailable(option)"
+                    (change)="time.set(option)"
+                  />
                   <span>{{ option }}</span>
                 </label>
               }

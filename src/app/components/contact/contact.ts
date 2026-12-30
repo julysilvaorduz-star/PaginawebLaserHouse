@@ -48,13 +48,21 @@ export class Contact {
     return hours ? `Ese día atendemos de ${formatHours(hours)}` : '';
   });
 
+  /**
+   * Si una franja no se puede ese día: "Tarde" cuando cierran a mediodía y
+   * "Mañana" cuando abren después del mediodía (como tatuajes en Bogotá los viernes).
+   */
+  protected unavailable(option: string): boolean {
+    const hours = this.check()?.hours;
+    if (!hours) return false;
+    return option === 'Tarde' ? hours[1] <= 12 : hours[0] >= 12;
+  }
+
   /** Aviso si la franja elegida no cabe en el horario de ese día. */
   protected readonly timeError = computed(() => {
     const hours = this.check()?.hours;
-    if (!hours || !this.time()) return '';
-    if (this.time() === 'Tarde' && hours[1] <= 12) return 'Ese día solo atendemos en la mañana.';
-    if (this.time() === 'Mañana' && hours[0] >= 12) return 'Ese día solo atendemos en la tarde.';
-    return '';
+    if (!hours || !this.time() || !this.unavailable(this.time())) return '';
+    return this.time() === 'Tarde' ? 'Ese día solo atendemos en la mañana.' : 'Ese día solo atendemos en la tarde.';
   });
 
   /** true después de enviar: muestra el aviso de que se abrió WhatsApp. */
