@@ -30,6 +30,8 @@
   --font: 'Inter Tight', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --font-display: 'Inter Tight', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --font-accent: 'Instrument Serif', 'Times New Roman', serif;
+  /* Solo para el logo (L·H del menú y firma del footer) */
+  --font-logo: 'Gloock', Georgia, serif;
 
   --step--1: 0.8125rem;
   --step-0: 1rem;

@@ -43,7 +43,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.22em;
-  font-family: var(--font-display);
+  font-family: var(--font-logo);
   font-size: 2rem;
   font-weight: 500;
   line-height: 1;

@@ -19,8 +19,8 @@
 }
 
 .brand {
-  font-family: var(--font-display);
-  font-weight: 500;
+  font-family: var(--font-logo);
+  font-weight: 400;
   font-size: var(--step-2);
 }
 
@@ -62,9 +62,8 @@
 }
 
 /*
- * Firma gigante de lado a lado, cortada por abajo. "LÁSER HOUSE" en Inter
- * Tight negrita (con -0,04em entre letras) mide unas 6,2 veces su tamaño de
- * letra; con 96cqw / 6.2 ocupa el ancho con
+ * Firma gigante de lado a lado, cortada por abajo. "LÁSER HOUSE" en Gloock
+ * mide unas 6,8 veces su tamaño de letra; con 96cqw / 6.8 ocupa el ancho con
  * un pequeño margen a cada lado, sin salirse de la pantalla. Con line-height 1
  * la mayúscula empieza a 0,125em del borde y mide 0,75em: se deja ver el 0,125em + 70 % de la mayúscula (≈ 0,65em) y el resto
  * queda cortado (overflow-y: clip, que además no alarga la página). Los 0,3em
@@ -77,10 +76,9 @@
   height: 0.95em;
   overflow-x: visible;
   overflow-y: clip;
-  font-family: var(--font-display);
-  font-size: calc(96cqw / 6.2);
-  font-weight: 700;
-  letter-spacing: -0.04em;
+  font-family: var(--font-logo);
+  font-size: calc(96cqw / 6.8);
+  font-weight: 400;
   line-height: 1;
   text-transform: uppercase;
   white-space: nowrap;

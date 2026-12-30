@@ -20,6 +20,7 @@
     "@angular/platform-server": "^22.3.0",
     "@angular/router": "^22.3.0",
     "@angular/ssr": "^22.3.0",
+    "@fontsource/gloock": "^6.0.1",
     "@fontsource/instrument-serif": "^6.0.1",
     "@fontsource/inter-tight": "^6.0.2",
     "express": "^5.1.0",
