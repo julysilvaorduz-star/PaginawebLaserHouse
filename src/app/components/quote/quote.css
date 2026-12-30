@@ -339,7 +339,7 @@ legend {
   display: inline-flex;
   align-items: center;
   gap: 0.2em;
-  font-family: var(--font-display);
+  font-family: var(--font-logo);
   font-size: 1.75rem;
   line-height: 1;
 }

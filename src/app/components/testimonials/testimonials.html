@@ -1,15 +1,89 @@
 @if (testimonials.length) {
-  <section id="testimonios" class="section testimonials">
-    <div class="wrap">
-      <h2><i>Lo que dicen</i> nuestros clientes</h2>
-      <ul class="list">
-        @for (item of testimonials; track item.name) {
-          <li>
-            <blockquote>{{ item.quote }}</blockquote>
-            <p class="who">{{ item.name }}, {{ item.location }}</p>
-          </li>
-        }
-      </ul>
+  <section id="testimonios" class="section testimonials" aria-labelledby="testimonios-titulo">
+    <div class="glow" aria-hidden="true"></div>
+
+    <div class="wrap head">
+      <div>
+        <h2 id="testimonios-titulo"><i>Lo que dicen</i> nuestros clientes</h2>
+        <p class="section-intro">Clientes reales contándonos cómo les fue en Láser House.</p>
+      </div>
+
+      <div class="controls">
+        <button type="button" class="arrow" aria-label="Video anterior" [disabled]="atStart()" (click)="move(-1)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+        </button>
+        <button
+          type="button"
+          class="arrow"
+          aria-label="Video siguiente"
+          [disabled]="atEnd()"
+          (click)="move(1)"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+        </button>
+        <span class="progress" aria-hidden="true">
+          <span [style.width.%]="barSize()" [style.left.%]="barStart()"></span>
+        </span>
+      </div>
     </div>
+
+    <!-- El slider: se desliza de lado en celular y con las flechas en PC -->
+    <ul #track class="track" (scroll)="onScroll()">
+      @for (item of testimonials; track item.video; let i = $index) {
+        <li class="card" [class.nofile]="missing().has(i)">
+          <video
+            class="clip"
+            [src]="item.preview"
+            [poster]="item.poster"
+            muted
+            loop
+            playsinline
+            preload="none"
+            aria-hidden="true"
+            (error)="markMissing(i)"
+          ></video>
+
+          <p class="name"><span>{{ item.firstName }}</span> {{ item.lastName }}</p>
+
+          <div class="chips">
+            <p class="chip">
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0113 0c0 5.4-6.5 11-6.5 11z" /><circle cx="12" cy="10" r="2.3" /></svg>
+              </span>
+              <span>Cliente en {{ item.city }}<small>{{ item.place }}</small></span>
+            </p>
+            <p class="chip">
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" /></svg>
+              </span>
+              <span>Video con sonido<small>Toca «ver» para escucharla</small></span>
+            </p>
+          </div>
+
+          <p class="caption">Su experiencia en Láser House<small>Grabado con nuestros clientes</small></p>
+
+          <button type="button" class="open" (click)="open(i)" [attr.aria-label]="'Ver el testimonio de ' + item.firstName + ' ' + item.lastName">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" /></svg>
+            ver
+          </button>
+        </li>
+      }
+    </ul>
+
+    <!-- Video grande con sonido -->
+    <dialog #player class="player" (close)="onClose()" (click)="onBackdrop($event)">
+      @if (active(); as item) {
+        <div class="player-box">
+          <video class="player-video" [src]="item.video" [poster]="item.poster" controls autoplay playsinline></video>
+          <div class="player-foot">
+            <p>{{ item.firstName }} {{ item.lastName }}<small>Cliente en {{ item.city }}</small></p>
+            <a [href]="item.instagram" target="_blank" rel="noopener">Ver en Instagram</a>
+          </div>
+          <button type="button" class="close" aria-label="Cerrar video" (click)="close()">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+          </button>
+        </div>
+      }
+    </dialog>
   </section>
 }

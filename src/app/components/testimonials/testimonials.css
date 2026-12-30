@@ -1,27 +1,359 @@
+/*
+ * Testimonios en video, con el estilo de tarjetas de vidrio: fondo café muy
+ * oscuro, un brillo arena en la esquina, el video ocupando toda la tarjeta y
+ * encima el nombre en dos tonos, etiquetas de vidrio y el botón redondo «ver».
+ */
 .testimonials {
-  background: var(--skin);
+  position: relative;
+  overflow: hidden;
+  background: var(--night);
+  color: var(--skin);
+  /* Lo que el contenido se aleja del borde, alineado con .wrap */
+  --edge: max(var(--gutter), calc((100% - var(--wrap)) / 2 + var(--gutter)));
 }
 
-.list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
-  gap: 2rem;
-  margin: clamp(2.5rem, 5vw, 3.5rem) 0 0;
-  padding: 0;
-  list-style: none;
+.glow {
+  position: absolute;
+  right: -12rem;
+  bottom: -14rem;
+  width: 38rem;
+  height: 38rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(201 182 158 / 0.38), rgb(201 182 158 / 0) 68%);
+  pointer-events: none;
 }
 
-blockquote {
+.head {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: clamp(1.75rem, 3.5vw, 2.5rem);
+}
+
+h2 {
   margin: 0;
-  padding-left: 1.25rem;
-  border-left: 3px solid var(--beam);
-  font-size: var(--step-1);
-  line-height: 1.5;
+  color: var(--skin);
 }
 
-.who {
-  margin-top: 1rem;
-  padding-left: 1.25rem;
-  color: var(--ink);
+.section-intro {
+  color: rgb(247 243 236 / 0.72);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid rgb(247 243 236 / 0.3);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--skin);
+  cursor: pointer;
+  transition: background 0.2s, opacity 0.2s;
+}
+
+.arrow:hover:not(:disabled) {
+  background: rgb(247 243 236 / 0.12);
+}
+
+.arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.arrow svg,
+.open svg,
+.close svg,
+.icon svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.progress {
+  position: relative;
+  width: 6rem;
+  height: 2px;
+  margin-left: 0.6rem;
+  border-radius: 2px;
+  background: rgb(247 243 236 / 0.18);
+  overflow: hidden;
+}
+
+.progress span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 2px;
+  background: var(--skin);
+  transition: left 0.25s ease-out, width 0.25s ease-out;
+}
+
+/* El slider */
+.track {
+  position: relative;
+  display: flex;
+  gap: clamp(0.75rem, 1.5vw, 1.25rem);
+  margin: 0;
+  padding: 0 var(--edge) 0.5rem;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--edge);
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+.card {
+  position: relative;
+  flex: 0 0 clamp(16.5rem, 29vw, 23rem);
+  aspect-ratio: 9 / 14;
+  overflow: hidden;
+  border-radius: clamp(22px, 2.4vw, 30px);
+  scroll-snap-align: start;
+  /* Mientras no haya video, un fondo en los tonos de la marca */
+  background: linear-gradient(160deg, var(--nude), var(--ink-soft) 55%, var(--ink));
+}
+
+.card:nth-child(even) {
+  background: linear-gradient(200deg, var(--sand), var(--ink-soft) 50%, var(--night));
+}
+
+.clip {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.nofile .clip {
+  display: none;
+}
+
+/* Sombra para que se lea el texto sobre el video */
+.card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgb(29 21 15 / 0.45), rgb(29 21 15 / 0) 30%),
+    linear-gradient(to top, rgb(29 21 15 / 0.85), rgb(29 21 15 / 0.35) 38%, rgb(29 21 15 / 0) 55%);
+  pointer-events: none;
+}
+
+.name,
+.chips,
+.caption,
+.open {
+  position: absolute;
+  z-index: 1;
+}
+
+.name {
+  top: 1.1rem;
+  right: 1.25rem;
+  left: 1.25rem;
+  margin: 0;
+  text-align: right;
+  font-size: var(--step-2);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.name span {
+  display: block;
+  color: rgb(247 243 236 / 0.65);
+  font-weight: 400;
+}
+
+.chips {
+  bottom: 5.9rem;
+  right: 0.9rem;
+  left: 0.9rem;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.chip {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid rgb(247 243 236 / 0.2);
+  border-radius: 16px;
+  background: rgb(29 21 15 / 0.38);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  font-size: var(--step--1);
+  line-height: 1.25;
+}
+
+.chip small,
+.caption small,
+.player-foot small {
+  display: block;
+  color: rgb(247 243 236 / 0.65);
+  font-size: 0.75rem;
+}
+
+.icon {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 50%;
+  background: var(--night);
+}
+
+.icon svg {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+.caption {
+  right: 5.5rem;
+  bottom: 1.25rem;
+  left: 1.25rem;
+  margin: 0;
+  font-size: var(--step-0);
+  line-height: 1.3;
+}
+
+.open {
+  right: 1rem;
+  bottom: 1rem;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 0.1rem;
+  width: 3.9rem;
+  height: 3.9rem;
+  padding: 0;
+  border: 1px solid rgb(247 243 236 / 0.3);
+  border-radius: 50%;
+  background: rgb(29 21 15 / 0.38);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  color: var(--skin);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.open:hover {
+  background: rgb(247 243 236 / 0.3);
+}
+
+.nofile .open {
+  display: none;
+}
+
+.nofile .chip:last-child {
+  display: none;
+}
+
+/* Video grande con sonido */
+.player {
+  width: min(26rem, 92vw);
+  max-height: 94dvh;
+  padding: 0;
+  border: 0;
+  border-radius: 24px;
+  background: var(--night);
+  color: var(--skin);
+  overflow: hidden;
+}
+
+.player::backdrop {
+  background: rgb(29 21 15 / 0.85);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.player-box {
+  position: relative;
+}
+
+.player-video {
+  display: block;
+  width: 100%;
+  max-height: calc(94dvh - 4.5rem);
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  background: #000;
+}
+
+.player-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1.1rem;
+}
+
+.player-foot p {
+  margin: 0;
   font-weight: 500;
+}
+
+.player-foot a {
+  color: var(--sand);
+  font-size: var(--step--1);
+}
+
+.close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 1px solid rgb(247 243 236 / 0.3);
+  border-radius: 50%;
+  background: rgb(29 21 15 / 0.5);
+  color: var(--skin);
+  cursor: pointer;
+}
+
+@media (max-width: 40rem) {
+  .head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .card {
+    flex-basis: 78vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    scroll-behavior: auto;
+  }
 }

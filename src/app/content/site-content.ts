@@ -42,10 +42,21 @@ export interface Location {
   coords: [number, number];
 }
 
+/** Testimonio en video (reel de Instagram descargado y guardado en public/media/testimonios). */
 export interface Testimonial {
-  name: string;
-  quote: string;
-  location: string;
+  firstName: string;
+  lastName: string;
+  city: string;
+  /** Sede donde la atendimos, como aparece en la etiqueta de la tarjeta */
+  place: string;
+  /** Video completo con sonido, el que se abre con «ver» */
+  video: string;
+  /** Pedazo corto y liviano, sin sonido, que se mueve dentro de la tarjeta */
+  preview: string;
+  /** Imagen que se ve mientras carga el video */
+  poster: string;
+  /** El reel original en Instagram */
+  instagram: string;
 }
 
 export interface Faq {
@@ -350,7 +361,48 @@ export const LOCATIONS: Location[] = [
  * Testimonios reales de clientes. La sección no se muestra mientras esta lista esté vacía.
  * Agregar solo testimonios reales y con autorización del cliente.
  */
-export const TESTIMONIALS: Testimonial[] = [];
+export const TESTIMONIALS: Testimonial[] = [
+  {
+    firstName: 'Angie',
+    lastName: 'Comezaquira',
+    city: 'Tunja',
+    place: 'Enterprise Tower',
+    video: 'media/testimonios/angie.mp4',
+    preview: 'media/testimonios/angie-corto.mp4',
+    poster: 'media/testimonios/angie.jpg',
+    instagram: 'https://www.instagram.com/reel/Dhg8SNVi1wa/',
+  },
+  {
+    firstName: 'Kathe',
+    lastName: 'Becerra',
+    city: 'Bogotá',
+    place: 'Edificio Cedropoint',
+    video: 'media/testimonios/kathe.mp4',
+    preview: 'media/testimonios/kathe-corto.mp4',
+    poster: 'media/testimonios/kathe.jpg',
+    instagram: 'https://www.instagram.com/reel/DffL3XhpeoR/',
+  },
+  {
+    firstName: 'Felipe',
+    lastName: 'Cortés',
+    city: 'Bogotá',
+    place: 'Edificio Cedropoint',
+    video: 'media/testimonios/felipe.mp4',
+    preview: 'media/testimonios/felipe-corto.mp4',
+    poster: 'media/testimonios/felipe.jpg',
+    instagram: 'https://www.instagram.com/reel/DgAjnn_Bdl3/',
+  },
+  {
+    firstName: 'Tatiana',
+    lastName: 'Fajardo',
+    city: 'Bogotá',
+    place: 'Edificio Cedropoint',
+    video: 'media/testimonios/tatiana.mp4',
+    preview: 'media/testimonios/tatiana-corto.mp4',
+    poster: 'media/testimonios/tatiana.jpg',
+    instagram: 'https://www.instagram.com/reel/Df8gwmTvaPH/',
+  },
+];
 
 /** Preguntas frecuentes (revisar las respuestas con Láser House). */
 export const FAQS: Faq[] = [
