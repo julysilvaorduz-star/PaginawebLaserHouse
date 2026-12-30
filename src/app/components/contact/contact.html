@@ -76,7 +76,24 @@
         <div class="row">
           <label class="field">
             <span>Día preferido <small>(opcional)</small></span>
-            <input name="dia" type="date" [min]="today()" (change)="day.set(value($event))" />
+            <input
+              name="dia"
+              type="date"
+              [min]="today()"
+              (change)="day.set(value($event))"
+              [attr.aria-invalid]="dayError() ? 'true' : null"
+              aria-describedby="dia-aviso"
+            />
+            <!-- Horario de la sede; si el día elegido no se atiende, se marca el error -->
+            <small id="dia-aviso" class="day-note" [class.error]="dayError()" aria-live="polite">
+              @if (dayError()) {
+                {{ dayError() }}
+              } @else if (dayHours()) {
+                {{ dayHours() }}
+              } @else {
+                {{ summary() }}
+              }
+            </small>
           </label>
           <fieldset class="field">
             <legend>Franja <small>(opcional)</small></legend>
@@ -88,6 +105,7 @@
                 </label>
               }
             </div>
+            <small class="day-note error" aria-live="polite">{{ timeError() }}</small>
           </fieldset>
         </div>
 

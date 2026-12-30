@@ -36,6 +36,179 @@
       }
     })();
   </script>
+  <!--
+    Datos para Google: Láser House y sus 4 sedes, con dirección, teléfono y horario.
+    Si cambia un horario o una dirección, actualizar aquí y en src/app/content/schedule.ts.
+    Tunja abre domingos alternos hasta las 5:00 p. m. o hasta las 12:00 m.; aquí va el horario corto.
+  -->
+  <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://laserhouse.house/#organizacion",
+        "name": "Láser House",
+        "url": "https://laserhouse.house/",
+        "logo": "https://laserhouse.house/brand/logo-laser-house.svg",
+        "telephone": "+573143841006",
+        "sameAs": [
+          "https://www.instagram.com/laser_house.co/",
+          "https://www.facebook.com/profile.php?id=61586608382801"
+        ]
+      },
+      {
+        "@type": "HealthAndBeautyBusiness",
+        "@id": "https://laserhouse.house/#sede-bogota",
+        "name": "Láser House Bogotá",
+        "url": "https://laserhouse.house/#sedes",
+        "telephone": "+573143841006",
+        "image": "https://laserhouse.house/media/tarjeta-laser.jpg",
+        "priceRange": "$$",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Edificio Cedropoint, Cedritos",
+          "addressLocality": "Bogotá",
+          "addressRegion": "Bogotá D.C.",
+          "addressCountry": "CO"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 4.724,
+          "longitude": -74.039
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday"
+            ],
+            "opens": "08:00",
+            "closes": "20:00"
+          }
+        ],
+        "parentOrganization": {
+          "@id": "https://laserhouse.house/#organizacion"
+        }
+      },
+      {
+        "@type": "HealthAndBeautyBusiness",
+        "@id": "https://laserhouse.house/#sede-cajica",
+        "name": "Láser House Cajicá",
+        "url": "https://laserhouse.house/#sedes",
+        "telephone": "+573143841006",
+        "image": "https://laserhouse.house/media/tarjeta-laser.jpg",
+        "priceRange": "$$",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Hotel Sabana Park, Carrera 5 #9-26 Sur",
+          "addressLocality": "Cajicá",
+          "addressRegion": "Cundinamarca",
+          "addressCountry": "CO"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 4.90152,
+          "longitude": -74.02933
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday"
+            ],
+            "opens": "08:00",
+            "closes": "17:00"
+          }
+        ],
+        "parentOrganization": {
+          "@id": "https://laserhouse.house/#organizacion"
+        }
+      },
+      {
+        "@type": "HealthAndBeautyBusiness",
+        "@id": "https://laserhouse.house/#sede-pereira",
+        "name": "Láser House Pereira",
+        "url": "https://laserhouse.house/#sedes",
+        "telephone": "+573143841006",
+        "image": "https://laserhouse.house/media/tarjeta-laser.jpg",
+        "priceRange": "$$",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "C.C. Cerritos Mall, Km 5 vía Cerritos",
+          "addressLocality": "Pereira",
+          "addressRegion": "Risaralda",
+          "addressCountry": "CO"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 4.81337,
+          "longitude": -75.80036
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Thursday",
+              "Friday",
+              "Saturday"
+            ],
+            "opens": "08:00",
+            "closes": "17:00"
+          }
+        ],
+        "parentOrganization": {
+          "@id": "https://laserhouse.house/#organizacion"
+        }
+      },
+      {
+        "@type": "HealthAndBeautyBusiness",
+        "@id": "https://laserhouse.house/#sede-tunja",
+        "name": "Láser House Tunja",
+        "url": "https://laserhouse.house/#sedes",
+        "telephone": "+573143841006",
+        "image": "https://laserhouse.house/media/tarjeta-laser.jpg",
+        "priceRange": "$$",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Edificio Enterprise Tower, Carrera 1F #40-195",
+          "addressLocality": "Tunja",
+          "addressRegion": "Boyacá",
+          "addressCountry": "CO"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 5.5525,
+          "longitude": -73.347
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Sunday"
+            ],
+            "opens": "08:00",
+            "closes": "12:00"
+          }
+        ],
+        "parentOrganization": {
+          "@id": "https://laserhouse.house/#organizacion"
+        }
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <app-root></app-root>

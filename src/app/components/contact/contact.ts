@@ -1,6 +1,7 @@
 import { afterNextRender, Component, computed, inject, signal } from '@angular/core';
 import { Booking } from '../../services/booking';
 import { LOCATIONS, MAIN_WHATSAPP, SERVICE_GROUPS, whatsappLink } from '../../content/site-content';
+import { checkDay, formatHours, scheduleSummary } from '../../content/schedule';
 
 /**
  * "Agenda tu valoración": a la derecha la persona elige; a la izquierda, en un
@@ -27,6 +28,35 @@ export class Contact {
 
   /** Fecha mínima del calendario (hoy). Se calcula en el navegador, no al compilar. */
   protected readonly today = signal('');
+  /** Días y horarios de la sede elegida (y del servicio, si cambia el horario). */
+  protected readonly summary = computed(() => scheduleSummary(this.booking.sede(), this.service()));
+
+  /** Cómo queda el día elegido en esa sede: si abre y en qué horario. */
+  private readonly check = computed(() =>
+    this.day() ? checkDay(this.booking.sede(), this.day(), this.service()) : null,
+  );
+
+  /** Aviso si ese día no se atiende. */
+  protected readonly dayError = computed(() => {
+    const check = this.check();
+    return check && !check.open ? `${check.reason} Elige otro día.` : '';
+  });
+
+  /** "Ese día atendemos de 8:00 a. m. a 12:00 m." (el horario ya termina en punto) si el día es válido y se conoce el horario. */
+  protected readonly dayHours = computed(() => {
+    const hours = this.check()?.hours;
+    return hours ? `Ese día atendemos de ${formatHours(hours)}` : '';
+  });
+
+  /** Aviso si la franja elegida no cabe en el horario de ese día. */
+  protected readonly timeError = computed(() => {
+    const hours = this.check()?.hours;
+    if (!hours || !this.time()) return '';
+    if (this.time() === 'Tarde' && hours[1] <= 12) return 'Ese día solo atendemos en la mañana.';
+    if (this.time() === 'Mañana' && hours[0] >= 12) return 'Ese día solo atendemos en la tarde.';
+    return '';
+  });
+
   /** true después de enviar: muestra el aviso de que se abrió WhatsApp. */
   protected readonly sent = signal(false);
 
@@ -62,6 +92,10 @@ export class Contact {
   protected send(event: SubmitEvent): void {
     event.preventDefault();
     const form = event.target as HTMLFormElement;
+    if (this.dayError() || this.timeError()) {
+      (form.elements.namedItem('dia') as HTMLInputElement | null)?.focus();
+      return;
+    }
     if (!form.reportValidity()) {
       return;
     }

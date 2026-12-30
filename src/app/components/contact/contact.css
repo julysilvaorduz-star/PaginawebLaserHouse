@@ -299,3 +299,20 @@ select:focus {
   --btn-bg: var(--night);
   --btn-border: var(--night);
 }
+
+/* Aviso de días cerrados debajo del calendario */
+.day-note {
+  min-height: 1.1em;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  color: var(--ink-soft);
+}
+
+.day-note.error {
+  font-weight: 500;
+  color: #a3412d;
+}
+
+input[aria-invalid='true'] {
+  border-color: #a3412d;
+}
