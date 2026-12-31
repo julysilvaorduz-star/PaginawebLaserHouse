@@ -15,9 +15,9 @@ export class SiteHeader {
   protected readonly menuOpen = signal(false);
 
   protected readonly links = [
-    { label: 'Servicios', href: '#servicios' },
-    { label: 'Sedes', href: '#sedes' },
-    { label: 'Preguntas', href: '#preguntas' },
+    { label: 'Servicios', href: '/#servicios' },
+    { label: 'Sedes', href: '/#sedes' },
+    { label: 'Preguntas', href: '/#preguntas' },
   ];
 
   protected toggleMenu(): void {

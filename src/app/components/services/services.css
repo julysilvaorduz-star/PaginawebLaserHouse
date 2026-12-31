@@ -152,6 +152,22 @@ h3 {
   border-top: 1px solid rgb(73 55 43 / 0.15);
 }
 
+/* Tratamiento con página propia */
+.names a {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  color: inherit;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: rgb(73 55 43 / 0.35);
+  text-underline-offset: 0.2em;
+}
+
+.names a:hover {
+  text-decoration-color: currentColor;
+}
+
 .more {
   margin-top: auto;
   min-height: 2.75rem;

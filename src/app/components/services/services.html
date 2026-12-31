@@ -29,7 +29,13 @@
             <h3>{{ group.title }}</h3>
             <ul class="names" role="list">
               @for (service of group.services; track service.name) {
-                <li>{{ service.name }}</li>
+                <li>
+                  @if (pageFor(service.name); as page) {
+                    <a [href]="'/servicios/' + page.slug">{{ service.name }}<span aria-hidden="true">↗</span></a>
+                  } @else {
+                    {{ service.name }}
+                  }
+                </li>
               }
             </ul>
             <a class="btn more" [href]="whatsapp(group.title)" target="_blank" rel="noopener">Más información</a>

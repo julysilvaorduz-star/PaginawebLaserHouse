@@ -1,0 +1,145 @@
+@if (page(); as p) {
+  <article class="service-page">
+    <!-- Portada: título y foto -->
+    <header class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-text">
+          <nav class="crumbs" aria-label="Estás en">
+            <a href="/">Inicio</a>
+            <span aria-hidden="true">/</span>
+            <a href="/#servicios">{{ p.group }}</a>
+          </nav>
+          <h1>{{ titleParts().before }} <i>{{ p.accent }}</i> {{ titleParts().after }}</h1>
+          <p class="summary">{{ p.summary }}</p>
+          <div class="actions">
+            <a class="btn btn-primary" [href]="whatsapp()" target="_blank" rel="noopener">Agendar por WhatsApp</a>
+            @if (p.quote) {
+              <a class="btn btn-ghost" [href]="p.quote.href">{{ p.quote.label }}</a>
+            }
+          </div>
+        </div>
+
+        <picture class="photo">
+          <source [srcset]="p.image + '.webp'" type="image/webp" />
+          <img [src]="p.image + '.jpg'" [alt]="p.imageAlt" width="720" height="788" fetchpriority="high" />
+        </picture>
+      </div>
+    </header>
+
+    <!-- Datos rápidos -->
+    <section class="wrap facts" aria-label="Datos del tratamiento">
+      @for (fact of p.facts; track fact.label) {
+        <div class="fact">
+          <span>{{ fact.label }}</span>
+          <strong>{{ fact.value }}</strong>
+        </div>
+      }
+    </section>
+
+    <!-- Zonas con su muñequito y el tiempo de cada sesión -->
+    @if (zones().length) {
+      <section class="section wrap zones-section">
+        <h2><i>Zonas</i> y tiempo por sesión</h2>
+        <ul class="zones">
+          @for (z of zones(); track z.name) {
+            <li>
+              <app-zone-figure class="figure" [zone]="z.name" />
+              <span class="zone-name">{{ z.name }}</span>
+              <span class="zone-time">≈ {{ z.minutes }}</span>
+              @if (z.price) {
+                <span class="zone-price">{{ cop(z.price) }} por sesión</span>
+              }
+            </li>
+          }
+        </ul>
+        <p class="note">Los tiempos son aproximados y pueden variar según tu vello y tu piel.</p>
+      </section>
+    }
+
+    <!-- Qué es y para quién -->
+    <section class="section wrap about">
+      @for (block of p.about; track block.title) {
+        <div>
+          <h2>{{ block.title }}</h2>
+          <p>{{ block.text }}</p>
+        </div>
+      }
+    </section>
+
+    <!-- Cómo funciona -->
+    <section class="section steps-section">
+      <div class="wrap">
+        <h2><i>Cómo funciona</i> el tratamiento</h2>
+        <ol class="steps">
+          @for (step of p.steps; track step.title; let i = $index) {
+            <li>
+              <span class="num" aria-hidden="true">{{ i + 1 }}</span>
+              <h3>{{ step.title }}</h3>
+              <p>{{ step.description }}</p>
+            </li>
+          }
+        </ol>
+      </div>
+    </section>
+
+    <!-- Cuidados (los productos para casa no tienen) -->
+    @if (p.care.length) {
+    <section class="section wrap">
+      <h2><i>Cuidados</i> antes y después</h2>
+      <div class="care">
+        @for (group of p.care; track group.title) {
+          <div class="care-card">
+            <h3>{{ group.title }}</h3>
+            <ul>
+              @for (item of group.items; track item) {
+                <li>{{ item }}</li>
+              }
+            </ul>
+          </div>
+        }
+      </div>
+    </section>
+    }
+
+    <!-- Preguntas de este servicio -->
+    <section class="section wrap faq-layout">
+      <h2><i>Preguntas</i> frecuentes</h2>
+      <div class="items">
+        @for (item of p.faqs; track item.question) {
+          <details>
+            <summary>{{ item.question }}</summary>
+            <p>{{ item.answer }}</p>
+          </details>
+        }
+      </div>
+    </section>
+
+    <!-- Otros tratamientos de la misma categoría -->
+    @if (related().length) {
+      <section class="section wrap related">
+        <h2><i>También</i> en {{ p.group.toLowerCase() }}</h2>
+        <ul class="chips">
+          @for (r of related(); track r.name) {
+            <li>
+              <a [href]="r.href ?? '/#servicios'">{{ r.name }}</a>
+            </li>
+          }
+        </ul>
+      </section>
+    }
+
+    <!-- Barra fija para agendar -->
+    <div class="book-bar">
+      <div class="wrap book-inner">
+        <span>{{ p.name }}</span>
+        <a class="btn btn-cream" [href]="whatsapp()" target="_blank" rel="noopener">Agendar</a>
+      </div>
+    </div>
+  </article>
+} @else {
+  <section class="section wrap missing">
+    <h1><i>Servicio</i> no encontrado</h1>
+    <p class="summary">Este servicio no existe o cambió de dirección.</p>
+    <a class="btn btn-primary" href="/#servicios">Ver todos los servicios</a>
+  </section>
+}

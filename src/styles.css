@@ -387,3 +387,10 @@ app-hero + * {
     --hero-pin: 70svh;
   }
 }
+
+/* En las páginas de servicio hay una barra fija abajo: que no tape el final del footer */
+body:has(.book-bar) app-site-footer {
+  display: block;
+  padding-bottom: 4.25rem;
+  background: var(--night);
+}

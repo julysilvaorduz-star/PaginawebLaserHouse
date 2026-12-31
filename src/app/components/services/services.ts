@@ -1,6 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { Booking } from '../../services/booking';
 import { MAIN_WHATSAPP, SERVICE_GROUPS, whatsappLink } from '../../content/site-content';
+import { servicePageByName } from '../../content/service-pages';
 
 /**
  * Nombre dentro de una frase: "Depilación láser" → "depilación láser", pero los
@@ -35,6 +36,9 @@ export class Services {
       distance: Math.abs(offset),
     };
   });
+
+  /** Página propia del tratamiento, si ya existe */
+  protected readonly pageFor = servicePageByName;
 
   private readonly booking = inject(Booking);
 
