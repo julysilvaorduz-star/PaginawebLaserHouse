@@ -1,11 +1,11 @@
 import { Component, ElementRef, afterNextRender, computed, signal, viewChild } from '@angular/core';
-import { TESTIMONIALS } from '../../content/site-content';
+import { HOME_TESTIMONIALS } from '../../content/site-content';
 
 /**
  * Testimonios en video (antes del footer). Los videos se mueven sin sonido
  * dentro de cada tarjeta solo mientras se ven en pantalla; con «ver» se abren
  * grandes y con sonido. Los videos van en public/media/testimonios
- * (se editan en site-content.ts, TESTIMONIALS).
+ * (se editan en site-content.ts, TESTIMONIALS; en la portada salen los que tienen «preview»).
  */
 @Component({
   selector: 'app-testimonials',
@@ -13,7 +13,7 @@ import { TESTIMONIALS } from '../../content/site-content';
   styleUrl: './testimonials.css',
 })
 export class Testimonials {
-  protected readonly testimonials = TESTIMONIALS;
+  protected readonly testimonials = HOME_TESTIMONIALS;
   protected readonly current = signal(0);
   protected readonly atStart = signal(true);
   protected readonly atEnd = signal(false);

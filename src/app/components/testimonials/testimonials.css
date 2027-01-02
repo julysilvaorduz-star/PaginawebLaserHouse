@@ -276,6 +276,22 @@ h2 {
   display: none;
 }
 
+/* Botón a la página con todos los testimonios */
+.more {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(1.75rem, 3.5vw, 2.5rem);
+}
+
+.btn-light {
+  --btn-border: var(--skin);
+  --btn-bg: var(--skin);
+  --btn-fg: var(--night);
+  --btn-fill: var(--sand);
+  --btn-fill-fg: var(--night);
+}
+
 /* Video grande con sonido */
 .player {
   width: min(26rem, 92vw);

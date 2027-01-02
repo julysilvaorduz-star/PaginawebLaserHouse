@@ -17,6 +17,7 @@ export class SiteHeader {
   protected readonly links = [
     { label: 'Servicios', href: '/#servicios' },
     { label: 'Sedes', href: '/#sedes' },
+    { label: 'Testimonios', href: '/#testimonios' },
     { label: 'Preguntas', href: '/#preguntas' },
   ];
 

@@ -70,6 +70,10 @@
       }
     </ul>
 
+    <div class="wrap more">
+      <a class="btn btn-light" href="/testimonios">Ver más testimonios</a>
+    </div>
+
     <!-- Video grande con sonido -->
     <dialog #player class="player" (close)="onClose()" (click)="onBackdrop($event)">
       @if (active(); as item) {
@@ -77,7 +81,9 @@
           <video class="player-video" [src]="item.video" [poster]="item.poster" controls autoplay playsinline></video>
           <div class="player-foot">
             <p>{{ item.firstName }} {{ item.lastName }}<small>Cliente en {{ item.city }}</small></p>
-            <a [href]="item.instagram" target="_blank" rel="noopener">Ver en Instagram</a>
+            @if (item.instagram) {
+              <a [href]="item.instagram" target="_blank" rel="noopener">Ver en Instagram</a>
+            }
           </div>
           <button type="button" class="close" aria-label="Cerrar video" (click)="close()">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>

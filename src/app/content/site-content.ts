@@ -42,21 +42,31 @@ export interface Location {
   coords: [number, number];
 }
 
-/** Testimonio en video (reel de Instagram descargado y guardado en public/media/testimonios). */
+/** Un video o foto extra de un cliente, para la página de testimonios */
+export interface TestimonialStory {
+  src: string;
+  poster: string;
+  /** Las fotos se muestran unos segundos; por defecto es video */
+  photo?: boolean;
+}
+
+/** Testimonio de un cliente (videos en public/media/testimonios). */
 export interface Testimonial {
   firstName: string;
   lastName: string;
   city: string;
   /** Sede donde la atendimos, como aparece en la etiqueta de la tarjeta */
   place: string;
-  /** Video completo con sonido, el que se abre con «ver» */
+  /** Video principal con sonido, el que se abre con «ver» */
   video: string;
-  /** Pedazo corto y liviano, sin sonido, que se mueve dentro de la tarjeta */
-  preview: string;
-  /** Imagen que se ve mientras carga el video */
+  /** Imagen que se ve mientras carga el video (y en el círculo de la página de testimonios) */
   poster: string;
+  /** Pedazo corto sin sonido para la tarjeta de la portada. Sin él, el cliente solo sale en /testimonios */
+  preview?: string;
   /** El reel original en Instagram */
-  instagram: string;
+  instagram?: string;
+  /** Más videos o fotos del mismo cliente (se ven seguidos en /testimonios) */
+  more?: TestimonialStory[];
 }
 
 export interface Faq {
@@ -362,14 +372,15 @@ export const LOCATIONS: Location[] = [
  * Agregar solo testimonios reales y con autorización del cliente.
  */
 export const TESTIMONIALS: Testimonial[] = [
+  // En la portada (tienen «preview»)
   {
     firstName: 'Angie',
     lastName: 'Comezaquira',
     city: 'Tunja',
     place: 'Enterprise Tower',
     video: 'media/testimonios/angie.mp4',
-    preview: 'media/testimonios/angie-corto.mp4',
     poster: 'media/testimonios/angie.jpg',
+    preview: 'media/testimonios/angie-corto.mp4',
     instagram: 'https://www.instagram.com/reel/Dhg8SNVi1wa/',
   },
   {
@@ -378,9 +389,14 @@ export const TESTIMONIALS: Testimonial[] = [
     city: 'Bogotá',
     place: 'Edificio Cedropoint',
     video: 'media/testimonios/kathe.mp4',
-    preview: 'media/testimonios/kathe-corto.mp4',
     poster: 'media/testimonios/kathe.jpg',
+    preview: 'media/testimonios/kathe-corto.mp4',
     instagram: 'https://www.instagram.com/reel/DffL3XhpeoR/',
+    more: [
+      { src: 'media/testimonios/kathe-becerra-resultadosincreibesenlapiel.mp4', poster: 'media/testimonios/kathe-becerra-resultadosincreibesenlapiel.jpg' },
+      { src: 'media/testimonios/Kathe-becerra-hollywoodpeel.jpg', poster: 'media/testimonios/Kathe-becerra-hollywoodpeel.jpg', photo: true },
+      { src: 'media/testimonios/kathebecerra.jpg', poster: 'media/testimonios/kathebecerra.jpg', photo: true },
+    ],
   },
   {
     firstName: 'Felipe',
@@ -388,8 +404,8 @@ export const TESTIMONIALS: Testimonial[] = [
     city: 'Bogotá',
     place: 'Edificio Cedropoint',
     video: 'media/testimonios/felipe.mp4',
-    preview: 'media/testimonios/felipe-corto.mp4',
     poster: 'media/testimonios/felipe.jpg',
+    preview: 'media/testimonios/felipe-corto.mp4',
     instagram: 'https://www.instagram.com/reel/DgAjnn_Bdl3/',
   },
   {
@@ -398,11 +414,136 @@ export const TESTIMONIALS: Testimonial[] = [
     city: 'Bogotá',
     place: 'Edificio Cedropoint',
     video: 'media/testimonios/tatiana.mp4',
-    preview: 'media/testimonios/tatiana-corto.mp4',
     poster: 'media/testimonios/tatiana.jpg',
+    preview: 'media/testimonios/tatiana-corto.mp4',
     instagram: 'https://www.instagram.com/reel/Df8gwmTvaPH/',
   },
+  {
+    firstName: 'Valentina',
+    lastName: 'Corrales',
+    city: 'Pereira',
+    place: 'C.C. Cerritos Mall',
+    video: 'media/testimonios/valentina-corrales-pereira.mp4',
+    poster: 'media/testimonios/valentina-corrales-pereira.jpg',
+    preview: 'media/testimonios/valentina-corrales-pereira-corto.mp4',
+  },
+  {
+    firstName: 'Laura',
+    lastName: 'López',
+    city: 'Pereira',
+    place: 'C.C. Cerritos Mall',
+    video: 'media/testimonios/laura-lopez-pereira.mp4',
+    poster: 'media/testimonios/laura-lopez-pereira.jpg',
+    preview: 'media/testimonios/laura-lopez-pereira-corto.mp4',
+  },
+  {
+    firstName: 'Laura',
+    lastName: 'Mora',
+    city: 'Cajicá',
+    place: 'Hotel Sabana Park',
+    video: 'media/testimonios/LauraMora-Cajica.mp4',
+    poster: 'media/testimonios/LauraMora-Cajica.jpg',
+    preview: 'media/testimonios/LauraMora-Cajica-corto.mp4',
+  },
+  {
+    firstName: 'Vale',
+    lastName: 'Carrillo',
+    city: 'Cajicá',
+    place: 'Hotel Sabana Park',
+    video: 'media/testimonios/Vale-carrillo-cajica.mp4',
+    poster: 'media/testimonios/Vale-carrillo-cajica.jpg',
+    preview: 'media/testimonios/Vale-carrillo-cajica-corto.mp4',
+  },
+  // Solo en laserhouse.house/testimonios
+  {
+    firstName: 'Valeria',
+    lastName: 'Salazar',
+    city: 'Pereira',
+    place: 'C.C. Cerritos Mall',
+    video: 'media/testimonios/valeria-salazar-pereira.mp4',
+    poster: 'media/testimonios/valeria-salazar-pereira.jpg',
+    more: [
+      { src: 'media/testimonios/valeriasalazar-segunda-sesion-pereira.mp4', poster: 'media/testimonios/valeriasalazar-segunda-sesion-pereira.jpg' },
+      { src: 'media/testimonios/valeria-salazar-otro-video.mp4', poster: 'media/testimonios/valeria-salazar-otro-video.jpg' },
+    ],
+  },
+  {
+    firstName: 'Mariana',
+    lastName: 'Bedoya',
+    city: 'Pereira',
+    place: 'C.C. Cerritos Mall',
+    video: 'media/testimonios/mariana-bedoya-pereira.mp4',
+    poster: 'media/testimonios/mariana-bedoya-pereira.jpg',
+    more: [
+      { src: 'media/testimonios/mariana-bedoya-otrasesion.mp4', poster: 'media/testimonios/mariana-bedoya-otrasesion.jpg' },
+    ],
+  },
+  {
+    firstName: 'Valeria',
+    lastName: 'González',
+    city: 'Pereira',
+    place: 'C.C. Cerritos Mall',
+    video: 'media/testimonios/valeria-gonzalez-pereira.mp4',
+    poster: 'media/testimonios/valeria-gonzalez-pereira.jpg',
+    more: [
+      { src: 'media/testimonios/valeria-gonzalez-otra-parte-pereira.mp4', poster: 'media/testimonios/valeria-gonzalez-otra-parte-pereira.jpg' },
+    ],
+  },
+  {
+    firstName: 'Tatiana',
+    lastName: 'Salazar',
+    city: 'Pereira',
+    place: 'C.C. Cerritos Mall',
+    video: 'media/testimonios/tatiana-salazar-pereira.mp4',
+    poster: 'media/testimonios/tatiana-salazar-pereira.jpg',
+    more: [
+      { src: 'media/testimonios/tatiana-salazar-amando-resultados.mp4', poster: 'media/testimonios/tatiana-salazar-amando-resultados.jpg' },
+    ],
+  },
+  {
+    firstName: 'Xile',
+    lastName: 'Ceballos',
+    city: 'Pereira',
+    place: 'C.C. Cerritos Mall',
+    video: 'media/testimonios/xile-ceballos-pereira.mp4',
+    poster: 'media/testimonios/xile-ceballos-pereira.jpg',
+  },
+  {
+    firstName: 'Celeste',
+    lastName: 'González',
+    city: 'Pereira',
+    place: 'C.C. Cerritos Mall',
+    video: 'media/testimonios/celeste-gonzalez-pereira.mp4',
+    poster: 'media/testimonios/celeste-gonzalez-pereira.jpg',
+  },
+  {
+    firstName: 'Conny',
+    lastName: 'Han',
+    city: 'Pereira',
+    place: 'C.C. Cerritos Mall',
+    video: 'media/testimonios/Conny-han-pereira.mp4',
+    poster: 'media/testimonios/Conny-han-pereira.jpg',
+  },
+  {
+    firstName: 'Estefanía',
+    lastName: 'López',
+    city: 'Pereira',
+    place: 'C.C. Cerritos Mall',
+    video: 'media/testimonios/estefania-lopez-pereira.mp4',
+    poster: 'media/testimonios/estefania-lopez-pereira.jpg',
+  },
+  {
+    firstName: 'Natalia',
+    lastName: 'Larrea',
+    city: 'Pereira',
+    place: 'C.C. Cerritos Mall',
+    video: 'media/testimonios/Natalia-larrea-Pereira.mp4',
+    poster: 'media/testimonios/Natalia-larrea-Pereira.jpg',
+  },
 ];
+
+/** Los que salen en el slider de la portada */
+export const HOME_TESTIMONIALS = TESTIMONIALS.filter((t) => t.preview);
 
 /** Preguntas frecuentes (revisar las respuestas con Láser House). */
 export const FAQS: Faq[] = [

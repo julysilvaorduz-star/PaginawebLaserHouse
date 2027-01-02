@@ -1,0 +1,509 @@
+/*
+ * Página de testimonios en formato de historias. Fondo café claro con una luz
+ * crema y una sombra café difuminadas que se mueven muy lento; el video va
+ * oscuro para que resalte.
+ */
+.stories-page {
+  position: relative;
+  overflow: hidden;
+  min-height: 100dvh;
+  padding: calc(var(--header-h) + clamp(2rem, 5vw, 3.5rem)) 0 clamp(3rem, 6vw, 5rem);
+  background: var(--nude);
+  color: var(--night);
+  --edge: max(var(--gutter), calc((100% - var(--wrap)) / 2 + var(--gutter)));
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(10px);
+  animation: drift 26s ease-in-out infinite alternate;
+}
+
+/* Luz crema arriba a la izquierda */
+.blob.light {
+  top: -18rem;
+  left: -14rem;
+  width: 52rem;
+  height: 52rem;
+  background: radial-gradient(circle, rgb(247 243 236 / 0.85), rgb(247 243 236 / 0) 68%);
+}
+
+/* Beige en el centro */
+.blob.sand {
+  top: 35%;
+  left: 30%;
+  width: 34rem;
+  height: 34rem;
+  background: radial-gradient(circle, rgb(232 221 204 / 0.7), rgb(232 221 204 / 0) 70%);
+  animation-duration: 32s;
+  animation-delay: -8s;
+}
+
+/* Sombra café abajo a la derecha */
+.blob.shade {
+  right: -16rem;
+  bottom: -20rem;
+  width: 50rem;
+  height: 50rem;
+  background: radial-gradient(circle, rgb(121 92 70 / 0.5), rgb(121 92 70 / 0) 68%);
+  animation-duration: 30s;
+  animation-delay: -14s;
+}
+
+@keyframes drift {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+
+  to {
+    transform: translate(4rem, 2.5rem) scale(1.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blob {
+    animation: none;
+  }
+}
+
+.head {
+  position: relative;
+  text-align: center;
+}
+
+/* Volver a la portada */
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 1.25rem;
+  padding: 0.5rem 0.9rem 0.5rem 0.6rem;
+  border: 1px solid rgb(29 21 15 / 0.35);
+  border-radius: 999px;
+  color: var(--night);
+  font-size: var(--step--1);
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.back:hover {
+  background: rgb(247 243 236 / 0.45);
+}
+
+.back svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+h1 {
+  font-size: var(--step-3);
+  color: var(--night);
+}
+
+.intro {
+  max-width: 34rem;
+  margin: 0.9rem auto 0;
+  color: var(--ink);
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+/* Círculos de clientes */
+.rail {
+  position: relative;
+  display: flex;
+  gap: 0.9rem;
+  margin: clamp(1.75rem, 4vw, 2.5rem) 0 clamp(1.5rem, 3vw, 2rem);
+  padding: 0.25rem var(--edge) 0.5rem;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.rail::-webkit-scrollbar {
+  display: none;
+}
+
+/* En PC, si caben todos, centrados */
+.rail li:first-child {
+  margin-left: auto;
+}
+
+.rail li:last-child {
+  margin-right: auto;
+}
+
+.bubble {
+  display: grid;
+  justify-items: center;
+  gap: 0.15rem;
+  width: 4.6rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--night);
+  text-transform: none;
+  letter-spacing: 0;
+  cursor: pointer;
+}
+
+.ring {
+  display: block;
+  width: 4.2rem;
+  height: 4.2rem;
+  margin-bottom: 0.35rem;
+  padding: 3px;
+  border-radius: 50%;
+  border: 2px solid var(--skin);
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.ring img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.bubble.seen .ring {
+  border-color: rgb(29 21 15 / 0.18);
+}
+
+.bubble.active .ring {
+  border-color: var(--night);
+  transform: scale(1.06);
+}
+
+.who {
+  font-size: var(--step--1);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.where {
+  font-size: 0.75rem;
+  color: var(--ink);
+}
+
+/* La historia */
+.stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1rem, 3vw, 2rem);
+  padding-inline: var(--gutter);
+}
+
+.player {
+  position: relative;
+  width: min(100%, 24rem, calc(76dvh * 9 / 16));
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #000;
+  color: var(--skin);
+  box-shadow: 0 24px 60px rgb(29 21 15 / 0.3);
+}
+
+.media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Sombra arriba y abajo para leer el texto */
+.player::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgb(29 21 15 / 0.6), rgb(29 21 15 / 0) 25%),
+    linear-gradient(to top, rgb(29 21 15 / 0.5), rgb(29 21 15 / 0) 22%);
+  pointer-events: none;
+}
+
+.bars {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  left: 0.75rem;
+  z-index: 3;
+  display: flex;
+  gap: 4px;
+}
+
+.bars > span {
+  flex: 1;
+  height: 2px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgb(247 243 236 / 0.35);
+}
+
+.bars > span > span {
+  display: block;
+  height: 100%;
+  background: var(--skin);
+}
+
+.top {
+  position: absolute;
+  top: 1.35rem;
+  right: 0.75rem;
+  left: 0.9rem;
+  z-index: 3;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.name,
+.count {
+  color: var(--skin);
+}
+
+.name {
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+.name small {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: rgb(247 243 236 / 0.75);
+}
+
+.tools {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.tool,
+.side {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgb(247 243 236 / 0.3);
+  border-radius: 50%;
+  background: rgb(29 21 15 / 0.38);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  color: var(--skin);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.tool {
+  width: 2.4rem;
+  height: 2.4rem;
+}
+
+.side {
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+  border-color: rgb(29 21 15 / 0.35);
+  background: rgb(247 243 236 / 0.35);
+  color: var(--night);
+}
+
+.tool:hover {
+  background: rgb(247 243 236 / 0.2);
+}
+
+.side:hover {
+  background: rgb(247 243 236 / 0.7);
+}
+
+.tool svg,
+.side svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Zonas invisibles para pasar tocando los lados */
+.tap {
+  position: absolute;
+  top: 5rem;
+  bottom: 3.5rem;
+  z-index: 2;
+  width: 35%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.tap-prev {
+  left: 0;
+}
+
+.tap-next {
+  right: 0;
+}
+
+.tap:focus-visible {
+  outline: 2px solid var(--skin);
+  outline-offset: -4px;
+}
+
+.sound-hint {
+  position: absolute;
+  bottom: 3.25rem;
+  left: 50%;
+  z-index: 3;
+  transform: translateX(-50%);
+  padding: 0.55rem 1rem;
+  border: 1px solid rgb(247 243 236 / 0.3);
+  border-radius: 999px;
+  background: rgb(29 21 15 / 0.5);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  color: var(--skin);
+  font-size: var(--step--1);
+  text-transform: none;
+  letter-spacing: 0;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.count {
+  position: absolute;
+  right: 0;
+  bottom: 1rem;
+  left: 0;
+  z-index: 3;
+  margin: 0;
+  text-align: center;
+  font-size: 0.75rem;
+  color: rgb(247 243 236 / 0.75);
+}
+
+.cta {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  margin-top: clamp(2rem, 5vw, 3rem);
+  text-align: center;
+}
+
+.cta p {
+  font-size: var(--step-1);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+
+/* En PC: títulos y círculos a la izquierda, la historia a la derecha y a la vista */
+.layout {
+  position: relative;
+  display: grid;
+  grid-template-areas: 'head' 'rail' 'stage' 'cta';
+}
+
+.head { grid-area: head; }
+.rail { grid-area: rail; }
+.stage { grid-area: stage; }
+.cta { grid-area: cta; }
+
+.head,
+.cta {
+  padding-inline: var(--gutter);
+}
+
+@media (min-width: 64rem) {
+  .stories-page {
+    padding-top: calc(var(--header-h) + 1.5rem);
+  }
+
+  .layout {
+    max-width: var(--wrap);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+      'head stage'
+      'rail stage'
+      'cta  stage';
+    column-gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+
+  .head,
+  .cta {
+    padding-inline: 0;
+    text-align: left;
+    justify-items: start;
+  }
+
+  .head {
+    padding-top: 2rem;
+  }
+
+  .intro {
+    margin-left: 0;
+  }
+
+  /* Los círculos en varias filas en vez de una fila que se desliza */
+  .rail {
+    flex-wrap: wrap;
+    gap: 1.1rem 0.6rem;
+    margin: 2rem 0 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .rail li:first-child,
+  .rail li:last-child {
+    margin: 0;
+  }
+
+  .cta {
+    margin-top: 2rem;
+  }
+
+  .stage {
+    padding-inline: 0;
+  }
+
+  .player {
+    width: calc((100dvh - var(--header-h) - 3rem) * 9 / 16);
+    max-width: 27rem;
+  }
+}
+
+/* En celular las flechas de los lados sobran: se pasa tocando */
+@media (max-width: 40rem) {
+  .side {
+    display: none;
+  }
+
+}

@@ -1,0 +1,115 @@
+<section class="stories-page">
+  <!-- Fondo: café claro con una luz crema y una sombra café difuminadas -->
+  <div class="backdrop" aria-hidden="true">
+    <span class="blob light"></span>
+    <span class="blob sand"></span>
+    <span class="blob shade"></span>
+  </div>
+
+  <div class="layout">
+  <div class="head">
+    <a class="back" href="/#testimonios">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+      Volver al inicio
+    </a>
+    <h1><i>Lo que dicen</i> nuestros clientes</h1>
+    <p class="intro">Clientes reales de nuestras sedes en Bogotá, Cajicá, Pereira y Tunja. Toca un círculo para ver su historia.</p>
+  </div>
+
+  <!-- Los clientes, como círculos de historias -->
+  <ul #rail class="rail" aria-label="Clientes">
+    @for (c of clients; track c.video; let i = $index) {
+      <li>
+        <button
+          type="button"
+          class="bubble"
+          [class.active]="i === client()"
+          [class.seen]="seen().has(i) && i !== client()"
+          [attr.aria-pressed]="i === client()"
+          (click)="pick(i)"
+        >
+          <span class="ring"><img [src]="c.poster" alt="" loading="lazy" width="64" height="64" /></span>
+          <span class="who">{{ c.firstName }}</span>
+          <span class="where">{{ c.city }}</span>
+        </button>
+      </li>
+    }
+  </ul>
+
+  <!-- La historia que se está viendo -->
+  <div class="stage">
+    <button type="button" class="side prev" aria-label="Anterior" (click)="prev()">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+    </button>
+
+    <div class="player" aria-live="polite">
+      @if (story().photo) {
+        <img class="media" [src]="story().src" [alt]="'Foto de ' + current().firstName + ' ' + current().lastName" />
+      } @else {
+        <video
+          #video
+          class="media"
+          [src]="story().src"
+          [poster]="story().poster"
+          [muted]="muted()"
+          playsinline
+          preload="auto"
+          (loadeddata)="onLoaded($event)"
+          (timeupdate)="onTime($event)"
+          (ended)="next()"
+        ></video>
+      }
+
+      <div class="bars" aria-hidden="true">
+        @for (s of stories(); track s.src; let i = $index) {
+          <span><span [style.width.%]="barWidth(i)"></span></span>
+        }
+      </div>
+
+      <div class="top">
+        <p class="name">
+          {{ current().firstName }} {{ current().lastName }}
+          <small>{{ current().city }} · {{ current().place }}</small>
+        </p>
+        <div class="tools">
+          <button type="button" class="tool" (click)="togglePause()" [attr.aria-label]="paused() ? 'Reproducir' : 'Pausar'">
+            @if (paused()) {
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" /></svg>
+            } @else {
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" /></svg>
+            }
+          </button>
+          @if (!story().photo) {
+            <button type="button" class="tool" (click)="toggleSound()" [attr.aria-label]="muted() ? 'Activar sonido' : 'Silenciar'">
+              @if (muted()) {
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM17 9l4 6M21 9l-4 6" /></svg>
+              } @else {
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM17 8.5a5 5 0 010 7M19.5 6a8.5 8.5 0 010 12" /></svg>
+              }
+            </button>
+          }
+        </div>
+      </div>
+
+      <!-- Tocar a los lados para pasar, como en Instagram -->
+      <button type="button" class="tap tap-prev" aria-label="Anterior" (click)="prev()"></button>
+      <button type="button" class="tap tap-next" aria-label="Siguiente" (click)="next()"></button>
+
+      @if (muted() && !story().photo) {
+        <button type="button" class="sound-hint" (click)="toggleSound()">Toca para activar el sonido</button>
+      }
+
+      <p class="count">{{ part() + 1 }} de {{ stories().length }}</p>
+    </div>
+
+    <button type="button" class="side next" aria-label="Siguiente" (click)="next()">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+    </button>
+  </div>
+
+  <div class="cta">
+    <p>¿Quieres ser la próxima historia?</p>
+    <a class="btn btn-primary" href="/#contacto">Agenda tu valoración</a>
+  </div>
+  </div>
+</section>
