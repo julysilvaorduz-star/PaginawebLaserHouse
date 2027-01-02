@@ -1,0 +1,43 @@
+<aside
+  class="spotlight"
+  aria-label="Promociones y recomendaciones"
+  [class.paused]="paused()"
+  [style.--secs]="seconds + 's'"
+  (mouseenter)="paused.set(true)"
+  (mouseleave)="paused.set(false)"
+  (focusin)="paused.set(true)"
+  (focusout)="paused.set(false)"
+>
+  <!-- Cada mensaje se vuelve a crear al cambiar, así repite su animación de entrada -->
+  @for (s of [item()]; track s.title) {
+    <div class="slide">
+      <!-- La foto con un anillo que se llena mientras dura el mensaje -->
+      <span class="photo">
+        <span class="ring" aria-hidden="true"></span>
+        <img [src]="s.image" alt="" width="200" height="200" />
+      </span>
+
+      <p class="text" aria-live="polite">
+        <span class="label"><i class="dot" aria-hidden="true"></i>{{ s.label }}</span>
+        <strong>{{ s.title }}</strong>
+      </p>
+
+      @if (s.external) {
+        <a class="go" [href]="s.link" target="_blank" rel="noopener">{{ s.cta }}</a>
+      } @else {
+        <a class="go" [href]="s.link">{{ s.cta }}</a>
+      }
+    </div>
+  }
+
+  <div class="dots">
+    @for (s of items; track $index; let i = $index) {
+      <button
+        type="button"
+        [attr.aria-label]="'Mensaje ' + (i + 1) + ': ' + s.label"
+        [attr.aria-current]="i === index()"
+        (click)="go(i)"
+      ></button>
+    }
+  </div>
+</aside>

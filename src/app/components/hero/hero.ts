@@ -1,5 +1,6 @@
 import { Component, DestroyRef, ElementRef, afterNextRender, inject, signal } from '@angular/core';
 import { HERO, MAIN_WHATSAPP, whatsappLink } from '../../content/site-content';
+import { Spotlight } from '../spotlight/spotlight';
 
 /** Letra del título con su posición (para encenderla en orden). */
 interface Char {
@@ -9,6 +10,7 @@ interface Char {
 
 @Component({
   selector: 'app-hero',
+  imports: [Spotlight],
   templateUrl: './hero.html',
   styleUrl: './hero.css',
 })

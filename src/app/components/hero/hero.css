@@ -189,4 +189,9 @@ h1 {
   .actions .btn {
     flex: 1 1 100%;
   }
+
+  /* Espacio abajo para la cápsula de promos, así no tapa los botones */
+  .hero {
+    padding-bottom: 11.5rem;
+  }
 }

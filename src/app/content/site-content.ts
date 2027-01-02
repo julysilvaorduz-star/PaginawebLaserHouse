@@ -108,6 +108,66 @@ export const HERO = {
 };
 
 /**
+ * Cápsula que va en la unión de la portada con Servicios y pasa sola de un
+ * mensaje a otro. `label` es la etiqueta de arriba (Promo del mes, Tratamiento
+ * estrella…). Si `href` empieza por http abre en otra pestaña; si no tiene
+ * `href`, el botón abre WhatsApp con `message`.
+ */
+export interface Spotlight {
+  label: string;
+  title: string;
+  image: string;
+  cta: string;
+  href?: string;
+  message?: string;
+}
+
+export const SPOTLIGHTS: Spotlight[] = [
+  {
+    label: 'Promo del mes',
+    title: '50% en depilación láser',
+    image: 'media/spot-depilacion.jpg',
+    cta: 'Lo quiero',
+    message: 'Hola, Láser House. Me interesa la promoción de depilación láser con 50% de descuento. Escribo desde la web.',
+  },
+  {
+    label: 'Tratamiento estrella',
+    title: 'Hollywood Peel: piel luminosa',
+    image: 'media/spot-peel.jpg',
+    cta: 'Ver',
+    href: '/servicios/nd-yag-y-hollywood-peel',
+  },
+  {
+    label: 'Antes de tu depilación',
+    title: 'Rasura la zona el día anterior',
+    image: 'media/spot-depilacion.jpg',
+    cta: 'Más consejos',
+    href: '/servicios/depilacion-laser',
+  },
+  {
+    label: 'Tratamiento estrella',
+    title: 'Borra tu tatuaje desde $69.000',
+    image: 'media/spot-tatuajes.jpg',
+    cta: 'Ver',
+    href: '/servicios/eliminacion-de-tatuajes',
+  },
+  {
+    label: 'Después de tu sesión',
+    title: 'Usa protector solar a diario',
+    image: 'media/spot-facial.jpg',
+    cta: 'Cuidados',
+    href: '/servicios/depilacion-laser',
+  },
+  {
+    label: 'De regalo',
+    title: 'Carbon Peel en compras desde $1.500.000',
+    image: 'media/spot-regalo.jpg',
+    cta: 'Lo quiero',
+    message: 'Hola, Láser House. Me interesa el Carbon Peel de obsequio en compras mayores de $1.500.000. Escribo desde la web.',
+  },
+];
+
+/**
  * Barra de promoción arriba del encabezado. Para mostrarla, escribe el texto de
  * la promoción vigente; para ocultarla, déjalo vacío (''). El enlace es opcional.
  * No publicar promociones que Láser House no haya confirmado.
